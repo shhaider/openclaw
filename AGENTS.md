@@ -48,11 +48,16 @@ For messy L2/L3/L4 work, create `/home/claw/clawd/projects/<slug>/` with:
 - `STATE.md`
 - `DECISIONS.md`
 - `WORKLOG.md`
+- `TASKSPEC.md`
+- `REVIEW.md`
 
 Proceed with best assumptions unless a destructive ambiguity blocks execution.
 
 For short-lived experiments, use:
 - `/home/claw/clawd/.sandbox/<slug>/`
+
+Execution helper:
+- Initialize scaffold via `scripts/kernel/init_task_project.sh <slug> project|sandbox` when possible.
 
 ## Delegation and Responsiveness
 For work estimated above 2-3 minutes or naturally parallelizable:
@@ -74,6 +79,9 @@ Minimum checks:
 
 Only ask the user after these checks if a true blocker remains.
 
+Execution helper:
+- Consult `state/stage3c_prereqs.json` via `scripts/kernel/check_capability.sh <group>` before asking for setup.
+
 ## Completion Review Gate (L2/L3/L4)
 Before declaring done:
 - Confirm required artifacts exist
@@ -81,6 +89,10 @@ Before declaring done:
 - Run task-specific verification
 - If verification fails, inspect the error and run one repair/retry cycle when plausible
 - Report final state concisely with rollback steps
+
+Execution helpers:
+- `scripts/kernel/verify_task.sh <project_dir>`
+- `scripts/kernel/run_review_gate.sh <project_dir>`
 
 ## Workspace + Rollback Hygiene
 - Default execution root: `/home/claw/clawd/.sandbox/<task_slug>/` for experiments.

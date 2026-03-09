@@ -27,6 +27,7 @@ This policy defines deterministic complexity routing for delegation. Main stays 
 - Subagents should write to distinct files/sections.
 - Do not assign identical work to two subagents unless deliberate compare/critique is requested.
 - Orchestrator performs one final merge pass and reports conflicts/resolution.
+- Use `scripts/kernel/dispatch_plan.sh <project_dir> <module:owner ...>` to scaffold ownership contracts when useful.
 
 ## Safety and Rollback
 

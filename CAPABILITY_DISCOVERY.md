@@ -11,3 +11,6 @@ Before asking the user for setup details or help, inspect server capabilities fi
 - `/home/claw/clawcodex` if task appears content/research/extraction related
 
 Only ask the user after these checks when a real blocker remains.
+
+Execution helper:
+- Use `scripts/kernel/check_capability.sh <group>` with `state/stage3c_prereqs.json` before asking for setup details.

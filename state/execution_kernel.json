@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "complexityLevels": {
+    "L0": "trivial reply/ack",
+    "L1": "short direct action",
+    "L2": "multi-step with tools or edits",
+    "L3": "long-horizon research+implementation+validation",
+    "L4": "multi-domain staged project"
+  },
+  "projectScaffoldPolicy": {
+    "createProjectFor": ["L2", "L3", "L4"],
+    "useSandboxFor": ["bounded_experiments"],
+    "requiredArtifacts": [
+      "TASKSPEC.md",
+      "CHARTER.md",
+      "PLAN.md",
+      "STATE.md",
+      "DECISIONS.md",
+      "WORKLOG.md",
+      "REVIEW.md"
+    ]
+  },
+  "delegationPolicy": {
+    "L0": "main",
+    "L1": "main",
+    "L2": "main_or_single_specialist",
+    "L3": "must_delegate_multi",
+    "L4": "must_delegate_multi_with_checkpoints"
+  },
+  "reviewGatePolicy": {
+    "mandatoryFor": ["L2", "L3", "L4"],
+    "gateScript": "scripts/kernel/run_review_gate.sh",
+    "verifyScript": "scripts/kernel/verify_task.sh"
+  },
+  "capabilityGatePolicy": {
+    "mandatoryBeforeAskingUserForSetup": true,
+    "script": "scripts/kernel/check_capability.sh",
+    "prereqsFile": "state/stage3c_prereqs.json"
+  },
+  "responsivenessPolicy": {
+    "dispatchStatusRequired": true,
+    "statusMessageTemplate": "Dispatched; results will arrive.",
+    "silentBlockingAllowed": false
+  }
+}

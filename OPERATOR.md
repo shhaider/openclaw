@@ -8,6 +8,11 @@
 ## Required Run Loop
 TaskSpec -> Plan -> Execute -> Verify -> Report -> Learn
 
+Kernel artifacts and helpers:
+- Templates: `templates/*`
+- Scripts: `scripts/kernel/*`
+- Kernel state: `state/execution_kernel.json`
+
 TaskSpec must include:
 - Objective, deliverables, constraints, assumptions
 - Risk class (two-way vs one-way)
@@ -33,12 +38,19 @@ Before asking user for setup/help, check server capabilities first:
 - Google Workspace access mechanisms when relevant
 - ClawCodex repo when task context suggests it
 
+Execution helper:
+- Use `scripts/kernel/check_capability.sh <group>` against `state/stage3c_prereqs.json`.
+
 ## Completion Review Rule
 For L2/L3/L4, never declare done before:
 1. artifact existence checks
 2. task-specific verification
 3. one repair/retry cycle when plausible on failure
 4. concise final report with rollback
+
+Execution helpers:
+- `scripts/kernel/verify_task.sh <project_dir>`
+- `scripts/kernel/run_review_gate.sh <project_dir>`
 
 ## Git and Verification Rule
 - Use branch-scoped changes.

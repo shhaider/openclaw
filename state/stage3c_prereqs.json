@@ -1,0 +1,58 @@
+{
+  "youtube_video": {
+    "available": true,
+    "blocker": "yt-dlp direct smoke hit YouTube precondition/format errors; use alternate retrieval path",
+    "best_path": "yt-dlp/transcript tooling with retries and cookie-aware or alternate extraction",
+    "fallback_path": "playwright/browser extraction + screenshot pipeline",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
+  },
+  "clawcodex_repo_audit": {
+    "available": true,
+    "blocker": "",
+    "best_path": "local repo analysis under /home/claw/clawcodex",
+    "fallback_path": "none",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/x_twitter_activation_probe.txt"
+  },
+  "software_build_local": {
+    "available": true,
+    "blocker": "",
+    "best_path": "local node/python toolchains",
+    "fallback_path": "containerized build where needed",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
+  },
+  "google_workspace": {
+    "available": false,
+    "blocker": "Canonical on-host Google Workspace mechanism not confirmed (gog missing)",
+    "best_path": "existing approved helper/wrapper once validated",
+    "fallback_path": "blocked",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/google_workspace_activation_probe.txt"
+  },
+  "x_twitter": {
+    "available": false,
+    "blocker": "X credentials not present in runtime env",
+    "best_path": "clawcodex trends x_provider with server-side creds",
+    "fallback_path": "blocked",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/x_twitter_activation_probe.txt"
+  },
+  "ssh_remote": {
+    "available": true,
+    "blocker": "",
+    "best_path": "BatchMode SSH via configured aliases",
+    "fallback_path": "local-only mode",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/ssh_activation_probe.txt"
+  },
+  "archives_general": {
+    "available": true,
+    "blocker": "",
+    "best_path": "local archive directories discovery",
+    "fallback_path": "workspace memory/data mirrors",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
+  },
+  "browser_crawling": {
+    "available": true,
+    "blocker": "",
+    "best_path": "Playwright stack",
+    "fallback_path": "HTTP fetch + parser only",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
+  }
+}

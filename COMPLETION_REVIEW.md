@@ -18,3 +18,16 @@ Apply this gate before declaring L2/L3/L4 tasks done.
 ## Failure Rule
 If verification fails, do not stop at apology.
 Inspect errors, revise assumptions, attempt a materially different workaround when plausible, then report residual blocker.
+
+## Multi-Critic Lightweight Pattern
+For complex tasks, prefer a small critique loop:
+- researcher/implementer/verifier, or
+- draft/reviewer/synthesizer.
+
+Keep ownership explicit and avoid duplicate assignments.
+
+## Final Response Contract
+Before marking done, state:
+- what was attempted
+- what is verified
+- what remains unverified
