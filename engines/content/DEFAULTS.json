@@ -1,0 +1,12 @@
+{
+  "engine": "content",
+  "workspace_root": "/home/claw/clawd",
+  "project_root": "/home/claw/clawd/projects",
+  "default_model_tier": "t2",
+  "source_registry": "/home/claw/clawd/state/source_registry.json",
+  "source_prereqs": "/home/claw/clawd/state/stage3c_prereqs.json",
+  "publish_default": "package_only",
+  "review_mode": "review-gate-required",
+  "freshness_gate": true,
+  "session_isolation": true
+}

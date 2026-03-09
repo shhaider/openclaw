@@ -1,0 +1,11 @@
+# Software TaskSpec
+- Objective:
+- Deliverables:
+- Constraints:
+- Assumptions:
+- Risk Class (two-way/one-way):
+- Required Capabilities:
+- Modules/Work Graph:
+- Acceptance Checks:
+- Rollback Plan:
+- Open Questions/Blockers:

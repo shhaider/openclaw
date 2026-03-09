@@ -1,0 +1,14 @@
+# Content Engine Roles
+- trend_scout
+- editorial_constitution
+- competitive_context_researcher
+- research_librarian
+- dossier_agent
+- outline_architect
+- drafter
+- medical_safety_reviewer
+- fact_checker
+- legal_privacy_reviewer
+- copy_editor
+- growth_distribution_producer
+- final_synthesizer

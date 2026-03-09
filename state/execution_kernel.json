@@ -58,5 +58,24 @@
     "dispatchStatusRequired": true,
     "statusMessageTemplate": "Dispatched; results will arrive.",
     "silentBlockingAllowed": false
+  },
+  "enginePolicy": {
+    "softwareEngine": {
+      "stateSchema": "engines/software/STATE_SCHEMA.json",
+      "dispatchScript": "scripts/engines/software_run_phase.sh",
+      "reviewGateScript": "scripts/engines/software_review_gate.sh"
+    },
+    "contentEngine": {
+      "stateSchema": "engines/content/STATE_SCHEMA.json",
+      "dispatchScript": "scripts/engines/content_run_phase.sh",
+      "reviewGateScript": "scripts/engines/content_review_gate.sh"
+    },
+    "shared": {
+      "dispatchRouter": "scripts/engines/engine_dispatch.sh",
+      "statusScript": "scripts/engines/engine_status.sh",
+      "resumeScript": "scripts/engines/engine_resume.sh",
+      "learningScript": "scripts/engines/engine_record_learning.sh",
+      "editDiffScript": "scripts/engines/diff_user_edits.py"
+    }
   }
 }

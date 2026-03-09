@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContentEngineState",
+  "type": "object",
+  "required": ["engine", "slug", "phase", "status", "task_session_id", "updated_at"],
+  "properties": {
+    "engine": { "const": "content" },
+    "slug": { "type": "string" },
+    "phase": { "type": "string", "enum": ["intake", "topic_gate", "research", "outline", "draft", "review", "package", "metrics_hooks", "learn_from_edits"] },
+    "status": { "type": "string", "enum": ["running", "blocked", "needs_repair", "complete"] },
+    "owner": { "type": "string" },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "source_lane": { "type": "string" },
+    "verification_status": { "type": "string" },
+    "task_session_id": { "type": "string" },
+    "last_artifact_ts": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

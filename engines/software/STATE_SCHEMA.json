@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SoftwareEngineState",
+  "type": "object",
+  "required": ["engine", "slug", "phase", "status", "task_session_id", "updated_at"],
+  "properties": {
+    "engine": { "const": "software" },
+    "slug": { "type": "string" },
+    "phase": { "type": "string", "enum": ["intake", "plan", "implement", "verify", "repair", "review", "finalize"] },
+    "status": { "type": "string", "enum": ["running", "blocked", "needs_repair", "complete"] },
+    "owner": { "type": "string" },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "verification_status": { "type": "string" },
+    "task_session_id": { "type": "string" },
+    "milestone": { "type": "string" },
+    "last_artifact_ts": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "engine": "software",
+  "workspace_root": "/home/claw/clawd",
+  "project_root": "/home/claw/clawd/projects",
+  "default_model_tier": "t2",
+  "verify_commands_default": ["echo NO_VERIFY_COMMANDS"],
+  "review_mode": "review-gate-required",
+  "freshness_gate": true,
+  "session_isolation": true
+}
