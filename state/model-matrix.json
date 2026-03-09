@@ -1,0 +1,7 @@
+{
+  "pillars": {
+    "p1": { "name": "anthropic", "t1": "anthropic/claude-haiku-4-5", "t2": "anthropic/claude-sonnet-4-6", "t3": "anthropic/claude-opus-4-6" },
+    "p2": { "name": "openai-codex", "t1": "openai-codex/gpt-5.1-codex-mini", "t2": "openai-codex/gpt-5.2", "t3": "openai-codex/gpt-5.3-codex" },
+    "p3": { "name": "litellm", "t1": "litellm/tier1", "t2": "litellm/tier2", "t3": "litellm/tier3" }
+  }
+}

@@ -97,3 +97,15 @@ Every substantive task report should include:
 - DM lead remains main (or explicitly designated orchestrator).
 - Lead can spawn subagents and aggregate outputs.
 - Lead keeps global context across workspace, agents state, and project artifacts.
+
+## STAGE1.3 ROUTING + DELEGATION ADDENDUM (Authoritative)
+
+### Prompt Reframe Rule
+When a user prompt is messy or underspecified and the task is L2/L3:
+1. Create `/home/claw/clawd/projects/<slug>/`
+2. Create `CHARTER.md`, `PLAN.md`, `STATE.md`, `DECISIONS.md`
+3. Proceed with best assumptions unless a destructive ambiguity blocks execution
+
+### Two-way Door Default
+- Two-way door actions (reversible local changes): execute without asking, then summarize and provide rollback steps.
+- One-way door actions (external posting, remote destructive actions, irreversible operations): ask once if not explicitly requested by operator policy.
