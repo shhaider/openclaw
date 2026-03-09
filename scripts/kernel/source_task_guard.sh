@@ -43,12 +43,14 @@ fi
 
 project_dir="$($working_root/scripts/kernel/init_task_project.sh "$slug" project source)"
 mkdir -p "$project_dir/verification"
+date -Is > "$project_dir/.turn_started_at"
 cat > "$project_dir/.source_task_guard.json" <<JSON
 {
   "source_task": true,
   "slug": "$slug",
   "task_type": "$task_type",
-  "created_at": "$(date -Is)"
+  "created_at": "$(date -Is)",
+  "turn_id": "$(date +%s)-$RANDOM"
 }
 JSON
 

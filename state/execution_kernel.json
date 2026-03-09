@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "complexityLevels": {
     "L0": "trivial reply/ack",
     "L1": "short direct action",
@@ -30,7 +30,8 @@
   "reviewGatePolicy": {
     "mandatoryFor": ["L2", "L3", "L4"],
     "gateScript": "scripts/kernel/run_review_gate.sh",
-    "verifyScript": "scripts/kernel/verify_task.sh"
+    "verifyScript": "scripts/kernel/verify_task.sh",
+    "freshnessScript": "scripts/kernel/post_turn_freshness_check.sh"
   },
   "sourceTaskPolicy": {
     "mandatoryFor": ["L2", "L3", "L4"],
@@ -40,7 +41,13 @@
     "requiredProvenance": ["status.json or provenance artifact"],
     "guardScript": "scripts/kernel/source_task_guard.sh",
     "complianceScript": "scripts/kernel/post_turn_source_compliance.sh",
-    "repairScript": "scripts/kernel/source_task_repair.sh"
+    "repairScript": "scripts/kernel/source_task_repair.sh",
+    "turnWrapperScript": "scripts/kernel/source_task_turn.sh"
+  },
+  "sessionIsolationPolicy": {
+    "enabled": true,
+    "sessionIdScript": "scripts/kernel/task_session_id.sh",
+    "rule": "one task-scoped session id per task run"
   },
   "capabilityGatePolicy": {
     "mandatoryBeforeAskingUserForSetup": true,

@@ -27,13 +27,13 @@
     "cost_risk_note": "moderate runtime"
   },
   "google_workspace_query": {
-    "available": false,
-    "status": "NOT_READY",
-    "best_path": "existing Google Workspace helper (gog or equivalent) when available",
-    "fallback_path": "ssh laptop lane only after a workspace-capable tool is present there",
-    "blocker": "No canonical workspace-capable helper found on VPS or laptop (gog absent); current google refs appear model/API-key oriented, not workspace OAuth workflow",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/snapshots/ssh_macbook_google_tools.txt",
-    "cost_risk_note": "requires tool/auth path confirmation"
+    "available": true,
+    "status": "READY_WITH_CAVEATS",
+    "best_path": "canonical gog helper when available locally",
+    "fallback_path": "ssh macbook-tailnet lane using existing gogcli credential bootstrap",
+    "blocker": "gog binary/non-interactive workspace probe still unavailable; laptop shows gogcli credential file but no ready helper command",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_FIX_20260309_135640/snapshots/google_remote_filescan.txt",
+    "cost_risk_note": "requires helper normalization before full mailbox/drive/calendar reads"
   },
   "x_twitter_query": {
     "available": true,

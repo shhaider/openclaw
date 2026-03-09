@@ -54,11 +54,16 @@ For source-driven tasks, completion review also requires:
 - explicit partial/blocker statement when upstream source access is limited.
 - source-task compliance check passes before final answer.
 - one repair pass is required when compliance fails first pass.
+- per-task session isolation is required (no shared busy session for unrelated tasks).
+- freshness check must pass (new artifacts created for the current invocation).
 
 Execution helpers:
 - `scripts/kernel/verify_task.sh <project_dir>`
 - `scripts/kernel/run_review_gate.sh <project_dir>`
 - `scripts/kernel/post_turn_source_compliance.sh <project_dir>`
+- `scripts/kernel/post_turn_freshness_check.sh <project_dir>`
+- `scripts/kernel/source_task_turn.sh --message "<prompt>" [--slug <slug>]`
+- `scripts/kernel/task_turn.sh --message "<prompt>" [--slug <slug>]`
 
 ## Git and Verification Rule
 - Use branch-scoped changes.

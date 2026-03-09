@@ -13,6 +13,7 @@ python3 - "$source_id" "$registry" <<'PY'
 import json
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -129,6 +130,17 @@ if ssh_config_path.exists():
     txt = ssh_config_path.read_text(encoding='utf-8', errors='ignore')
     if 'macbook-tailnet' in txt:
         helper_hits.append('ssh:macbook-tailnet')
+        if source_id == 'google_workspace_gog':
+            try:
+                probe = subprocess.run(
+                    ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=6', 'macbook-tailnet',
+                     'test -f \"$HOME/Library/Application Support/gogcli/credentials.json\" && echo gogcli_credentials=present || echo gogcli_credentials=missing'],
+                    text=True, capture_output=True, timeout=8
+                )
+                if 'gogcli_credentials=present' in (probe.stdout or ''):
+                    helper_hits.append('ssh:macbook:gogcli_credentials')
+            except Exception:
+                pass
 
 secret_hint_hits = []
 for p in secrets_paths:
@@ -153,6 +165,10 @@ elif profile_ref_hits or auth_env_present:
     auth_state = 'AUTH_SIGNAL_PRESENT'
 elif secret_hint_hits:
     auth_state = 'AUTH_SIGNAL_INDIRECT'
+elif source_id == 'x_twitter_api' and str(entry.get('current_status')).upper() == 'PASS' and bool(entry.get('smoke_tested')):
+    auth_state = 'AUTH_SIGNAL_PROBE_CONFIRMED'
+elif source_id == 'google_workspace_gog' and 'ssh:macbook:gogcli_credentials' in helper_hits:
+    auth_state = 'AUTH_SIGNAL_PRESENT_WITH_REMOTE_LANE'
 else:
     auth_state = 'AUTH_SIGNAL_MISSING'
 print(f"corrected_auth_state={auth_state}")

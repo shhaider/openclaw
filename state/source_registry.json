@@ -418,8 +418,8 @@
       "smoke_tested": true,
       "current_status": "PARTIAL",
       "preferred_usage": "workspace operations via canonical helper",
-      "fallback_usage": "blocked",
-      "notes": "Google auth refs exist in OpenClaw auth profiles, but canonical workspace helper (gog) not found locally/remotely"
+      "fallback_usage": "ssh_laptop_fallback with gogcli credential bootstrap",
+      "notes": "Google auth refs exist and laptop has gogcli credential file; canonical gog binary/read-only workspace probe still unavailable non-interactively"
     },
     {
       "source_id": "clawcodex_internal_extractors",

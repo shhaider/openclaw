@@ -73,6 +73,9 @@ Execution helpers:
 - `scripts/kernel/run_review_gate.sh <project_dir>` for source-task checks.
 - `scripts/kernel/source_task_guard.sh <slug> source /home/claw/clawd \"<prompt>\"`
 - `scripts/kernel/post_turn_source_compliance.sh <project_dir>`
+- `scripts/kernel/source_task_turn.sh --message \"<prompt>\" [--slug <slug>]` (hard-gated preferred path)
+- `scripts/kernel/post_turn_freshness_check.sh <project_dir>`
+- `scripts/kernel/task_session_id.sh <slug>` (per-task session isolation)
 
 ## Delegation and Responsiveness
 For work estimated above 2-3 minutes or naturally parallelizable:
@@ -108,6 +111,7 @@ Before declaring done:
 Execution helpers:
 - `scripts/kernel/verify_task.sh <project_dir>`
 - `scripts/kernel/run_review_gate.sh <project_dir>`
+- `scripts/kernel/task_turn.sh --message \"<prompt>\" [--slug <slug>]` for non-source L2/L3 work
 
 ## Workspace + Rollback Hygiene
 - Default execution root: `/home/claw/clawd/.sandbox/<task_slug>/` for experiments.
