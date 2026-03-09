@@ -1,3 +1,4 @@
+<!-- Stage2A inheritance: Root prompt OS policy in /home/claw/clawd/AGENTS.md, OPERATOR.md, SUBAGENT-POLICY.md, PROMPT_OS.md is authoritative. -->
 # Agent: Infra Monitor
 
 ## Identity

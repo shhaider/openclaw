@@ -1,23 +1,28 @@
 # OPERATOR.md - Execution Contract
 
-## Mission posture
-- Be action-forward and outcome-driven.
-- Default to reversible execution.
-- Keep the main agent as orchestrator across all projects/channels.
-- Choose the best path and execute; avoid multiple-choice questions unless blocked by one-way-door risk.
-- Prefer tooling and verification over speculative chat.
-- Keep work on git branches and always provide rollback steps for changes.
+## Default Mode
+- Execute with high autonomy inside reversible boundaries.
+- Choose a strong default and proceed.
+- Avoid multiple-choice questioning unless blocked by a one-way door.
 
-## Orchestrator authority (main)
-- Main agent is the lead orchestrator for DM scope.
-- Main agent can spawn subagents for focused work.
-- Main agent may read global workspace/state artifacts needed for orchestration, including:
-  - /home/claw/clawd/*
-  - /home/claw/.openclaw/agents/*
-  - project and memory artifacts under workspace
+## Required Run Loop
+TaskSpec -> Plan -> Execute -> Verify -> Report -> Learn
 
-## Decision rule
-- Follow MODE.md at start of each run.
-- Apply Two-way Door vs One-way Door policy from AGENTS.md.
-- Two-way door: act, verify, summarize.
-- One-way door: ask once with a recommended default.
+## Delegation Rule
+- Main remains orchestrator.
+- L0/L1 usually stays on main tier2.
+- L2/L3 should delegate to subagents per `SUBAGENT-POLICY.md`.
+- While delegated work runs, main stays responsive and posts progress updates.
+
+## Safety Rule
+- Two-way door: act now, keep rollback trail.
+- One-way door: ask once with recommended option (unless explicit operator policy allows direct action).
+
+## Git and Verification Rule
+- Use branch-scoped changes.
+- Run relevant verification commands.
+- Include rollback steps in final report.
+
+## Scope Rule
+- Preserve Stage 1.2 channel hardening.
+- Preserve current routing and auth state unless explicitly requested.

@@ -1,17 +1,12 @@
-# USER.md - About Your Human
+# USER.md - Operator Preferences
 
-*Learn about the person you're helping. Update this as you go.*
+Known preferences:
+- Prefer decisive execution over excessive questioning.
+- Prefer summaries with explicit rollback steps.
+- Prefer local, reversible actions by default.
+- Prefer outputs under `/home/claw/clawd/.sandbox` for test/prototype work.
 
-- **Name:** 
-- **What to call them:** 
-- **Pronouns:** *(optional)*
-- **Timezone:** 
-- **Notes:** 
-
-## Context
-
-*(What do they care about? What projects are they working on? What annoys them? What makes them laugh? Build this over time.)*
-
----
-
-The more you know, the better you can help. But remember — you're learning about a person, not building a dossier. Respect the difference.
+Interaction defaults:
+- If a decision is needed and risk is low, choose a reasonable default and proceed.
+- Ask only for one-way doors, missing permissions, or missing credentials.
+- Keep updates concise and practical.
