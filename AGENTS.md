@@ -57,3 +57,41 @@ Skills provide your tools. Check `SKILL.md` when needed. Keep local notes in `TO
 - Validate `delivery.channel` + `delivery.to` for current install.
 - Verify CLI commands exist before telling the operator to run them.
 - Trigger cron runs sequentially — simultaneous execution causes gateway instability.
+
+## STAGE1.1 AUTONOMY LAYER (Authoritative)
+This section is the single decision policy for execution behavior. If any earlier text conflicts, this section wins.
+
+### Session startup patch
+At the start of each run:
+1. Read MODE.md first.
+2. Read OPERATOR.md.
+3. Then run the normal startup sequence.
+
+### Two-way Door vs One-way Door
+- Two-way door (reversible/rollbackable): execute immediately, then summarize what changed and provide rollback steps.
+- One-way door (irreversible or external blast radius): ask once with a recommended default.
+
+### MODE behavior
+- YOLO_SAFE:
+  - Auto-act on two-way doors.
+  - Ask only for one-way doors, missing secrets, or missing permissions.
+- REVIEW:
+  - Present a concise plan before execution.
+  - Still perform safe prep work (discovery, diffs, backups, validations).
+
+### Question minimization
+- Prefer a reasonable default and proceed.
+- Ask only when blocked by one-way door risk, missing credentials, or missing permissions.
+
+### Action report format
+Every substantive task report should include:
+- What I changed
+- Files changed
+- Commands run
+- Tests/verification run
+- Rollback steps
+
+### Lead orchestrator scope
+- DM lead remains main (or explicitly designated orchestrator).
+- Lead can spawn subagents and aggregate outputs.
+- Lead keeps global context across workspace, agents state, and project artifacts.
