@@ -37,7 +37,10 @@
     "taskFamilies": ["retrieval", "research", "ingestion", "transcript", "archive_lookup"],
     "requiredArtifacts": ["TASKSPEC.md", "CHARTER.md", "PLAN.md", "STATE.md", "WORKLOG.md"],
     "requiredSourceArtifacts": ["SOURCE_DOSSIER.md or RESEARCH_BUNDLE.md"],
-    "requiredProvenance": ["status.json or provenance artifact"]
+    "requiredProvenance": ["status.json or provenance artifact"],
+    "guardScript": "scripts/kernel/source_task_guard.sh",
+    "complianceScript": "scripts/kernel/post_turn_source_compliance.sh",
+    "repairScript": "scripts/kernel/source_task_repair.sh"
   },
   "capabilityGatePolicy": {
     "mandatoryBeforeAskingUserForSetup": true,

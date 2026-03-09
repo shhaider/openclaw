@@ -247,7 +247,7 @@
       "source_id": "scrapling_crawler",
       "auth_class": "AUTH_NOT_REQUIRED",
       "auth_env_names": [],
-      "reachable_from_server": "unknown",
+      "reachable_from_server": "yes",
       "blocked_by_missing_credential": false,
       "blocked_by_missing_binary_or_package": false,
       "blocked_by_rate_limit_or_antibot": false,
@@ -256,7 +256,10 @@
     {
       "source_id": "pinchtab_browser_service",
       "auth_class": "AUTH_NOT_REQUIRED",
-      "auth_env_names": [],
+      "auth_env_names": [
+        "PINCHTAB_URL",
+        "PINCHTAB_TOKEN"
+      ],
       "reachable_from_server": "yes",
       "blocked_by_missing_credential": false,
       "blocked_by_missing_binary_or_package": false,
@@ -280,10 +283,10 @@
     },
     {
       "source_id": "google_workspace_gog",
-      "auth_class": "AUTH_MISSING",
+      "auth_class": "AUTH_PRESENT",
       "auth_env_names": [],
-      "reachable_from_server": "unknown",
-      "blocked_by_missing_credential": true,
+      "reachable_from_server": "partial",
+      "blocked_by_missing_credential": false,
       "blocked_by_missing_binary_or_package": true,
       "blocked_by_rate_limit_or_antibot": false,
       "blocked_by_vpn_or_proxy_requirement": false
@@ -295,6 +298,30 @@
         "NEWSROOM_*",
         "VOICE_*"
       ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "x_twitter_api",
+      "auth_class": "AUTH_PRESENT",
+      "auth_env_names": [
+        "X_BEARER_TOKEN",
+        "TWITTER_BEARER_TOKEN",
+        "X_API_KEY"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "ssh_laptop_fallback",
+      "auth_class": "AUTH_PRESENT",
+      "auth_env_names": [],
       "reachable_from_server": "yes",
       "blocked_by_missing_credential": false,
       "blocked_by_missing_binary_or_package": false,

@@ -1,58 +1,101 @@
 {
-  "youtube_video": {
+  "youtube_video_transcript_cinematic": {
     "available": true,
-    "blocker": "yt-dlp direct smoke hit YouTube precondition/format errors; use alternate retrieval path",
-    "best_path": "yt-dlp/transcript tooling with retries and cookie-aware or alternate extraction",
-    "fallback_path": "playwright/browser extraction + screenshot pipeline",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
+    "status": "READY_WITH_CAVEATS",
+    "best_path": "youtube_transcript_api wrapper on VPS",
+    "fallback_path": "ssh macbook-tailnet + /opt/homebrew/bin/yt-dlp, then process artifacts on VPS",
+    "blocker": "Local yt-dlp path may hit YouTube anti-bot on VPS",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/artifacts/lane_smokes/scrapling/fetch_example/status.json",
+    "cost_risk_note": "Use provenance + fallback ladder; avoid blind failure stop"
   },
   "clawcodex_repo_audit": {
     "available": true,
-    "blocker": "",
-    "best_path": "local repo analysis under /home/claw/clawcodex",
+    "status": "READY",
+    "best_path": "local /home/claw/clawcodex analysis",
     "fallback_path": "none",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/x_twitter_activation_probe.txt"
-  },
-  "software_build_local": {
-    "available": true,
     "blocker": "",
+    "evidence": "/home/claw/clawcodex",
+    "cost_risk_note": "low"
+  },
+  "local_software_build": {
+    "available": true,
+    "status": "READY",
     "best_path": "local node/python toolchains",
-    "fallback_path": "containerized build where needed",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
-  },
-  "google_workspace": {
-    "available": false,
-    "blocker": "Canonical on-host Google Workspace mechanism not confirmed (gog missing)",
-    "best_path": "existing approved helper/wrapper once validated",
-    "fallback_path": "blocked",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/google_workspace_activation_probe.txt"
-  },
-  "x_twitter": {
-    "available": false,
-    "blocker": "X credentials not present in runtime env",
-    "best_path": "clawcodex trends x_provider with server-side creds",
-    "fallback_path": "blocked",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/x_twitter_activation_probe.txt"
-  },
-  "ssh_remote": {
-    "available": true,
+    "fallback_path": "containerized where required",
     "blocker": "",
-    "best_path": "BatchMode SSH via configured aliases",
-    "fallback_path": "local-only mode",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/ssh_activation_probe.txt"
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/snapshots/discovery_binaries_modules.txt",
+    "cost_risk_note": "moderate runtime"
   },
-  "archives_general": {
+  "google_workspace_query": {
+    "available": false,
+    "status": "NOT_READY",
+    "best_path": "existing Google Workspace helper (gog or equivalent) when available",
+    "fallback_path": "ssh laptop lane only after a workspace-capable tool is present there",
+    "blocker": "No canonical workspace-capable helper found on VPS or laptop (gog absent); current google refs appear model/API-key oriented, not workspace OAuth workflow",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/snapshots/ssh_macbook_google_tools.txt",
+    "cost_risk_note": "requires tool/auth path confirmation"
+  },
+  "x_twitter_query": {
     "available": true,
+    "status": "READY",
+    "best_path": "clawcodex x_provider read-only API path",
+    "fallback_path": "browser crawling lane",
     "blocker": "",
-    "best_path": "local archive directories discovery",
-    "fallback_path": "workspace memory/data mirrors",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/snapshots/x_smoke_test.txt",
+    "cost_risk_note": "API rate limits possible"
+  },
+  "ssh_remote_ops": {
+    "available": true,
+    "status": "READY_WITH_CAVEATS",
+    "best_path": "ssh alias macbook-tailnet",
+    "fallback_path": "aws-mygotodoc alias",
+    "blocker": "some aliases unresolved or auth denied; use known-good alias only",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/snapshots/ssh_fallback_checks.txt",
+    "cost_risk_note": "restrict to reversible actions unless explicitly requested"
+  },
+  "archive_retrieval": {
+    "available": true,
+    "status": "READY",
+    "best_path": "local archives + clawcodex data stores",
+    "fallback_path": "browser ingestion lane",
+    "blocker": "",
+    "evidence": "/home/claw/clawd/state/source_registry.json",
+    "cost_risk_note": "low"
+  },
+  "podcast_transcript_mining": {
+    "available": true,
+    "status": "READY_WITH_CAVEATS",
+    "best_path": "podcast RSS + transcript hints + browser fallback",
+    "fallback_path": "audio transcription fallback",
+    "blocker": "PodcastIndex credentialed path not validated in this stage",
+    "evidence": "/home/claw/clawd/.sandbox/stage3bb_20260309_121046/test2_podcast/bundle/meta/status.json",
+    "cost_risk_note": "variable transcript availability"
+  },
+  "article_news_bundle_generation": {
+    "available": true,
+    "status": "READY_WITH_CAVEATS",
+    "best_path": "direct HTTP/RSS + scrapling + pinchtab/playwright fallback",
+    "fallback_path": "manual source list and browser extraction",
+    "blocker": "premium APIs may still need explicit credentials",
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/artifacts/lane_smokes/scrapling/fetch_example/status.json",
+    "cost_risk_note": "moderate"
+  },
+  "academic_expert_bundle": {
+    "available": true,
+    "status": "READY",
+    "best_path": "openalex+crossref+pubmed+wikipedia/wikidata/orcid",
+    "fallback_path": "semantic scholar where available",
+    "blocker": "semantic scholar may rate-limit",
+    "evidence": "/home/claw/clawd/.sandbox/stage3bb_20260309_121046/test3_academic_profile/academic/meta/status.json",
+    "cost_risk_note": "low-moderate"
   },
   "browser_crawling": {
     "available": true,
+    "status": "READY",
+    "best_path": "playwright + pinchtab",
+    "fallback_path": "scrapling + direct HTTP",
     "blocker": "",
-    "best_path": "Playwright stack",
-    "fallback_path": "HTTP fetch + parser only",
-    "evidence": "/home/claw/openclaw_migration_STAGE3Ba_20260309_110201/snapshots/capability/pipeline_activation_probe.txt"
+    "evidence": "/home/claw/openclaw_migration_STAGE3Bc_3C_20260309_132020/artifacts/lane_smokes/pinchtab/fetch_example/status.json",
+    "cost_risk_note": "moderate"
   }
 }

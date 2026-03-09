@@ -62,7 +62,7 @@
       "current_status": "PARTIAL",
       "preferred_usage": "subtitle/audio fallback",
       "fallback_usage": "browser lane",
-      "notes": "installed; some YouTube requests fail precondition"
+      "notes": "Local yt-dlp challenged on host; SSH laptop fallback lane available with remote yt-dlp"
     },
     {
       "source_id": "youtube_whisper_fallback",
@@ -356,32 +356,35 @@
     {
       "source_id": "scrapling_crawler",
       "source_family": "crawler",
-      "purpose": "optional crawler lane",
-      "code_entrypoint": "python scrapling module",
+      "purpose": "optional resilient HTML extraction fallback",
+      "code_entrypoint": "/home/claw/clawd/.venvs/scrapling + scripts/sources/scrapling_fetch.py",
       "auth_method": "none",
       "auth_env_names": [],
-      "present": false,
-      "authenticated": "unknown",
+      "present": true,
+      "authenticated": "not_required",
       "smoke_tested": true,
-      "current_status": "SKIP",
-      "preferred_usage": "optional",
-      "fallback_usage": "playwright + scraping lib",
-      "notes": "scrapling module missing"
+      "current_status": "PASS",
+      "preferred_usage": "fallback after direct HTTP/crawlee/playwright misses",
+      "fallback_usage": "playwright_browser",
+      "notes": "Installed in isolated venv and smoke-tested on example.com"
     },
     {
       "source_id": "pinchtab_browser_service",
       "source_family": "browser",
-      "purpose": "optional browser-service lane",
-      "code_entrypoint": "/home/claw/.npm-global/bin/pinchtab",
+      "purpose": "optional persistent browser control lane",
+      "code_entrypoint": "pinchtab + scripts/sources/pinchtab_fetch.py",
       "auth_method": "local_service",
-      "auth_env_names": [],
+      "auth_env_names": [
+        "PINCHTAB_URL",
+        "PINCHTAB_TOKEN"
+      ],
       "present": true,
-      "authenticated": "unknown",
+      "authenticated": "not_required",
       "smoke_tested": true,
-      "current_status": "PARTIAL",
-      "preferred_usage": "optional stable browser control lane",
-      "fallback_usage": "playwright",
-      "notes": "binary and profile dir present"
+      "current_status": "PASS",
+      "preferred_usage": "browser interaction fallback and extraction",
+      "fallback_usage": "playwright_browser",
+      "notes": "Health/nav/text smoke test passed"
     },
     {
       "source_id": "vpn_residential",
@@ -411,12 +414,12 @@
       "auth_method": "oauth_cli",
       "auth_env_names": [],
       "present": false,
-      "authenticated": "false",
+      "authenticated": "partial",
       "smoke_tested": true,
-      "current_status": "FAIL",
+      "current_status": "PARTIAL",
       "preferred_usage": "workspace operations via canonical helper",
       "fallback_usage": "blocked",
-      "notes": "gog not installed"
+      "notes": "Google auth refs exist in OpenClaw auth profiles, but canonical workspace helper (gog) not found locally/remotely"
     },
     {
       "source_id": "clawcodex_internal_extractors",
@@ -435,6 +438,40 @@
       "preferred_usage": "primary internal extraction lane",
       "fallback_usage": "source wrappers created in stage3bb",
       "notes": "Repo present and scripts callable"
+    },
+    {
+      "source_id": "x_twitter_api",
+      "source_family": "social",
+      "purpose": "X/Twitter read-only trend retrieval",
+      "code_entrypoint": "clawcodex skills/newsroom/trends/providers/x_provider.js",
+      "auth_method": "bearer_token",
+      "auth_env_names": [
+        "X_BEARER_TOKEN",
+        "TWITTER_BEARER_TOKEN",
+        "X_API_KEY"
+      ],
+      "present": true,
+      "authenticated": "true",
+      "smoke_tested": true,
+      "current_status": "PASS",
+      "preferred_usage": "read-only search/timeline ingestion via x_provider",
+      "fallback_usage": "browser_crawling public pages when API unavailable",
+      "notes": "Credential detected and live read-only search probe succeeded"
+    },
+    {
+      "source_id": "ssh_laptop_fallback",
+      "source_family": "remote",
+      "purpose": "execute desktop-only retrieval tooling over SSH",
+      "code_entrypoint": "ssh alias macbook-tailnet",
+      "auth_method": "ssh_key",
+      "auth_env_names": [],
+      "present": true,
+      "authenticated": "partial",
+      "smoke_tested": true,
+      "current_status": "PASS",
+      "preferred_usage": "fallback for YouTube/browser workflows requiring desktop context",
+      "fallback_usage": "local server paths",
+      "notes": "BatchMode SSH works; remote /opt/homebrew/bin/yt-dlp detected"
     }
   ]
 }

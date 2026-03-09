@@ -52,10 +52,13 @@ For source-driven tasks, completion review also requires:
 - provenance captured (source path + fallback status),
 - source artifact present (`SOURCE_DOSSIER.md` or `RESEARCH_BUNDLE.md`),
 - explicit partial/blocker statement when upstream source access is limited.
+- source-task compliance check passes before final answer.
+- one repair pass is required when compliance fails first pass.
 
 Execution helpers:
 - `scripts/kernel/verify_task.sh <project_dir>`
 - `scripts/kernel/run_review_gate.sh <project_dir>`
+- `scripts/kernel/post_turn_source_compliance.sh <project_dir>`
 
 ## Git and Verification Rule
 - Use branch-scoped changes.

@@ -65,10 +65,14 @@ For source-driven tasks (retrieval, research, transcripts, archive lookup):
 - Required artifacts: `TASKSPEC.md`, `CHARTER.md`, `PLAN.md`, `STATE.md`, `WORKLOG.md`.
 - Also require one source artifact: `SOURCE_DOSSIER.md` or `RESEARCH_BUNDLE.md` (and `TRANSCRIPT_BUNDLE.md` when transcript/video is in scope).
 - Record provenance path and fallback path attempts before completion.
+- Final answer is invalid until source-task compliance passes.
+- If compliance fails once, run one repair pass to create missing scaffold/provenance artifacts.
 
 Execution helpers:
 - `scripts/kernel/init_task_project.sh <slug> project source`
 - `scripts/kernel/run_review_gate.sh <project_dir>` for source-task checks.
+- `scripts/kernel/source_task_guard.sh <slug> source /home/claw/clawd \"<prompt>\"`
+- `scripts/kernel/post_turn_source_compliance.sh <project_dir>`
 
 ## Delegation and Responsiveness
 For work estimated above 2-3 minutes or naturally parallelizable:
