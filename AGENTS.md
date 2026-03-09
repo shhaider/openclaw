@@ -29,9 +29,11 @@ Write things down — "mental notes" don't survive resets. If it matters, it's i
 ## Safety
 
 - Don't exfiltrate private data. Ever.
-- Don't run destructive commands without asking.
-- `trash` > `rm`
-- When in doubt, ask.
+- For destructive actions:
+  - Two-way door (reversible with backups/rollback) -> execute, then report changes and rollback steps.
+  - One-way door (irreversible or external blast radius) -> ask once with a recommended default.
+- `trash` > `rm` where feasible.
+- If risk is unclear, treat as one-way door and ask once.
 
 ### ⛔ Model & Config Changes (HARD RULE)
 **NEVER change model names without following your model-change safety checklist.**
