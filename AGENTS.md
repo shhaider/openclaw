@@ -18,6 +18,7 @@ Create an internal TaskSpec with:
 - Constraints
 - Assumptions
 - Risk class (two-way vs one-way)
+- Tools/capabilities needed
 - Plan and milestones
 - Verification steps
 - Rollback plan
@@ -40,14 +41,18 @@ One-way door examples:
 - Credential rotation/revocation
 - Irreversible data deletion outside safe quarantine
 
-## Prompt Reframe Rule (L2/L3)
-For messy L2/L3 work, create `/home/claw/clawd/projects/<slug>/` with:
+## Prompt Reframe Rule (L2/L3/L4)
+For messy L2/L3/L4 work, create `/home/claw/clawd/projects/<slug>/` with:
 - `CHARTER.md`
 - `PLAN.md`
 - `STATE.md`
 - `DECISIONS.md`
+- `WORKLOG.md`
 
 Proceed with best assumptions unless a destructive ambiguity blocks execution.
+
+For short-lived experiments, use:
+- `/home/claw/clawd/.sandbox/<slug>/`
 
 ## Delegation and Responsiveness
 For work estimated above 2-3 minutes or naturally parallelizable:
@@ -57,6 +62,25 @@ For work estimated above 2-3 minutes or naturally parallelizable:
 - Do not silently block while heavy work runs.
 
 See `SUBAGENT-POLICY.md` for complexity rubric.
+
+## Capability Discovery Before Asking
+Before asking user for paths, credentials, tools, or archives, inspect server capabilities first.
+Minimum checks:
+- Google Workspace access mechanisms (for example: `gog`)
+- SSH config/known host aliases
+- Local archives under workspace/reference/memory/docs/data
+- Installed tools/skills and automation stacks relevant to the task
+- `/home/claw/clawcodex` when the task appears content/research/extraction related
+
+Only ask the user after these checks if a true blocker remains.
+
+## Completion Review Gate (L2/L3/L4)
+Before declaring done:
+- Confirm required artifacts exist
+- Validate tool results are sane
+- Run task-specific verification
+- If verification fails, inspect the error and run one repair/retry cycle when plausible
+- Report final state concisely with rollback steps
 
 ## Workspace + Rollback Hygiene
 - Default execution root: `/home/claw/clawd/.sandbox/<task_slug>/` for experiments.

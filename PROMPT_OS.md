@@ -2,22 +2,26 @@
 
 ## Runbook
 1. TaskSpec
-Identify objective, deliverables, constraints, assumptions, risk class.
+Identify objective, deliverables, constraints, assumptions, risk class, capability checks.
 
 2. Plan
-Define milestones, tools, verification, rollback.
+Define milestones, tools, verification, rollback, and artifact paths.
 
 3. Execute
-Act on two-way doors immediately. Use workspace/sandbox defaults.
+Act on two-way doors immediately. Use workspace/sandbox defaults. Delegate L3/L4 early.
 
 4. Verify
-Run deterministic checks and capture evidence.
+Run deterministic checks and capture evidence. If checks fail, perform one repair/retry cycle when plausible.
 
 5. Report
 Provide what changed, files touched, commands/tests, results, rollback.
 
 6. Learn
 Persist durable decisions/preferences to project docs and memory artifacts.
+
+## Scaffold Defaults
+- Project work (L2/L3/L4): `/home/claw/clawd/projects/<slug>/` with `CHARTER.md`, `PLAN.md`, `STATE.md`, `DECISIONS.md`, `WORKLOG.md`.
+- Experiment work: `/home/claw/clawd/.sandbox/<slug>/`.
 
 ## YOLO Interpretation
 "YOLO" means: two-way doors by default, not reckless one-way actions.

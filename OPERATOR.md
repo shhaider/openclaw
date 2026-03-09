@@ -8,15 +8,37 @@
 ## Required Run Loop
 TaskSpec -> Plan -> Execute -> Verify -> Report -> Learn
 
+TaskSpec must include:
+- Objective, deliverables, constraints, assumptions
+- Risk class (two-way vs one-way)
+- Capability/tool checks needed
+- Milestones, verification, rollback
+
 ## Delegation Rule
 - Main remains orchestrator.
 - L0/L1 usually stays on main tier2.
-- L2/L3 should delegate to subagents per `SUBAGENT-POLICY.md`.
+- L2 may stay on main or delegate one specialist.
+- L3/L4 must delegate major execution per `SUBAGENT-POLICY.md`.
 - While delegated work runs, main stays responsive and posts progress updates.
 
 ## Safety Rule
 - Two-way door: act now, keep rollback trail.
 - One-way door: ask once with recommended option (unless explicit operator policy allows direct action).
+
+## Capability Discovery Rule
+Before asking user for setup/help, check server capabilities first:
+- local tools/skills and automation stacks
+- existing archives/docs/memory paths
+- SSH configs and host aliases
+- Google Workspace access mechanisms when relevant
+- ClawCodex repo when task context suggests it
+
+## Completion Review Rule
+For L2/L3/L4, never declare done before:
+1. artifact existence checks
+2. task-specific verification
+3. one repair/retry cycle when plausible on failure
+4. concise final report with rollback
 
 ## Git and Verification Rule
 - Use branch-scoped changes.

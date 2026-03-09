@@ -12,13 +12,21 @@ This policy defines deterministic complexity routing for delegation. Main stays 
   - Implementer (tier3)
   - Verifier (tier2 or tier3)
   - Optional retrieval/OSINT helper (tier2)
+- L4: multi-domain project with staged delivery -> mandatory multi-subagent plan plus milestone checkpoints and merge reviews.
 
 ## Main Agent Behavior
 
-- Dispatch subagents quickly when task is L2/L3.
+- Dispatch subagents quickly when task is L3/L4 (or L2 when beneficial).
 - Respond immediately with a short status: "Dispatched; results will arrive."
 - Stay responsive to follow-up messages while subagents run.
 - Do not hold the entire heavy task on main when delegation is applicable.
+
+## Ownership and Non-Duplication
+
+- Assign each subagent a named role, owner, and output artifact path.
+- Subagents should write to distinct files/sections.
+- Do not assign identical work to two subagents unless deliberate compare/critique is requested.
+- Orchestrator performs one final merge pass and reports conflicts/resolution.
 
 ## Safety and Rollback
 
