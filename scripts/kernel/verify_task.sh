@@ -20,6 +20,7 @@ mapfile -t cmds < <( { collect_cmds "$project_dir/PLAN.md"; collect_cmds "$proje
 
 if [ ${#cmds[@]} -eq 0 ]; then
   echo "NO_VERIFY_COMMANDS" | tee "$verify_dir/summary.txt"
+  echo "NO_VERIFY_COMMANDS" > "$verify_dir/cmd_0.log"
   exit 0
 fi
 

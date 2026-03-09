@@ -1,0 +1,305 @@
+{
+  "auth_matrix": [
+    {
+      "source_id": "newsapi_ai",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [
+        "NEWSAPI_AI_TOKEN"
+      ],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": true,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "youtube_data_api",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [
+        "YOUTUBE_API_KEY"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "youtube_transcript_lib",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "youtube_ytdlp",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": true,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "youtube_whisper_fallback",
+      "auth_class": "AUTH_UNKNOWN",
+      "auth_env_names": [],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": true,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "youtube_gemini_video_watch",
+      "auth_class": "AUTH_UNKNOWN",
+      "auth_env_names": [
+        "GEMINI_API_KEY"
+      ],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": true,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "podcastindex",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [
+        "PODCASTINDEX_API_KEY",
+        "PODCASTINDEX_API_SECRET"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "spotify_podcast_discovery",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [
+        "SPOTIFY_CLIENT_ID",
+        "SPOTIFY_CLIENT_SECRET"
+      ],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "podcast_rss",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "openalex",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [
+        "OPENALEX_API_KEY"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "crossref",
+      "auth_class": "AUTH_UNKNOWN",
+      "auth_env_names": [
+        "CROSSREF_MAILTO"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "pubmed",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [
+        "NCBI_API_KEY"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "semantic_scholar",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [
+        "SEMANTIC_SCHOLAR_API_KEY"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": true,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "wikipedia",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "wikidata",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "orcid",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "openlibrary",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "gutenberg",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "google_search_api",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [
+        "GOOGLE_SEARCH_API_KEY",
+        "GOOGLE_CUSTOM_SEARCH_CX"
+      ],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "rss_generic",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "crawlee_browser",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": true,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "playwright_browser",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "scrapling_crawler",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "pinchtab_browser_service",
+      "auth_class": "AUTH_NOT_REQUIRED",
+      "auth_env_names": [],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "vpn_residential",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [
+        "SCRAPING_PROXY_URL",
+        "HTTPS_PROXY",
+        "HTTP_PROXY",
+        "ALL_PROXY"
+      ],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": true
+    },
+    {
+      "source_id": "google_workspace_gog",
+      "auth_class": "AUTH_MISSING",
+      "auth_env_names": [],
+      "reachable_from_server": "unknown",
+      "blocked_by_missing_credential": true,
+      "blocked_by_missing_binary_or_package": true,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    },
+    {
+      "source_id": "clawcodex_internal_extractors",
+      "auth_class": "AUTH_PRESENT",
+      "auth_env_names": [
+        "NEWSROOM_*",
+        "VOICE_*"
+      ],
+      "reachable_from_server": "yes",
+      "blocked_by_missing_credential": false,
+      "blocked_by_missing_binary_or_package": false,
+      "blocked_by_rate_limit_or_antibot": false,
+      "blocked_by_vpn_or_proxy_requirement": false
+    }
+  ]
+}

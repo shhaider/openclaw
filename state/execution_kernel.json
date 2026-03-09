@@ -32,6 +32,13 @@
     "gateScript": "scripts/kernel/run_review_gate.sh",
     "verifyScript": "scripts/kernel/verify_task.sh"
   },
+  "sourceTaskPolicy": {
+    "mandatoryFor": ["L2", "L3", "L4"],
+    "taskFamilies": ["retrieval", "research", "ingestion", "transcript", "archive_lookup"],
+    "requiredArtifacts": ["TASKSPEC.md", "CHARTER.md", "PLAN.md", "STATE.md", "WORKLOG.md"],
+    "requiredSourceArtifacts": ["SOURCE_DOSSIER.md or RESEARCH_BUNDLE.md"],
+    "requiredProvenance": ["status.json or provenance artifact"]
+  },
   "capabilityGatePolicy": {
     "mandatoryBeforeAskingUserForSetup": true,
     "script": "scripts/kernel/check_capability.sh",

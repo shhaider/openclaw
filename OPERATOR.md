@@ -48,6 +48,11 @@ For L2/L3/L4, never declare done before:
 3. one repair/retry cycle when plausible on failure
 4. concise final report with rollback
 
+For source-driven tasks, completion review also requires:
+- provenance captured (source path + fallback status),
+- source artifact present (`SOURCE_DOSSIER.md` or `RESEARCH_BUNDLE.md`),
+- explicit partial/blocker statement when upstream source access is limited.
+
 Execution helpers:
 - `scripts/kernel/verify_task.sh <project_dir>`
 - `scripts/kernel/run_review_gate.sh <project_dir>`

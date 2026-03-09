@@ -10,6 +10,11 @@ Apply this gate before declaring L2/L3/L4 tasks done.
 5. One repair/retry cycle when plausible
 6. Final concise report
 
+For source-driven tasks, add:
+7. Provenance check (source path used, fallback attempted/skipped with reason)
+8. Source artifact check (`SOURCE_DOSSIER.md` or `RESEARCH_BUNDLE.md`)
+9. Partial-completion disclosure when data access is blocked or rate-limited
+
 ## Verification Examples
 - Software: build/test/lint/manual run as applicable.
 - Retrieval/research: source exists, content matches request, blockers documented if partial.

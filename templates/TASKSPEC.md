@@ -20,6 +20,13 @@
 - capability_group:
 - availability_check:
 
+## Source Task (if applicable)
+- Source Task: no
+- Source Family:
+- Preferred Path:
+- Fallback Path:
+- Provenance Artifact:
+
 ## Modules / Work Graph
 - module_id:
   - owner:

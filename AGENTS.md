@@ -59,6 +59,17 @@ For short-lived experiments, use:
 Execution helper:
 - Initialize scaffold via `scripts/kernel/init_task_project.sh <slug> project|sandbox` when possible.
 
+## Source-Task Enforcement (L2/L3/L4 Retrieval/Research/Ingestion)
+For source-driven tasks (retrieval, research, transcripts, archive lookup):
+- Project scaffold is mandatory unless the task is truly L0/L1.
+- Required artifacts: `TASKSPEC.md`, `CHARTER.md`, `PLAN.md`, `STATE.md`, `WORKLOG.md`.
+- Also require one source artifact: `SOURCE_DOSSIER.md` or `RESEARCH_BUNDLE.md` (and `TRANSCRIPT_BUNDLE.md` when transcript/video is in scope).
+- Record provenance path and fallback path attempts before completion.
+
+Execution helpers:
+- `scripts/kernel/init_task_project.sh <slug> project source`
+- `scripts/kernel/run_review_gate.sh <project_dir>` for source-task checks.
+
 ## Delegation and Responsiveness
 For work estimated above 2-3 minutes or naturally parallelizable:
 - Spawn subagents early.
