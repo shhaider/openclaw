@@ -347,3 +347,4 @@ Bridge workers for ALL teams appear to terminate shortly after startup. T1-T4 ta
 
 ### Telegram
 Sent — reason: T1 wiki ingest stalled (team effectively blocked); bridge worker systemic issue noted.
+| 2026-03-13 22:01 UTC | HEALTH-WATCHDOG | Teams 1-4,6: 1 worker each, inbox=0. Team 5: 0 workers, inbox=0 (last log: 'Terminated'). No restarts needed. All clear. |
