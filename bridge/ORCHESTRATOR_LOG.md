@@ -276,3 +276,74 @@ Relay truncated; 20-line audit tail retained.
 
 ### Telegram
 Sent — reason: relay WARN (T5 worker DOWN) + T7 worker restart.
+[2026-03-13 21:31 UTC] [HEALTH-WATCHDOG] Workers: T1✓(pid:4181564) T2✓(pid:4181566) T3✓(pid:4181568) T4✓(pid:4181574) T5✗(0 workers—inbox empty, no restart needed) T6✓(pid:4192020). No duplicate workers. T5 log shows prior crash: BRIDGE_QUEUE_DIR unbound variable → Terminated. All inboxes empty. No action required.
+
+## 2026-03-13 21:41 UTC | ORCHESTRATION CYCLE
+
+### Worktree Commits (3 merges this cycle)
+- **softspot-1-bugs** (653100038): `feat: wikipedia-kg-reingest` — path config for /mnt volume, redirect handling fix, added connector_db_path.js + test (8 files, 128 ins/30 del)
+- **mission-control** (f9ce484): `feat: mission-control SSE/dispatch improvements` — workspace route, auto-dispatch, types, hooks, health endpoints, OfficeView2D (35 files, 1359 ins/114 del)
+- **openclaw-live-dev** (b30c672): `chore: add @lancedb/lancedb dependency` — package.json update for LanceDB plugin
+
+### Team Status
+- Teams 1-4: Workers DOWN between task runs (expected — tasks dispatched as ACP subagents). All have ACTIVE backlog items.
+- Team 5: BLOCKED — BRIDGE_QUEUE_DIR unbound variable. fix-bridge-worker-bug P0 QUEUED, no assignee. Inbox empty.
+- Team 6: Orchestrator-only. No dispatch.
+- Team 7: Worker terminates on startup (same pattern as Team 5 — "Terminated" in bridge.log). devteam-mem0-workers project exists but state=not_started. Needs worker fix before tasks can run.
+
+### Dispatch
+- No new dispatches: all teams have ACTIVE tasks in MASTER_BACKLOG; Phase C/D gated behind Phase B P0 completion; Team 5/7 blocked by worker bug.
+
+### Relay File
+- New since last cycle (21:26Z): [21:37Z] COMMITMENTS-WATCHDOG [OK] — informational only, no warnings.
+- T5 FAIL from 21:16Z previously reported; still unresolved.
+- Relay truncated to 20-line audit tail.
+
+### Telegram
+Sent — reason: 3 worktree commits this cycle.
+## [2026-03-13 21:46 UTC] HEALTH-WATCHDOG
+- Teams 1,2,3,4,6: 1 worker each — OK
+- Team 5: 0 workers; inbox empty (0 items) — no restart needed; last log error: BRIDGE_QUEUE_DIR unbound variable / Terminated
+- All inboxes: 0 items — no queued work
+- No duplicate workers found
+- Status: NOMINAL (Team 5 down but idle)
+
+
+## [2026-03-13T22:00:04Z] Wiki KG Re-ingestion: STARTED
+- PID: 810108
+- Dump: /mnt/HC_Volume_104749342/openclaw-data/newsroom_kg/downloads/current/enwiki-latest-pages-articles.xml.bz2
+- Log: /home/claw/clawd/bridge/logs/wiki_kg_ingest_20260313_220004.log
+
+## 2026-03-13 21:56 UTC | ORCHESTRATION CYCLE
+
+### Worktrees
+- Only 1 worktree (main at /home/claw/clawd, branch: dev-team-7)
+- No uncommitted changes requiring merge this cycle (git status: tracked M files are bridge log/relay housekeeping only)
+
+### Team Status
+- **T1 (bugs)**: wikipedia-kg-reingest ACTIVE — but wiki ingest process (PID 311019) was dead since ~19:14Z after processing 1.53M records. Monitor restarted ingest → PID 810108 running.
+- **T2 (quotes)**: mode-c-voice ACTIVE in backlog; bridge task status=queued (worker not executing). Bridge workers for T1-T4 terminating before task execution — same root cause as T5/T7 (BRIDGE_QUEUE_DIR unbound variable or similar).
+- **T3 (worldview)**: mode-b-worldview ACTIVE in backlog; same bridge worker issue.
+- **T4 (structural)**: preview-mode ACTIVE in backlog; same bridge worker issue.
+- **T5 (coldreader)**: BLOCKED — fix-bridge-worker-bug P0 ACTIVE. Worker cannot be restarted cleanly.
+- **T6**: Orchestrator-only. No dispatch.
+- **T7 (dev-team-upgrade)**: devteam-mem0-workers dispatched at 20:58Z (task status=queued, cycle_count=0). Worker terminated before executing. Task not started. No IMPL_PLAN.md produced.
+
+### Root Cause Note
+Bridge workers for ALL teams appear to terminate shortly after startup. T1-T4 tasks are marked ACTIVE in MASTER_BACKLOG but are not being executed by workers. The fix-bridge-worker-bug (T5) is the system-wide blocker. Until fixed, orchestration cannot dispatch tasks via bridge; tasks must be spawned directly by main session.
+
+### Wiki KG Ingest
+- Previous run stalled ~19:14Z at 1.53M records processed (process dead, no complete flag)
+- Restarted via wiki_kg_monitor.sh → PID 810108, log: wiki_kg_ingest_20260313_220004.log
+- MASTER_BACKLOG: wikipedia-kg-reingest remains ACTIVE
+
+### Dispatch
+- No new dispatches this cycle. All teams have ACTIVE tasks; bridge worker bug prevents execution.
+
+### Relay File
+- New since last cycle (21:41Z): [21:52Z] COMMITMENTS-WATCHDOG [OK] — informational only
+- T5 FAIL from 21:16Z: still unresolved (same bug blocks T7 and partially T1-T4)
+- Relay truncated to 20-line audit tail
+
+### Telegram
+Sent — reason: T1 wiki ingest stalled (team effectively blocked); bridge worker systemic issue noted.

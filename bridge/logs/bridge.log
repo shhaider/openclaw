@@ -393,3 +393,8 @@
 2026-03-13T21:29:12Z [team_worker.sh] team worker 7 started pid=747645
 2026-03-13T21:29:12Z [team_worker.sh] team 7 executing task=softspot7_20260313T205842Z_688742
 2026-03-13T21:29:16Z [team_worker.sh] team 1 executing task=softspot1_20260313T212912Z_747658
+2026-03-13T21:35:32Z [team_worker.sh] team worker 7 stopped
+2026-03-13T21:35:32Z [team_worker.sh] team 7 completed task=softspot7_20260313T205842Z_688742
+2026-03-13T21:35:32Z [team_worker.sh] team worker 7 stopped
+2026-03-13T21:35:32Z [team_worker.sh] team worker 7 stopped
+2026-03-13T21:40:46Z [team_worker.sh] team 1 completed task=softspot1_20260313T212912Z_747658

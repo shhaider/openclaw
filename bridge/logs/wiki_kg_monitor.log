@@ -7,3 +7,6 @@
 [2026-03-13T17:40:29Z] [wiki_kg_monitor] Done. Monitor will detect completion on next run (flag: /home/claw/clawd/bridge/.wiki_kg_complete)
 [2026-03-13T18:37:04Z] [wiki_kg_monitor] Wiki KG ingest is already running. Nothing to do.
 [2026-03-13T18:37:04Z] [wiki_kg_monitor] PID: 311019
+[2026-03-13T22:00:04Z] [wiki_kg_monitor] Starting Wikipedia KG ingest (dump: /mnt/HC_Volume_104749342/openclaw-data/newsroom_kg/downloads/current/enwiki-latest-pages-articles.xml.bz2)...
+[2026-03-13T22:00:04Z] [wiki_kg_monitor] Ingest started (PID: 810108, log: /home/claw/clawd/bridge/logs/wiki_kg_ingest_20260313_220004.log)
+[2026-03-13T22:00:04Z] [wiki_kg_monitor] Done. Monitor will detect completion on next run (flag: /home/claw/clawd/bridge/.wiki_kg_complete)
