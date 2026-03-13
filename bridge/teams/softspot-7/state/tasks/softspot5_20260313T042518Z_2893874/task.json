@@ -1,0 +1,11 @@
+{
+  "prompt": "Optimize the cold reader system. Analyze whether 3 cold reader variants are truly necessary or if fewer targeted readers produce better signal. Create gender-skewed synthetic test personas to check for bias in cold reader feedback. Build a standardized draft evaluation pipeline using the DRAFT_EVALUATION_TEMPLATE.md scoring rubric (7 categories, weighted scores). Expose individual cold reader feedback in the GUI article viewer — each cold reader response should be viewable separately, not just the merged summary. Read the TASKSPEC for full scope.",
+  "complexity": "L3",
+  "priority": "high",
+  "task_id": "softspot5_20260313T042518Z_2893874",
+  "team": "coldreader",
+  "team_num": 5,
+  "branch": "softspot-5-coldreader",
+  "worktree": "/home/claw/softspot-5-coldreader",
+  "accepted_at": "2026-03-13T04:25:18Z"
+}

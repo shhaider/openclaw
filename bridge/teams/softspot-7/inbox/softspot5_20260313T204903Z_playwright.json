@@ -1,0 +1,8 @@
+{
+  "task_id": "softspot5_20260313T204903Z_playwright",
+  "goal": "Add Playwright GUI testing capability to Codex workers. Read /home/claw/clawd/bridge/teams/softspot-5/LEARNINGS.md for context. Deliverable: install @playwright/test in /home/claw/clawcodex, create scripts/test/playwright_smoke.js that launches a headless browser, navigates to the Kanban UI (http://localhost:3000 or wherever the GUI runs), takes a screenshot, and verifies at least one card renders. Also add a playwright.config.js. Output a test run result to /home/claw/clawd/projects/bridge_task_20260313T191653Z_32660/PLAYWRIGHT_SETUP.md documenting what was done.",
+  "mode": "implement",
+  "priority": "P1",
+  "slug": "oc-playwright",
+  "created_at": "2026-03-13T20:50:00Z"
+}

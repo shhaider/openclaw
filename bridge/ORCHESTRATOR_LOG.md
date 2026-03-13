@@ -1,0 +1,217 @@
+# Orchestrator Log
+
+## Format
+[TIMESTAMP] [ACTION] [TEAM/SCOPE] — [Details]
+
+---
+
+## 2026-03-13
+
+[2026-03-13T15:45Z] [AUDIT] ALL — Initial state assessment by Claude
+  - All team branches at commit 414218412 (all Round 1 work merged to dev-orchestrator)
+  - Uncommitted Round 2 work in progress in all Scribblios worktrees (teams 1-4)
+  - Team 5 worker broken (BRIDGE_QUEUE_DIR unbound variable) — fix dispatched
+  - Team 6 orchestrator running but no ORCHESTRATOR_LOG existed — initialized now
+  - Duplicate workers killed (3x per team → 1x per team)
+  - Master backlog created at bridge/MASTER_BACKLOG.md
+  - This playbook initialized
+
+[2026-03-13T15:45Z] [STATUS] Teams 1-4 — Active work in worktrees, codex running
+  - Team 1: phase_handlers.js + package.json modified (Round 2 bug fixes)
+  - Team 2: phase_handlers.js + app.js + index.html + quote test (Round 2 GUI + quotes)
+  - Team 3: phase_handlers.js + worldview profiles (Round 2 worldview)
+  - Team 4: phase_handlers.js + worldview profiles (Round 2 structural)
+
+[2026-03-13T15:45Z] [STATUS] Main branch — 20+ commits behind dev-orchestrator
+  - dev-orchestrator has all Round 1 work plus Round 2 merges pending
+  - main frozen (correct — don't touch until dev-orchestrator proven stable)
+
+[2026-03-13T16:08Z] [HEALTH] ALL — Duplicate workers killed (3x→1x teams 1-4, 2x→1x teams 5-6). Team 5 BRIDGE_QUEUE_DIR error confirmed still present. All inboxes empty.
+
+[2026-03-13T16:22Z] [CYCLE] ALL — Orchestration cycle executed
+  Commits: T1(fe269c1) T2(485e54b) T3(a3493da) T4(c811297)
+  Merges: T2→dev ✓, T4→dev ✓, T3→dev ✓ (conflict: worldview profiles resolved), T1→dev ✓ (conflict: worldview_testuser resolved)
+  Syntax checks: phase_handlers.js ✓ app.js ✓ server.js ✓ manifest.js ✓
+  dev-orchestrator HEAD: 9e60c582c
+  All worktrees synced to 9e60c582c
+
+[2026-03-13T16:25Z] [DISPATCH] T1 — jest runner fix (softspot1_20260313T162525Z_149387)
+[2026-03-13T16:25Z] [DISPATCH] T2 — quote pipeline e2e + form field propagation (softspot2_20260313T162525Z_149423)
+[2026-03-13T16:25Z] [DISPATCH] T3 — timeout fixes (600s) + gating GUI (softspot3_20260313T162525Z_149441)
+[2026-03-13T16:25Z] [DISPATCH] T4 — VoiceVault enable + KG enable [HIGH PRIORITY] (softspot4_20260313T162525Z_149385)
+[2026-03-13T16:25Z] [STATUS] T5 — BRIDGE_QUEUE_DIR bug still unresolved, Sprint 0 blocked
+[2026-03-13T16:25Z] [STATUS] main — still 20+ commits behind dev-orchestrator (frozen, correct)
+[2026-03-13T16:26Z] [HEALTH] ALL — Duplicate workers killed again (recurring respawn issue). Team 5 BRIDGE_QUEUE_DIR error still present — fix pending. All workers now 1x each.
+[2026-03-13T16:41Z] [HEALTH] ALL — Dupes killed (4th time). Root cause identified: staging harness cron (run_cycle.sh every 15min at /mnt/HC_Volume_104749342) likely calls start_all_workers.sh. Needs investigation to stop respawn. Team 5 BRIDGE_QUEUE_DIR error persists.
+[2026-03-13T16:53Z] [MERGE] T2 — feat: custom word count, subform+purpose_detail propagation, project_input module (e24f76375)
+[2026-03-13T16:53Z] [MERGE] T3 — fix: research/reasoning_check timeouts 600s, syncManifestOptionsFromDisk (b36e8a469)
+[2026-03-13T16:53Z] [MERGE] T4 — feat: VoiceVault voice_rag enabled, KG enabled, 40-doc corpus imported + profiles built (aaad8da91)
+[2026-03-13T16:53Z] [SYNTAX] ALL — phase_handlers.js OK, server.js OK, app.js OK, router.js OK
+[2026-03-13T16:53Z] [SYNC] T2/T3/T4 branches synced to dev-orchestrator HEAD (7db034ecf)
+[2026-03-13T16:53Z] [STATUS] T1: clean (no changes — Round 2 Jest/KG tasks still in progress). T5: BLOCKED (BRIDGE_QUEUE_DIR bug). T6: idle.
+[2026-03-13T16:56Z] [HEALTH] ALL — Routine check. Dupes killed if present. T5 error persists.
+[2026-03-13T17:11Z] [HEALTH] Routine — dupes killed, T5 error persists (fix pending approval).
+
+## [2026-03-13T17:19:00Z] Subagent Build: Kanban + Testing Suite + Wiki KG Monitor
+
+### What was built:
+
+**TASK 1 — Kanban Board updated** (`/home/claw/clawcodex/skills/newsroom/gui/public/kanban.html`):
+- Added CSS for 3 new team classes: `.openclaw` (#00cec9), `.orchestrator` (#fd79a8), `.testing` (#fdcb6e)
+- Extended `getTeamClass()` to handle 'openclaw', 'open claw', 'orchestrator', 'testing', 'qa'
+- Added 7 new cards (c29–c35): OpenClaw Sprint 0, Orchestration Cycles, Testing Suite, Wiki KG, Merge Gate, Memory Upgrade, Blocker Protocol
+- Updated filter button arrays to include new team labels
+
+**TASK 2 — Testing Suite Spec** (`/home/claw/clawcodex/skills/newsroom/project-management/TESTING_SUITE_SPEC.md`):
+- 12-phase spec: syntax → unit → server → API → GUI → e2e → tabs → stages → forms → cold reader → voicevault → quality
+- Test article: "The history of jazz music in New Orleans" (proof-mode, 50-word target)
+- Each phase includes exact commands, pass/fail criteria
+- Master run script with `--stop-on-fail` flag and automated merge gate integration
+
+**TASK 3 — Wiki KG Monitor** (`/home/claw/clawd/scripts/bridge/wiki_kg_monitor.sh`):
+- Idempotent: safe to run from cron
+- Checks `.wiki_kg_complete` flag → if set, marks MASTER_BACKLOG QUEUED→DONE, appends to ORCHESTRATOR_LOG
+- Checks if ingest already running (ps aux) → skips if so
+- If neither: reads dump path from config.json and starts ingest in background with nohup
+- Executable bit set
+
+[2026-03-13T17:30Z] [ORCHESTRATION] Cycle complete. Workers: all 1x, clean. No uncommitted changes. Updated MASTER_BACKLOG (4 items marked DONE). Dispatched: T1=wikiquote-title-repair, T2=quote-pipeline-e2e, T3=gating-gui, T4=evaluator-3stage. Wiki KG: no dump file found in config — needs dump path configured before automation can run.
+[2026-03-13T17:31Z] [NOTE] Wiki dump fixture found at /mnt/HC_Volume_104749342/openclaw-data/workers/clawcodex-staging/skills/newsroom/wikimedia_kg/test_fixtures/enwiki_mini_pages_articles.xml.bz2 — check for full dump nearby to unblock KG re-ingestion
+[2026-03-13T17:40Z] [DISCOVERY] Wiki dumps found at /mnt/HC_Volume_104749342/openclaw-data/newsroom_kg/downloads/current/. Config updated. KG ingestion can now proceed.
+
+## [2026-03-13T17:40:29Z] Wiki KG Re-ingestion: STARTED
+- PID: 311019
+- Dump: /mnt/HC_Volume_104749342/openclaw-data/newsroom_kg/downloads/current/enwiki-latest-pages-articles.xml.bz2
+- Log: /home/claw/clawd/bridge/logs/wiki_kg_ingest_20260313_174029.log
+[2026-03-13T17:40Z] [HEALTH] Heartbeat check: memory file exists, no alerts. Wiki KG ingest now RUNNING (PID 311019) — dump found at /mnt volume. Config updated.
+| 2026-03-13 17:40 UTC | HEALTH CHECK | Teams 1-5: 1 worker each ✓ | Team 6: had 2 PIDs (311516/311517 stale, already gone; active=4192020) — cleaned up | No inbox dirs found — no restarts needed | Team-5 log warn: BRIDGE_QUEUE_DIR unbound variable (worker still running) | No action required |
+## 2026-03-13 17:57 UTC | Health watchdog: Teams 1-5 OK (1 worker each, queues empty). Team 6 had 2 workers — killed duplicate PID 4192018, kept 4192020. Team 5 log last line: BRIDGE_QUEUE_DIR unbound variable error (pre-existing). No workers down, no restarts needed.
+| 2026-03-13 18:12 UTC | HEALTH CHECK | All 6 team workers running (1 each, no duplicates). Inbox dirs missing (bridge queue not provisioned). Team-5 log shows BRIDGE_QUEUE_DIR unbound var error — worker alive but queue env misconfigured. No workers down; no restarts needed. No alert sent. |
+
+## 2026-03-13 18:27 UTC | ORCHESTRATION CYCLE
+
+### Previous Cycle Work (17:30-17:57 UTC) — Confirmed Merged
+All 4 tasks dispatched at 17:30Z completed and merged by 17:57Z:
+- `a22f633de` merge: T1 — KG repair script rewrite, dump-based title recovery (wikiquote-title-repair ✓)
+- `f53b0b367` merge: T2 — quote normalizeQuoteIntegrationVariantCode, buildQuoteArtifact (quote-pipeline-e2e ✓)
+- `b819a9616` merge: T3 — review gate refactor, reviewDecisions map, pipeline_runner module (gating-gui ✓)
+- `2e140c5f1` merge: T4 — draft evaluation phase C, DraftEvaluator agents 22-26, clampTenScore (evaluator-3stage ✓)
+- dev-orchestrator HEAD: 2e140c5f1
+
+### This Cycle (18:22-18:27 UTC)
+- Worktrees: No uncommitted changes in any team branch
+- Merges: None needed (all work already merged)
+- Syntax: phase_handlers.js OK, server.js OK (carried from last merge check)
+- Sync: All 4 team branches fast-forwarded to dev-orchestrator HEAD (2e140c5f1)
+- Outboxes: Cleared (5+4+3+4 stale signals removed)
+
+### Wiki KG Ingest
+- PID 311019 still running — 490K pages processed at ~180/s, elapsed 2704s
+- Estimated 22M total pages → ~30+ hours remaining
+- T1 is NOT blocked by KG; it runs in background
+
+### Backlog Updates
+- wikiquote-title-repair → DONE
+- quote-pipeline-e2e → DONE
+- gating-gui → DONE
+- evaluator-3stage → DONE
+- mode-b-worldview → ACTIVE
+- mode-c-voice → ACTIVE
+- preview-mode → ACTIVE
+
+### Dispatched This Cycle
+- T1 (softspot1_20260313T182650Z_382258): Jest runner verification — run all suites, fix failures, flag .jest_all_green to close Phase B gate
+- T2 (softspot2_20260313T182650Z_382275): mode-c-voice — combined worldview + voice profile injection (Phase C P1)
+- T3 (softspot3_20260313T182650Z_382293): mode-b-worldview — worldview doc parsing + pipeline injection (Phase C P1)
+- T4 (softspot4_20260313T182650Z_382257): preview-mode — single-section tone preview endpoint + GUI (Phase C P2)
+
+### Status
+- T5 (openclaw): BRIDGE_QUEUE_DIR unbound variable error persists; worker alive but queue broken
+- Workers: 6 teams × 1 worker each (no duplicates)
+- Wiki KG: running in background (PID 311019)
+| 2026-03-13 18:27 UTC | All 6 workers running (1 each, no duplicates). All inboxes empty. Team-5 log shows stale error: 'BRIDGE_QUEUE_DIR: unbound variable' (worker still active). No restarts needed. |
+| 2026-03-13 18:42 UTC | All 6 workers UP (1 each). No inbox backlog. Team-5 log last line: 'BRIDGE_QUEUE_DIR: unbound variable' (worker still running PID 277517). No action taken. |
+## [2026-03-13 18:57 UTC] HEALTH CHECK — All 6 workers running (1 PID each). All inboxes empty. Team-5 log last line: 'BRIDGE_QUEUE_DIR: unbound variable' (pre-existing script env issue; worker is still alive). No restarts needed.
+[2026-03-13T19:03Z] commitments-llm-watchdog: PASS video-avatar-pipeline/RESEARCH_BUNDLE.md (10809B) — ladder 0→1 next@19:18Z
+[2026-03-13T19:03Z] commitments-llm-watchdog: PASS email-triage-system/RESEARCH_BUNDLE.md (11726B) — ladder 0→1 next@19:18Z
+[2026-03-13T19:03Z] commitments-llm-watchdog: PASS openclaw-memory-upgrades/TASKSPEC.md (127B) — ladder 0→1 next@19:18Z
+| 2026-03-13 19:12 UTC | All 6 workers running (1 each) | No duplicate workers | Inboxes: dirs missing (no queue pressure) | Team 5 last log: 'BRIDGE_QUEUE_DIR: unbound variable' (script config issue, worker still running) | No action taken |
+2026-03-13T19:18Z [commitments-llm-watchdog] PASS: video-avatar-pipeline/RESEARCH_BUNDLE.md exists+nonempty (ladder 1→2, next 19:48Z)
+2026-03-13T19:18Z [commitments-llm-watchdog] PASS: email-triage-system/RESEARCH_BUNDLE.md exists+nonempty (ladder 1→2, next 19:48Z)
+2026-03-13T19:18Z [commitments-llm-watchdog] PASS: openclaw-memory-upgrades/TASKSPEC.md exists+nonempty (ladder 1→2, next 19:48Z)
+| 2026-03-13 19:27 UTC | Teams 1-4,6: 1 worker each (OK). Team 5: 0 workers, inbox dir missing (no queued items — no restart needed). Team 5 log tail shows WORKER_ALREADY_RUNNING + BRIDGE_QUEUE_DIR unbound variable + Terminated (script error on last run). No duplicate workers. No action taken. |
+| 2026-03-13 19:42 UTC | T1:ok T2:ok T3:ok T4:ok T5:down(inbox=0,last_err=BRIDGE_QUEUE_DIR unbound) T6:ok | no restarts needed (inbox empty) |
+[2026-03-13T19:52Z] COMMITMENTS-WATCHDOG: PASS — video-avatar-pipeline/RESEARCH_BUNDLE.md EXISTS (ladder 2→3, next 20:52Z)
+[2026-03-13T19:52Z] COMMITMENTS-WATCHDOG: PASS — email-triage-system/RESEARCH_BUNDLE.md EXISTS (ladder 2→3, next 20:52Z)
+[2026-03-13T19:52Z] COMMITMENTS-WATCHDOG: PASS — openclaw-memory-upgrades/TASKSPEC.md EXISTS (ladder 2→3, next 20:52Z)
+
+## 2026-03-13 19:56 UTC | ORCHESTRATION CYCLE
+
+- Worktrees checked: softspot-1..4 + openclaw-dev
+- Uncommitted changes: none
+- Merged: clawcodex softspot-4-structural → dev-orchestrator
+  - Merge commit: 5b018851d
+  - Includes: e67772d93 (tone preview section rewrite) + cc81df4ae (tone preview helper tests)
+  - Syntax checks: node --check OK for phase_handlers.js, gui/server.js, gui/public/app.js
+- Other teams (1-3): no new commits (branches behind dev-orchestrator; no ahead commits)
+- Team 5 (openclaw-dev): softspot-claw-dev is ahead of main by 1 commit (4eada468) but repo has no dev-orchestrator branch → needs decision on merge target
+
+Dispatch: none (teams marked ACTIVE in MASTER_BACKLOG).
+Blockers: Team 5 merge target unclear; historical BRIDGE_QUEUE_DIR unbound-variable issue remains noted in prior logs.
+2026-03-13 20:01:47 UTC | SOFTSPOT healthcheck | team1 workers=1 inbox=0 killed=- restarted=no team2 workers=1 inbox=0 killed=- restarted=no team3 workers=1 inbox=0 killed=- restarted=no team4 workers=1 inbox=0 killed=- restarted=no team5 workers=0 inbox=0 killed=- restarted=no team6 workers=1 inbox=0 killed=- restarted=no | team5_log_lastline=Terminated
+2026-03-13T20:08:58Z [commitments-llm-watchdog] FAIL google-workspace-kg RESEARCH_BUNDLE.md missing; ladder reset step=0 next=20:12UTC; subagent spawned (gws-kg-research-bundle)
+
+## 2026-03-13 20:11 UTC | ORCHESTRATION CYCLE
+
+### Worktree Status
+- T1 (softspot-1-bugs): clean — ACTIVE: timeout-config, jest-runner-fix
+- T2 (softspot-2-quotes): clean — ACTIVE: round2-gui-buttons, mode-c-voice
+- T3 (softspot-3-worldview): clean — ACTIVE: round2-worldview, mode-b-worldview
+- T4 (softspot-4-structural): clean — ACTIVE: round2-subform, preview-mode
+- T5 (softspot-5-coldreader): 1 commit ahead → MERGED
+
+### Merge
+- Branch: softspot-5-coldreader → dev-orchestrator
+- Commit: 34aed7d5a (merge) ← 536e65819 (docs: GUI design reference §17.3 + mobile UI research + AGENT.md mandatory design refs)
+- Changes: AGENT.md mandatory design-reference block; GUI_DESIGN_REFERENCE.md §17.3 Scribblios SPA contracts; MOBILE_UI_RESEARCH.md (new)
+- Syntax checks: phase_handlers.js OK | server.js OK | app.js OK
+- Worktree fast-forwarded to 34aed7d5a ✓
+
+### Dispatch
+- None — all teams ACTIVE on current tasks
+
+### Blockers
+- T5 (openclaw): BRIDGE_QUEUE_DIR unbound variable (pre-existing; inbox empty, no action needed)
+- Wiki KG ingest: background process continues (490K+ pages processed, ~30h remaining)
+| 2026-03-13 20:15 UTC | HEALTH | Teams 1-4,6: 1 worker each, queues empty. Team 5: 0 workers, queue empty — no restart needed. Last log line: BRIDGE_QUEUE_DIR unbound variable / Terminated. No action required. |
+2026-03-13T20:16:03Z [commitments-llm-watchdog] PASS google-workspace-kg RESEARCH_BUNDLE.md created (599 lines); ladder step=1 next=20:30UTC
+
+## 2026-03-13 20:26 UTC | ORCHESTRATION CYCLE
+
+### Worktree Status
+All 5 Scribblios worktrees clean — no commits ahead of dev-orchestrator:
+- T1 (softspot-1-bugs): clean | ACTIVE: timeout-config, jest-runner-fix
+- T2 (softspot-2-quotes): clean | ACTIVE: round2-gui-buttons, mode-c-voice
+- T3 (softspot-3-worldview): clean | ACTIVE: round2-worldview, mode-b-worldview
+- T4 (softspot-4-structural): clean | ACTIVE: round2-subform, preview-mode
+- T5 (softspot-5-coldreader): clean (fast-forwarded last cycle, no new commits)
+
+### Merges
+None — no worktree ahead of dev-orchestrator.
+
+### Dispatch
+None — all teams remain ACTIVE on current tasks; no QUEUED items eligible for dispatch until active tasks complete.
+
+### Relay File
+One new entry since last cycle (20:22Z COMMITMENTS-WATCHDOG OK): 8 commitments healthy, 0 past due. Severity: INFO only — no action required.
+
+### Blockers
+- T5 OpenClaw: BRIDGE_QUEUE_DIR unbound variable (pre-existing; inbox empty, no restart needed)
+- GWS-KG commitments-llm-watchdog: had 1 timeout error but self-recovered (RESEARCH_BUNDLE.md now exists, ladder at step=1)
+
+### No Telegram required
+Conditions not met: no merge, no new blocker, relay entries are INFO only.
+| 2026-03-13 20:30 UTC | Teams 1-4,6: 1 worker each, inbox empty. Team 5: 0 workers, inbox empty (no restart needed). T5 last log error: BRIDGE_QUEUE_DIR unbound variable / Terminated. No action required. |
+| 2026-03-13 20:45 UTC | Health check | Teams 1-4,6: OK (1 worker each, 0 queue). Team 5: 0 workers, 0 queue — not restarted (empty queue). Last log: "Terminated" (BRIDGE_QUEUE_DIR unbound variable). No action required. |
+
+| 2026-03-13T20:48 UTC | Team 7 bootstrapped (dev-team-upgrade lane). First task: mem0 integration research. |
