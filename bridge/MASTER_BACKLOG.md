@@ -72,8 +72,8 @@
 ### Sprint 0 — Mobilization (CURRENT)
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P0 | 5 | ACTIVE | fix-bridge-worker-bug | Fix BRIDGE_QUEUE_DIR unbound variable |
-| P0 | 5 | QUEUED | oc-ss-1-skeleton | Create SoftSpot extension skeleton with team registry |
+| P0 | 5 | DONE | fix-bridge-worker-bug | Fix BRIDGE_QUEUE_DIR unbound variable |
+| P0 | 5 | ACTIVE | oc-ss-1-skeleton | Create SoftSpot extension skeleton with team registry |
 | P0 | 5 | QUEUED | oc-1-runtime-inventory | Build runtime and version inventory |
 | P0 | 5 | QUEUED | oc-2-integration-inventory | Build integration and channel inventory |
 

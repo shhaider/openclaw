@@ -348,3 +348,36 @@ Bridge workers for ALL teams appear to terminate shortly after startup. T1-T4 ta
 ### Telegram
 Sent — reason: T1 wiki ingest stalled (team effectively blocked); bridge worker systemic issue noted.
 | 2026-03-13 22:01 UTC | HEALTH-WATCHDOG | Teams 1-4,6: 1 worker each, inbox=0. Team 5: 0 workers, inbox=0 (last log: 'Terminated'). No restarts needed. All clear. |
+
+## 2026-03-13 22:12 UTC | ORCHESTRATION CYCLE
+
+### Worktrees
+- 1 worktree: /home/claw/clawd (branch: dev-team-7)
+- Housekeeping changes (bridge logs, relay) committed → 1ba3f4d
+
+### Team Status
+- **T1 (bugs)**: wiki-kg-reingest ACTIVE — PID 810108 running, at 25,000 records processed (rate ~28/s, ~12 min elapsed). Healthy.
+- **T2 (quotes)**: mode-c-voice ACTIVE in backlog; worker (PID 4181566) polling, no inbox items.
+- **T3 (worldview)**: mode-b-worldview ACTIVE; worker polling, no inbox items.
+- **T4 (structural)**: preview-mode ACTIVE; worker polling, no inbox items.
+- **T5 (openclaw)**: fix-bridge-worker-bug → marked DONE. Worker PID 831173 UP (healthy, started 22:09Z). Dispatched oc-ss-1-skeleton (P0, Sprint 0).
+- **T6**: Orchestrator-only. No dispatch.
+- **T7 (dev-team-upgrade)**: Worker NO_PID (still terminating on startup). devteam-mem0-workers blocked. Root cause: Terminated signal, possibly lock conflict with clawd main workspace.
+
+### Root Cause Note (T7)
+T7 uses SOFTSPOT_WORKTREE=/home/claw/clawd — same as orchestrator workspace. Possible file lock conflict. Recommend: diagnose separately, assign T7 its own worktree path.
+
+### Wiki KG Ingest (T1)
+- PID 810108 running. 25K records/12 min. Expected: 510K dirs ≈ ~3h at current rate.
+- Log: bridge/logs/wiki_kg_ingest_20260313_220004.log
+
+### Dispatch
+- **T5 → oc-ss-1-skeleton**: DISPATCHED (P0, Sprint 0) to inbox. Worker will pick up within 15s poll cycle.
+- MASTER_BACKLOG: fix-bridge-worker-bug → DONE; oc-ss-1-skeleton → ACTIVE
+
+### Relay File
+- New entries since 21:56Z cycle: [22:07Z] COMMITMENTS-WATCHDOG [OK] — google-workspace-kg ladder 3→4. Informational only, no warnings.
+- Relay: 12 lines, no truncation needed.
+
+### Telegram
+Not sent — no new blockers, no merge, no relay warnings. T7 blocker previously reported.
