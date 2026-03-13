@@ -11,7 +11,8 @@
 - If alerts exist: **Use the `slack` skill** to post them to your ops channel, then clear the file
 
 ### 3. Memory Capture
-- Run: `python3 $OPENCLAW_WORKSPACE/scripts/taskrunner/runner.py memory_capture`
+- Run: `python3 /home/claw/clawd/scripts/taskrunner/runner.py memory_capture 2>/dev/null || true`
+- If script is missing, skip silently — do not block heartbeat
 - This ensures today's context is being captured
 
 ### 4. STATE.md Maintenance

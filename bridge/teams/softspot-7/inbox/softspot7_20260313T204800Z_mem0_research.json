@@ -1,8 +1,0 @@
-{
-  "task_id": "softspot7_20260313T204800Z_mem0_research",
-  "goal": "Research mem0 integration for Codex workers: read /home/claw/clawd/projects/devteam-memory-upgrade/TASKSPEC.md (will exist soon) and produce an implementation plan at /home/claw/clawd/projects/devteam-memory-upgrade/IMPL_PLAN.md",
-  "mode": "research",
-  "priority": "P1",
-  "slug": "devteam-mem0-research",
-  "created_at": "2026-03-13T20:48:00Z"
-}

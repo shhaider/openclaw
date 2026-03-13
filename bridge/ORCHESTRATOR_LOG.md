@@ -215,3 +215,4 @@ Conditions not met: no merge, no new blocker, relay entries are INFO only.
 | 2026-03-13 20:45 UTC | Health check | Teams 1-4,6: OK (1 worker each, 0 queue). Team 5: 0 workers, 0 queue — not restarted (empty queue). Last log: "Terminated" (BRIDGE_QUEUE_DIR unbound variable). No action required. |
 
 | 2026-03-13T20:48 UTC | Team 7 bootstrapped (dev-team-upgrade lane). First task: mem0 integration research. |
+| 2026-03-13 21:01 UTC | HEALTH-WATCHDOG | All 6 workers running (1 each). Inboxes empty. Team-5 log tail: 'Terminated' after 'BRIDGE_QUEUE_DIR: unbound variable' — historical artifact, worker is currently live (PID 688840). No action needed. |
