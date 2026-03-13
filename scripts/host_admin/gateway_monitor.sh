@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
 # gateway_monitor.sh — Self-healing gateway monitor
-# Stored in: /home/claw/clawd/scripts/host_admin/ (git-tracked, never wiped)
-# Design principles:
-#   1. Scripts in git repo, not .openclaw (which gets reset)
-#   2. Telegram notification via direct bot API curl (no openclaw needed)
-#   3. Restart first, Codex only if restart fails
-#   4. Lockfile prevents dispatch storm
-#   5. No dependency on the thing being monitored
+# Stored: /home/claw/clawd/scripts/host_admin/ (git-tracked)
 
 set -euo pipefail
 
@@ -14,7 +8,7 @@ GATEWAY_URL="http://127.0.0.1:18790"
 CHAT_ID="6313999288"
 BOT_TOKEN_FILE="/home/claw/.openclaw/.env"
 LOCK_FILE="/tmp/gateway_monitor.lock"
-LOCK_STALE_SECS=600   # 10 min — if Codex dispatch hangs, unlock after this
+LOCK_MAX_AGE=900    # 15 min hard ceiling — if Codex is still running, give it time
 RETRY_COUNT=3
 RETRY_WAIT=8
 LOG_TAG="gateway-monitor"
@@ -28,7 +22,7 @@ get_bot_token() {
 tg_notify() {
   local msg="$1"
   local token; token="$(get_bot_token)"
-  [[ -z "$token" ]] && { log "No Telegram token found, skipping notify"; return; }
+  [[ -z "$token" ]] && { log "No Telegram token, skipping notify"; return; }
   curl -s --max-time 10 \
     "https://api.telegram.org/bot${token}/sendMessage" \
     -d "chat_id=${CHAT_ID}" \
@@ -40,44 +34,20 @@ gateway_up() {
   curl -s --max-time 5 -o /dev/null -w "%{http_code}" "$GATEWAY_URL/" 2>/dev/null | grep -qE "^[23]"
 }
 
-acquire_lock() {
-  # Stale lock cleanup
-  if [[ -f "$LOCK_FILE" ]]; then
-    local age=$(( $(date +%s) - $(stat -c %Y "$LOCK_FILE" 2>/dev/null || echo 0) ))
-    if [[ $age -gt $LOCK_STALE_SECS ]]; then
-      log "Stale lock ($age sec old), removing"
-      rm -f "$LOCK_FILE"
-    else
-      log "Lock held ($age sec old), skipping this cycle"
-      exit 0
-    fi
-  fi
-  touch "$LOCK_FILE"
-}
-
-dispatch_codex() {
-  log "Dispatching Codex autopilot to diagnose/fix gateway"
-  local task='{"prompt":"The openclaw-gateway service appears to be down or unhealthy. Run: systemctl --user status openclaw-gateway.service; journalctl --user -u openclaw-gateway.service -n 50 --no-pager. Diagnose the root cause and fix it. Then verify with: curl -s http://127.0.0.1:18790/ and confirm the service is active. Use YOLO mode.", "model":"claude-sonnet-4-5"}'
-  if [[ -x "/home/claw/clawd/scripts/bridge/cowork_submit.sh" ]]; then
-    /home/claw/clawd/scripts/bridge/cowork_submit.sh "$task" >/dev/null 2>&1 && log "Codex task submitted via bridge" || log "Bridge dispatch failed"
-  else
-    log "Bridge not available — attempting direct codex exec"
-    codex exec --dangerously-skip-permissions-check \
-      "systemctl --user status openclaw-gateway.service && systemctl --user restart openclaw-gateway.service" \
-      >/dev/null 2>&1 || true
-  fi
-}
-
-# ── Main ──────────────────────────────────────────────────────────────────────
-
-# Fast path — gateway is up, nothing to do
+# Fast path — gateway is up
 if gateway_up; then
+  # If lock exists and gateway is now up, clear it (Codex fixed it or it self-recovered)
+  if [[ -f "$LOCK_FILE" ]]; then
+    log "Gateway recovered — releasing lock"
+    tg_notify "✅ *Gateway back online*. Auto-recovery complete."
+    rm -f "$LOCK_FILE"
+  fi
   exit 0
 fi
 
 log "Gateway check failed — entering recovery sequence"
 
-# Retry a few times before acting (rules out transient network blips)
+# Retry a few times (rules out transient blips)
 for i in $(seq 1 $RETRY_COUNT); do
   sleep $RETRY_WAIT
   if gateway_up; then
@@ -87,29 +57,43 @@ for i in $(seq 1 $RETRY_COUNT); do
   log "Retry $i/$RETRY_COUNT: still down"
 done
 
-# Gateway is genuinely down — acquire lock to prevent storm
-acquire_lock
+# Check lock — if held, Codex is already working on it
+if [[ -f "$LOCK_FILE" ]]; then
+  local_age=$(( $(date +%s) - $(stat -c %Y "$LOCK_FILE" 2>/dev/null || echo 0) ))
+  if [[ $local_age -lt $LOCK_MAX_AGE ]]; then
+    log "Lock held (${local_age}s) — Codex already dispatched, waiting"
+    exit 0
+  else
+    log "Lock expired after ${local_age}s — gateway still down, re-escalating"
+    rm -f "$LOCK_FILE"
+  fi
+fi
 
-log "Gateway confirmed down after $RETRY_COUNT retries — attempting systemd restart"
-tg_notify "⚠️ *Gateway down* — attempting automatic restart..."
+touch "$LOCK_FILE"
 
-# Step 1: try systemctl restart
+log "Gateway down after retries — attempting systemd restart"
+tg_notify "⚠️ *Gateway down* — attempting automatic restart\.\.\."
+
 systemctl --user restart openclaw-gateway.service 2>/dev/null || true
 sleep 15
 
 if gateway_up; then
   log "Gateway recovered after systemd restart ✓"
-  tg_notify "✅ *Gateway recovered* after auto-restart. No action needed."
+  tg_notify "✅ *Gateway auto-restarted* and is back online\."
   rm -f "$LOCK_FILE"
   exit 0
 fi
 
-# Step 2: restart didn't fix it — escalate to Codex
-log "Restart did not recover gateway — escalating to Codex"
-tg_notify "🚨 *Gateway still down* after restart. Dispatching Codex to diagnose and fix..."
+# Restart didn't work — escalate to Codex
+log "Restart failed — escalating to Codex"
+tg_notify "🚨 *Gateway still down* after restart\. Dispatching Codex to diagnose\.\.\."
 
-dispatch_codex
-
-log "Codex dispatched. Lock held for ${LOCK_STALE_SECS}s to prevent re-dispatch."
-# Lock remains — will auto-expire after LOCK_STALE_SECS
-# Codex will fix it; next monitor cycle will clear naturally once gateway is up
+if [[ -x "/home/claw/clawd/scripts/bridge/cowork_submit.sh" ]]; then
+  TASK='{"prompt":"openclaw-gateway is down. Run: systemctl --user status openclaw-gateway.service && journalctl --user -u openclaw-gateway.service -n 50 --no-pager. Diagnose and fix it. Verify with: curl -s http://127.0.0.1:18790/"}'
+  /home/claw/clawd/scripts/bridge/cowork_submit.sh "$TASK" >/dev/null 2>&1 \
+    && log "Codex task submitted via bridge" \
+    || log "Bridge submit failed"
+else
+  log "Bridge not available"
+fi
+# Lock stays until next cycle where gateway_up() clears it
