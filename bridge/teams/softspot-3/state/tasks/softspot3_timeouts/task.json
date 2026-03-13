@@ -1,0 +1,10 @@
+{
+  "id": "softspot3_timeouts",
+  "team": 3,
+  "priority": "high",
+  "complexity": "L2",
+  "summary": "Fix reasoning check timeouts and all stage timeout configuration",
+  "status": "queued",
+  "created": "2026-03-13T11:30:00Z",
+  "cycles": 0
+}

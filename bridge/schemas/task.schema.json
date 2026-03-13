@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cowork Codex Bridge Task",
+  "type": "object",
+  "required": [
+    "task_id",
+    "created_at",
+    "source",
+    "mode",
+    "goal",
+    "constraints",
+    "success_criteria",
+    "stop_conditions",
+    "max_files_changed_dev",
+    "max_lines_changed_dev",
+    "max_files_changed_total",
+    "max_lines_changed_total",
+    "max_fix_attempts",
+    "allow_host_changes",
+    "staging_only",
+    "course_corrections"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "const": "cowork"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "bounded-cycle",
+        "tests-only",
+        "discovery-only",
+        "report-only"
+      ]
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "success_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "max_files_changed_dev": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_lines_changed_dev": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_files_changed_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_lines_changed_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_fix_attempts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "allow_host_changes": {
+      "type": "boolean",
+      "const": false
+    },
+    "staging_only": {
+      "type": "boolean",
+      "const": true
+    },
+    "project_slug": {
+      "type": "string"
+    },
+    "project_dir": {
+      "type": "string"
+    },
+    "course_corrections": {
+      "type": "array",
+      "items": {
+        "$ref": "./course_correction.schema.json"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,1 @@
+{"prompt":"openclaw-gateway is down. Run: systemctl --user status openclaw-gateway.service && journalctl --user -u openclaw-gateway.service -n 50 --no-pager. Diagnose and fix it. Verify with: curl -s http://127.0.0.1:18790/"}

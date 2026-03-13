@@ -1,0 +1,10 @@
+{
+  "id": "softspot6_20260313T142548Z_orchestrate",
+  "team": 6,
+  "priority": "critical",
+  "complexity": "L2",
+  "summary": "Orchestrate: Review completed work, merge branches, dispatch next tasks to idle teams",
+  "status": "queued",
+  "created": "2026-03-13T14:25:48Z",
+  "cycles": 0
+}

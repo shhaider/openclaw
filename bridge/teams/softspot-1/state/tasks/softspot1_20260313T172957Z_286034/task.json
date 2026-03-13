@@ -1,0 +1,9 @@
+{
+  "prompt": "Fix Wikiquote page titles in the KG database. The repair script populated the DB with generic titles (Page_10594 etc) instead of actual article titles. Fix: node skills/newsroom/wikimedia_kg/scripts/kg_repair_from_disk.js to re-read the actual titles from extracted page data on disk and update kg.db. If the dump data isn't available on disk, document exactly what's needed and where to find it. Branch: softspot-1-bugs. All fixes need tests.",
+  "task_id": "softspot1_20260313T172957Z_286034",
+  "team": "bugs",
+  "team_num": 1,
+  "branch": "softspot-1-bugs",
+  "worktree": "/home/claw/softspot-1-bugs",
+  "accepted_at": "2026-03-13T17:29:57Z"
+}

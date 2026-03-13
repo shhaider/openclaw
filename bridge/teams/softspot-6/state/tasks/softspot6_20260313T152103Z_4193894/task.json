@@ -1,0 +1,6 @@
+{
+  "id": "orchestrator-review-cycle-1",
+  "title": "Orchestrator Review Cycle: Review team work and prepare merge",
+  "priority": "high",
+  "prompt": "You are Team 6 — the SoftSpot Orchestrator. Your job is to review completed work from Teams 1-5 and prepare merges.\n\nSTEPS:\n1. Check git status on dev-orchestrator branch\n2. Check each team branch for new commits since the last merge:\n   - softspot-1-bugs\n   - softspot-2-quotes  \n   - softspot-3-worldview\n   - softspot-4-structural\n   - softspot-claw-dev (Team 5 OpenClaw)\n3. For any branch with new commits:\n   a. Review the changes (git diff dev-orchestrator...<branch>)\n   b. If changes look good, merge into dev-orchestrator\n   c. If conflicts, document them in /home/claw/clawd/bridge/teams/softspot-6/MERGE_REPORT.md\n4. After all merges, run a quick sanity check:\n   - Verify server.js, app.js syntax (node -c)\n   - Verify no broken requires\n5. Write a MERGE_REPORT.md with:\n   - Which branches had new work\n   - What was merged\n   - Any conflicts or issues\n   - Recommendations for next tasks\n\nIMPORTANT: Work in /home/claw/clawcodex on the dev-orchestrator branch. Use git merge --no-ff for each branch merge."
+}

@@ -1,0 +1,11 @@
+{
+  "taskId": "softspot3_gating_gui",
+  "teamId": "softspot-3",
+  "title": "User Gating GUI Interface + Full Auto Mode Toggle",
+  "priority": "HIGH",
+  "complexity": "L3",
+  "createdAt": "2026-03-13T00:00:00Z",
+  "assignedTo": "softspot-3",
+  "description": "Implement GUI controls for pipeline gating and Full Auto Mode toggle",
+  "dependencies": ["softspot3_timeout_fix"]
+}

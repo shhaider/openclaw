@@ -1,0 +1,39 @@
+{
+  "task_id": "task_20260311T213027Z_21165",
+  "created_at": "2026-03-11T21:30:27Z",
+  "source": "cowork",
+  "mode": "bounded-cycle",
+  "goal": "Set up two new autonomous evaluation-and-improvement lanes in the staging-only clawcodex worker: (1) GUI synthetic user testing lane, (2) Synthetic content-pipeline artifact-quality loop. These must integrate with the existing autonomous harness, benchmark suite, bridge, project_memory, project_tasks, context packs, stage contracts, specialist pipeline, and staging safety boundaries. Do not replace the current system. Extend it conservatively. Work on the current branch, not main.",
+  "constraints": [
+    "staging only — no production path writes",
+    "do not replace the current system — extend it conservatively",
+    "work on the current git branch, not main",
+    "all experiment results must be diffable back to baseline",
+    "no silent baseline replacement",
+    "no uncontrolled parallel writes to same files",
+    "bounded experimentation — no endless prompt/logic thrashing",
+    "prefer reportable comparisons over hidden heuristics"
+  ],
+  "success_criteria": [
+    "baseline snapshot system works (create, diff, rollback)",
+    "at least one GUI synthetic scenario runs and produces a structured report",
+    "at least one content-pipeline scenario runs and scores stage artifacts qualitatively",
+    "at least one prompt-only experiment compares against baseline",
+    "at least one logic-only experiment compares against baseline",
+    "at least one A/B test produces a winner or explicit tie",
+    "rollback to baseline works",
+    "all commands documented in README/runbook",
+    "smoke tests pass for all lanes"
+  ],
+  "stop_conditions": [],
+  "max_files_changed_dev": 80,
+  "max_lines_changed_dev": 5000,
+  "max_files_changed_total": 16,
+  "max_lines_changed_total": 1200,
+  "max_fix_attempts": 2,
+  "allow_host_changes": false,
+  "staging_only": true,
+  "course_corrections": [],
+  "project_slug": "bridge_task_20260311T213027Z_21165",
+  "project_dir": "/home/claw/clawd/projects/bridge_task_20260311T213027Z_21165"
+}

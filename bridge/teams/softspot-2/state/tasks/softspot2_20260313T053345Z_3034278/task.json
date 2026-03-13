@@ -1,0 +1,12 @@
+{
+  "prompt": "Round 2: Three GUI fixes. (1) Replace the two New Article options (new and existing) with a single button called Start Scribbling. Same green accent styling. (2) Fix the Voice and Tone button at the bottom of the article intake form - it does not work, needs to expand and show voice/tone options. (3) Fix the Advanced Options button at the bottom of the intake form - also broken, needs to expand and show advanced config. Read GUI_DESIGN_PRINCIPLES.md in skills/newsroom/project-management/ for design standards. All changes in gui/public/.",
+  "complexity": "L2",
+  "priority": "high",
+  "round": 2,
+  "task_id": "softspot2_20260313T053345Z_3034278",
+  "team": "quotes",
+  "team_num": 2,
+  "branch": "softspot-2-quotes",
+  "worktree": "/home/claw/softspot-2-quotes",
+  "accepted_at": "2026-03-13T05:33:45Z"
+}

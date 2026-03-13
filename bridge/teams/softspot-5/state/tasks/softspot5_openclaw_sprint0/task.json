@@ -1,0 +1,10 @@
+{
+  "id": "softspot5_openclaw_sprint0",
+  "team": 5,
+  "priority": "critical",
+  "complexity": "L3",
+  "summary": "OpenClaw Sprint 0: Baseline Audit and Truth Surface - begin the comprehensive OpenClaw roadmap",
+  "status": "queued",
+  "created": "2026-03-13T12:00:00Z",
+  "cycles": 0
+}

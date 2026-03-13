@@ -1,0 +1,9 @@
+{
+  "prompt": "Build the multi-stage Evaluator agent (Phase C). The evaluator runs in 3 stages with 1-6 LLM calls total: Stage 1: Quick scan - is the draft complete and coherent? (1 call, tier1). Stage 2: Deep evaluation - does it fulfill the brief, form requirements, and worldview? (2 calls, tier2). Stage 3 (only if S2 flags issues): Extended thinking critique with specific actionable recommendations (1-2 calls, tier3 with extended_thinking). Output: evaluation_report.md with score (0-10) and specific recommendations. Wire into pipeline after coherence_edit. Branch: softspot-4-structural.",
+  "task_id": "softspot4_20260313T172957Z_286085",
+  "team": "structural",
+  "team_num": 4,
+  "branch": "softspot-4-structural",
+  "worktree": "/home/claw/softspot-4-structural",
+  "accepted_at": "2026-03-13T17:29:57Z"
+}

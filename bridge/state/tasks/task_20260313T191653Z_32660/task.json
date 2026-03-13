@@ -1,0 +1,20 @@
+{
+  "task_id": "task_20260313T191653Z_32660",
+  "created_at": "2026-03-13T19:16:53Z",
+  "source": "cowork",
+  "mode": "bounded-cycle",
+  "goal": "openclaw-gateway is down. Run: systemctl --user status openclaw-gateway.service && journalctl --user -u openclaw-gateway.service -n 50 --no-pager. Diagnose and fix it. Verify with: curl -s http://127.0.0.1:18790/",
+  "constraints": [],
+  "success_criteria": [],
+  "stop_conditions": [],
+  "max_files_changed_dev": 8,
+  "max_lines_changed_dev": 400,
+  "max_files_changed_total": 16,
+  "max_lines_changed_total": 1200,
+  "max_fix_attempts": 2,
+  "allow_host_changes": false,
+  "staging_only": true,
+  "course_corrections": [],
+  "project_slug": "bridge_task_20260313T191653Z_32660",
+  "project_dir": "/home/claw/clawd/projects/bridge_task_20260313T191653Z_32660"
+}

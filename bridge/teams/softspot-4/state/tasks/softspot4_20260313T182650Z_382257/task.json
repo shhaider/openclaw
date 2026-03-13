@@ -1,0 +1,9 @@
+{
+  "prompt": "Implement preview-mode: Before applying a full tone/style change to the entire draft, apply it to ONE section first as a preview. In the GUI (app.js): when user requests a tone change in Settings, show a \"Preview on Section 1\" button. Server endpoint: POST /api/preview-tone with {tone_change, section_index}. Run only the copy_edit + humor_pass phases on that section. Return the modified section for display. Add a \"Apply to All\" confirmation step. Files: gui/server.js (preview endpoint), gui/public/app.js (preview UI), content_v2/pipeline_runner.js (single-section runner). Branch: softspot-4-structural.",
+  "task_id": "softspot4_20260313T182650Z_382257",
+  "team": "structural",
+  "team_num": 4,
+  "branch": "softspot-4-structural",
+  "worktree": "/home/claw/softspot-4-structural",
+  "accepted_at": "2026-03-13T18:26:50Z"
+}

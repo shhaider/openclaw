@@ -1,0 +1,9 @@
+{
+  "prompt": "Write and run an end-to-end test for the quote pipeline covering all 3 variants (Minimum/Moderate/Architect-Decides). The test should: (1) create a test project with sample sources containing quotes, (2) run the quote mining phase, (3) verify 02e_QUOTES.json is populated with speaker/quote_text/source_url fields, (4) run all 3 reentry variants and verify quotes appear in output. Branch: softspot-2-quotes.",
+  "task_id": "softspot2_20260313T172957Z_286051",
+  "team": "quotes",
+  "team_num": 2,
+  "branch": "softspot-2-quotes",
+  "worktree": "/home/claw/softspot-2-quotes",
+  "accepted_at": "2026-03-13T17:29:57Z"
+}

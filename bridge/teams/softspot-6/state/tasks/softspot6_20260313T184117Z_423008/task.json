@@ -1,0 +1,9 @@
+{
+  "prompt": "Expand the testing suite spec to exhaustive detail (~12,000 words). File: /home/claw/clawcodex/skills/newsroom/project-management/TESTING_SUITE_SPEC.md. Requirement: step-by-step human-style GUI walkthrough (click every button/panel/tab; open every file type; edit/save/undo; resize at multiple widths; validate scroll/overflow), plus fully automated API+pipeline test harness with explicit commands, expected outputs, and failure triage playbooks. No vibes. Include checklists and edge cases.",
+  "task_id": "softspot6_20260313T184117Z_423008",
+  "team": "orchestrator",
+  "team_num": 6,
+  "branch": "dev-orchestrator",
+  "worktree": "/home/claw/clawcodex",
+  "accepted_at": "2026-03-13T18:41:17Z"
+}

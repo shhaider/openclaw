@@ -1,0 +1,11 @@
+{
+  "prompt": "Build the worldview-to-architect pipeline. The users worldview document (from worldview interview or uploaded file) must flow into the architect and writer agents so articles reflect the users evaluative lens. This is NOT about fair portrayal of all sides — it is about coloring the evaluation of evidence through the users worldview. Also: create a Synthetic User Cold Reader — one of the cold reader personas should BE a synthetic version of the user, constructed from their worldview document, to predict how the actual user would react to the draft. Read the TASKSPEC for full scope.",
+  "complexity": "L3",
+  "priority": "critical",
+  "task_id": "softspot3_20260313T042516Z_2893795",
+  "team": "worldview",
+  "team_num": 3,
+  "branch": "softspot-3-worldview",
+  "worktree": "/home/claw/softspot-3-worldview",
+  "accepted_at": "2026-03-13T04:25:16Z"
+}

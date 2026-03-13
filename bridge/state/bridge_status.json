@@ -1,0 +1,23 @@
+{
+  "bridge_running": false,
+  "paused": false,
+  "current_task_id": null,
+  "latest_health_summary": "idle",
+  "last_successful_cycle_time": "2026-03-13T21:03:46Z",
+  "last_error": null,
+  "last_error_at": null,
+  "backend": {
+    "requested": "auto",
+    "selected": "codex-exec",
+    "reason": "App Server detected, but codex-exec selected for a stable schema-driven SSH bridge on this host.",
+    "app_server_available": true,
+    "app_server_listen": "ws://127.0.0.1:8765"
+  },
+  "queue_depth": {
+    "inbox": 0,
+    "active": 0,
+    "outbox": 10,
+    "archive": 24
+  },
+  "updated_at": "2026-03-13T21:05:32Z"
+}

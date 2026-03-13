@@ -1,0 +1,11 @@
+{
+  "taskId": "softspot1_worldview_multisource",
+  "teamId": "softspot-1",
+  "title": "Worldview Multi-Source Integration and WKG Scoring Rubric",
+  "priority": "HIGH",
+  "complexity": "L3",
+  "createdAt": "2026-03-13T00:00:00Z",
+  "assignedTo": "softspot-1",
+  "description": "Integrate multiple sources into worldview extraction and implement scoring rubric",
+  "dependencies": ["softspot1_tab_fix"]
+}

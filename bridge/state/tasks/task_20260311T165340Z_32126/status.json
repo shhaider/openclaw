@@ -1,0 +1,16 @@
+{
+  "task_id": "task_20260311T165340Z_32126",
+  "status": "queued",
+  "queue_state": "queued",
+  "accepted_at": "2026-03-11T16:53:40Z",
+  "started_at": null,
+  "completed_at": null,
+  "updated_at": "2026-03-11T16:53:40Z",
+  "cycle_count": 0,
+  "last_action_summary": "Course correction received from Cowork.",
+  "latest_outbox_path": null,
+  "project_slug": "bridge_task_20260311T165340Z_32126",
+  "project_dir": null,
+  "backend_selected": "codex-exec",
+  "last_correction_at": "2026-03-11T16:53:40Z"
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "task_20260311T170401Z_18604",
+  "status": "complete",
+  "queue_state": "complete",
+  "accepted_at": "2026-03-11T17:04:01Z",
+  "started_at": "2026-03-11T17:04:01Z",
+  "completed_at": "2026-03-11T17:05:12Z",
+  "updated_at": "2026-03-11T17:05:12Z",
+  "cycle_count": 1,
+  "last_action_summary": "Inspected bridge backend-selection configuration and verified the selected backend is consistently recorded as codex-exec.",
+  "latest_outbox_path": "/home/claw/clawd/bridge/queue/outbox/task_20260311T170401Z_18604.cycle_1.json",
+  "project_slug": "bridge_task_20260311T170401Z_18604",
+  "project_dir": "/home/claw/clawd/projects/bridge_task_20260311T170401Z_18604",
+  "backend_selected": "codex-exec",
+  "last_correction_at": "2026-03-11T17:04:01Z"
+}

@@ -1,0 +1,16 @@
+{
+  "goal": "Inspect project_memory/goal_anchor.md and current bridge health, then return a report-only summary confirming whether this task aligns with the Cowork Codex bridge goals.",
+  "mode": "report-only",
+  "constraints": [
+    "Do not modify product code.",
+    "Stay inside /home/claw/clawd."
+  ],
+  "success_criteria": [
+    "Report states the alignment outcome.",
+    "Report summarizes current bridge health."
+  ],
+  "stop_conditions": [
+    "Stop if staging verification fails.",
+    "Stop if host-level changes would be required."
+  ]
+}

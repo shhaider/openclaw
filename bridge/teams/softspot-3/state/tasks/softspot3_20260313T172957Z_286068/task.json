@@ -1,0 +1,9 @@
+{
+  "prompt": "Implement the per-stage pipeline gating GUI. Requirements: (1) Add Settings page controls for per-stage pause/approval - each gate step (2, 3, 5) should have a toggle to enable/disable human approval. (2) When pipeline hits an enabled gate: show an approval dialog in the GUI with stage name, current output preview, and Approve/Reject/Edit buttons. (3) Add 'Auto Mode' toggle in Settings that auto-starts pipeline on approved topics and stops at gate_5 for human review before any publish action. Files: gui/server.js (approval API endpoints), gui/public/app.js (gate UI), content_v2/pipeline_runner.js (pause/resume). Branch: softspot-3-worldview.",
+  "task_id": "softspot3_20260313T172957Z_286068",
+  "team": "worldview",
+  "team_num": 3,
+  "branch": "softspot-3-worldview",
+  "worktree": "/home/claw/softspot-3-worldview",
+  "accepted_at": "2026-03-13T17:29:57Z"
+}

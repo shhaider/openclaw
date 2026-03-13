@@ -1,0 +1,5 @@
+{
+  "message": "Deprioritize feature work. Focus on the smallest safe fix and evidence-backed reporting.",
+  "reason": "Operator requested a narrower bounded cycle.",
+  "priority": "high"
+}

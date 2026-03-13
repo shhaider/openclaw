@@ -1,0 +1,275 @@
+{
+  "goal": "Set up two new autonomous evaluation-and-improvement lanes in the staging-only clawcodex worker: (1) GUI synthetic user testing lane, (2) Synthetic content-pipeline artifact-quality loop. These must integrate with the existing autonomous harness, benchmark suite, bridge, project_memory, project_tasks, context packs, stage contracts, specialist pipeline, and staging safety boundaries. Do not replace the current system. Extend it conservatively. Work on the current branch, not main.",
+  "mode": "bounded-cycle",
+  "constraints": [
+    "staging only — no production path writes",
+    "do not replace the current system — extend it conservatively",
+    "work on the current git branch, not main",
+    "all experiment results must be diffable back to baseline",
+    "no silent baseline replacement",
+    "no uncontrolled parallel writes to same files",
+    "bounded experimentation — no endless prompt/logic thrashing",
+    "prefer reportable comparisons over hidden heuristics"
+  ],
+  "success_criteria": [
+    "baseline snapshot system works (create, diff, rollback)",
+    "at least one GUI synthetic scenario runs and produces a structured report",
+    "at least one content-pipeline scenario runs and scores stage artifacts qualitatively",
+    "at least one prompt-only experiment compares against baseline",
+    "at least one logic-only experiment compares against baseline",
+    "at least one A/B test produces a winner or explicit tie",
+    "rollback to baseline works",
+    "all commands documented in README/runbook",
+    "smoke tests pass for all lanes"
+  ],
+  "max_files_changed_dev": 80,
+  "max_lines_changed_dev": 5000,
+  "phases": [
+    {
+      "id": "phase_1",
+      "name": "BASELINE SNAPSHOT SYSTEM",
+      "goal": "Before any autonomous tweaking, create a durable baseline of the current pipeline and GUI behavior.",
+      "create_dirs": [
+        "project_memory/baselines/gui/",
+        "project_memory/baselines/content_pipeline/",
+        "project_memory/baselines/prompts/",
+        "project_memory/baselines/logic/",
+        "project_memory/baselines/comparisons/"
+      ],
+      "create_scripts": [
+        "scripts/experiments/create_baseline_snapshot.sh",
+        "scripts/experiments/record_experiment_diff.sh",
+        "scripts/experiments/reset_to_baseline.sh"
+      ],
+      "requirements": [
+        "Record current baseline for: prompt/spec files, agent instruction files, pipeline logic files, GUI/ui-server behavior",
+        "Create manifest for each experiment run showing: baseline version, changed files, change type (prompt|logic|both), rationale, task/scenario ID",
+        "Every experiment must be diffable back to baseline",
+        "Add rollback helpers so experiments can be reverted cleanly"
+      ]
+    },
+    {
+      "id": "phase_2",
+      "name": "GUI SYNTHETIC USER TESTING LANE",
+      "goal": "Create a synthetic user testing lane for the GUI and operator workflows on the server. Use existing test stack if present. If Playwright or equivalent is already present, extend it. If not, add minimum conservative setup needed in staging only.",
+      "create_dirs": [
+        "tests/gui_synthetic/scenarios/",
+        "tests/gui_synthetic/fixtures/",
+        "tests/gui_synthetic/screenshots/",
+        "tests/gui_synthetic/traces/",
+        "tests/gui_synthetic/reports/"
+      ],
+      "create_scripts": [
+        "scripts/gui/run_gui_synthetic.sh",
+        "scripts/gui/evaluate_gui_results.sh",
+        "scripts/gui/summarize_gui_failures.sh"
+      ],
+      "scenario_classes": [
+        "login/session flow if applicable in staging",
+        "dashboard load and navigation",
+        "create/run content workflow",
+        "inspect intermediate artifacts or run status views",
+        "operator review/edit flows if present",
+        "bridge/control-plane relevant UI interactions if present",
+        "error handling and empty-state behavior",
+        "regression reproduction flows for known GUI bugs"
+      ],
+      "per_scenario_capture": [
+        "screenshots",
+        "console errors",
+        "network failures if available",
+        "DOM/state assertions",
+        "whether intended workflow completed",
+        "whether UI messaging was accurate and actionable"
+      ],
+      "quality_evaluation": [
+        "did the workflow complete",
+        "were there console/network errors",
+        "were user-visible errors misleading or missing",
+        "were buttons/states enabled/disabled correctly",
+        "did the UI present the right artifacts/status",
+        "did refresh/reload preserve or corrupt state",
+        "did duplicate actions cause bad effects",
+        "did the flow feel blocked, broken, stale, or misleading"
+      ]
+    },
+    {
+      "id": "phase_3",
+      "name": "CONTENT-PIPELINE SYNTHETIC ARTIFACT-QUALITY LOOP",
+      "goal": "Run synthetic prompts through the content generation pipeline, capture every artifact, evaluate each artifact qualitatively according to what it is meant to do, and identify the earliest weak/broken stage.",
+      "create_dirs": [
+        "benchmarks/content_pipeline_quality/scenarios/",
+        "benchmarks/content_pipeline_quality/expected/",
+        "benchmarks/content_pipeline_quality/evaluators/",
+        "benchmarks/content_pipeline_quality/reports/",
+        "benchmarks/content_pipeline_quality/fixtures/"
+      ],
+      "create_scripts": [
+        "scripts/pipeline_quality/run_pipeline_scenario.sh",
+        "scripts/pipeline_quality/evaluate_pipeline_artifacts.sh",
+        "scripts/pipeline_quality/summarize_pipeline_quality.sh"
+      ],
+      "per_scenario": [
+        "run pipeline in staging",
+        "capture each stage artifact",
+        "evaluate each stage against its intended role, not just existence",
+        "identify: first failing stage, weak stages, downstream artifacts contaminated by upstream weakness",
+        "produce: per-stage score, final-output score, suggested remediation target"
+      ],
+      "stages_to_evaluate": [
+        "source/trend gathering",
+        "shortlist/source selection",
+        "section-card or outline quality",
+        "deploy-item/source grounding quality",
+        "draft quality",
+        "reasoning/logic-check quality",
+        "voice/meaning-preservation quality",
+        "final artifact quality"
+      ]
+    },
+    {
+      "id": "phase_4",
+      "name": "ARTIFACT-QUALITY EVALUATORS",
+      "goal": "Judge artifact quality based on intended function. Each evaluator should score the artifact on a numeric or categorical basis, not just pass/fail.",
+      "evaluation_dimensions": [
+        "relevance",
+        "completeness",
+        "grounding to sources",
+        "internal coherence",
+        "usefulness to downstream stage",
+        "adherence to stage contract",
+        "absence of unresolved placeholders",
+        "quality of revision/critique",
+        "meaning preservation",
+        "final-output usefulness/quality"
+      ],
+      "notes": "Use existing stage contracts where possible, existing specialist traces where useful, real artifact content not just metadata."
+    },
+    {
+      "id": "phase_5",
+      "name": "EXPERIMENTAL TWEAK LOOP",
+      "goal": "Allow the autonomous system to iteratively improve the content pipeline by changing either prompts/specs or logic, but always in bounded experimental branches/worktrees and always with baseline comparison.",
+      "create_scripts": [
+        "scripts/experiments/run_experiment_cycle.sh",
+        "scripts/experiments/score_experiment.sh",
+        "scripts/experiments/archive_experiment.sh"
+      ],
+      "experiment_types": ["prompt/spec tweak only", "logic/code tweak only", "combined prompt + logic tweak"],
+      "rules": [
+        "every experiment must start from a known baseline snapshot",
+        "every experiment must state: hypothesis, changed files, expected quality gain, rollback path",
+        "every experiment must compare against baseline on same synthetic scenario set",
+        "if experiment degrades quality or creates regressions, mark it failed and revert",
+        "do not silently replace baseline with an experiment result",
+        "successful experiments must be archived with before/after comparison"
+      ]
+    },
+    {
+      "id": "phase_6",
+      "name": "A/B TEST SUPPORT",
+      "goal": "Allow bounded A/B testing of competing tweaks.",
+      "create_scripts": ["scripts/experiments/run_ab_test.sh"],
+      "support": ["baseline vs candidate", "candidate A vs candidate B", "prompt tweak vs logic tweak"],
+      "per_test": [
+        "define common scenario set",
+        "run all candidates on same scenarios",
+        "compare: per-stage scores, final-output scores, regression risk, GUI impact if relevant",
+        "pick winner or declare no winner"
+      ],
+      "results_stored_under": [
+        "project_memory/experiments/",
+        "project_memory/baselines/comparisons/"
+      ]
+    },
+    {
+      "id": "phase_7",
+      "name": "SUBAGENT / PARALLEL EXPERIMENT ORCHESTRATION",
+      "goal": "Use bounded parallelism where safe for candidate prompt variants, candidate logic variants, GUI regression replay lane, artifact-quality evaluation lane.",
+      "create_scripts": ["scripts/experiments/orchestrate_experiments.sh"],
+      "rules": [
+        "do not allow uncontrolled writes to same files in same worktree",
+        "use separate worktrees for parallel write experiments",
+        "test/evaluation-only lanes may run in parallel without write conflicts",
+        "all experiment results must merge back into a single structured comparison report"
+      ]
+    },
+    {
+      "id": "phase_8",
+      "name": "KNOWN-BUG AND REGRESSION HARVESTING",
+      "goal": "Turn real GUI bugs and pipeline quality failures into structured reproducible scenarios.",
+      "ingest_from": [
+        "known GUI bug reports",
+        "known weak final outputs",
+        "known bad artifacts",
+        "operator complaints",
+        "benchmark failures"
+      ],
+      "convert_into": [
+        "reproducible GUI scenarios stored under tests/gui_synthetic/scenarios/",
+        "reproducible pipeline scenarios stored under benchmarks/content_pipeline_quality/scenarios/",
+        "expected quality assertions"
+      ]
+    },
+    {
+      "id": "phase_9",
+      "name": "QUALITY GATES FOR AUTONOMOUS TWEAKING",
+      "goal": "Prevent the agent from endlessly thrashing prompts or logic.",
+      "rules": [
+        "no more than a bounded number of experiment cycles per task",
+        "if no candidate beats baseline after N bounded tries, stop and write a report",
+        "use refactor budget / anti-drift rules already present",
+        "do not allow broad unrelated code cleanup during experiment cycles",
+        "require explicit before/after quality comparison before accepting any tweak",
+        "if GUI improves but pipeline regresses, or vice versa, record the tradeoff explicitly",
+        "all accepted tweaks must update: project_memory/experiments.md, project_memory/lessons.md, relevant benchmark expectations if appropriate"
+      ]
+    },
+    {
+      "id": "phase_10",
+      "name": "REPORTING",
+      "goal": "Every experiment or synthetic test run must produce structured reports.",
+      "report_fields": [
+        "scenario ID", "baseline ID", "changed files", "change type",
+        "scores by stage", "final score", "GUI score if relevant",
+        "regressions introduced", "candidate winner / no winner",
+        "recommendation: accept / reject / investigate"
+      ],
+      "write_to": [
+        "project_tasks/outbox/",
+        "benchmarks/content_pipeline_quality/reports/",
+        "tests/gui_synthetic/reports/",
+        "project_memory/experiments.md"
+      ]
+    },
+    {
+      "id": "phase_11",
+      "name": "GO-LIVE MODES",
+      "goal": "Add commands for all lanes and document them in README/runbook.",
+      "commands": {
+        "gui_lane": ["run all GUI synthetic tests", "run one GUI scenario", "summarize GUI failures"],
+        "pipeline_lane": ["run one content scenario", "run all pipeline quality scenarios", "summarize pipeline quality failures"],
+        "experiment_lane": ["run one bounded experiment cycle", "run A/B test", "compare candidate to baseline"]
+      }
+    },
+    {
+      "id": "phase_12",
+      "name": "SMOKE TESTS",
+      "goal": "Prove the system works end-to-end.",
+      "tests": [
+        "baseline snapshot can be created",
+        "experiment diff can be recorded",
+        "one GUI synthetic scenario runs and produces a report",
+        "one content scenario runs and scores stage artifacts",
+        "one prompt-only experiment compares against baseline",
+        "one logic-only experiment compares against baseline",
+        "one A/B test produces a winner or explicit tie/no-winner",
+        "rollback to baseline works"
+      ]
+    },
+    {
+      "id": "phase_13",
+      "name": "OUTPUT REQUIREMENTS",
+      "goal": "When finished, print: exact files created/changed, how each system works, exact commands for all lanes, any conservative limitations left in place."
+    }
+  ]
+}

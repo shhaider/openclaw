@@ -1,0 +1,11 @@
+{
+  "prompt": "Implement quote mining in the research phase. After 02_RESEARCH_NOTES are generated and character dossiers (02c_DOSSIER_*.md) exist, add a new step that mines notable quotes from research material and source content. Create 02e_QUOTE_BANK.json with structured quotes (text, speaker, context, source_url, relevance_score). Then implement a pipeline reentry mechanism: after 06_DRAFT is written, a quote integration pass reads the quote bank and weaves quotes into the draft organically. Create 3 test variants: (A) minimum 1 quote per person-paragraph, (B) 1 quote per 2 mentions, (C) architect-decides based on context. Quotes must feel organic, not forced. Read the TASKSPEC for full scope.",
+  "complexity": "L3",
+  "priority": "critical",
+  "task_id": "softspot2_20260313T042515Z_2893769",
+  "team": "quotes",
+  "team_num": 2,
+  "branch": "softspot-2-quotes",
+  "worktree": "/home/claw/softspot-2-quotes",
+  "accepted_at": "2026-03-13T04:25:15Z"
+}

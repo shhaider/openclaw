@@ -1,0 +1,9 @@
+{
+  "prompt": "Research mem0 integration for Codex workers: read /home/claw/clawd/projects/devteam-memory-upgrade/TASKSPEC.md (will exist soon) and produce an implementation plan at /home/claw/clawd/projects/devteam-memory-upgrade/IMPL_PLAN.md",
+  "task_id": "softspot7_20260313T205842Z_688742",
+  "team": "dev-team-upgrade",
+  "team_num": 7,
+  "branch": "dev-team-7",
+  "worktree": "/home/claw/clawd",
+  "accepted_at": "2026-03-13T20:58:42Z"
+}

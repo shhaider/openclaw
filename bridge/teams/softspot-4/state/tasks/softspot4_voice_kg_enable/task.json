@@ -1,0 +1,10 @@
+{
+  "taskId": "softspot4_voice_kg_enable",
+  "teamId": "softspot-4",
+  "title": "Enable VoiceVault (voice_rag) and Knowledge Graph in Pipeline",
+  "priority": "CRITICAL",
+  "complexity": "L3",
+  "createdAt": "2026-03-13T00:00:00Z",
+  "assignedTo": "softspot-4",
+  "description": "Enable VoiceVault voice_rag system and Wikimedia Knowledge Graph integration in the content pipeline"
+}

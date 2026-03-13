@@ -1,0 +1,12 @@
+{
+  "prompt": "Round 2: Add primary form + subform selection to article creation. Read TASKSPEC_round2.md. Add a second dropdown for subforms below the existing form dropdown. Create form definitions supporting parent-child relationships. Flow both selections into pipeline config. Subform is optional. Follow GUI_DESIGN_PRINCIPLES.md for UI standards.",
+  "complexity": "L3",
+  "priority": "high",
+  "round": 2,
+  "task_id": "softspot4_20260313T053341Z_3033747",
+  "team": "structural",
+  "team_num": 4,
+  "branch": "softspot-4-structural",
+  "worktree": "/home/claw/softspot-4-structural",
+  "accepted_at": "2026-03-13T05:33:41Z"
+}

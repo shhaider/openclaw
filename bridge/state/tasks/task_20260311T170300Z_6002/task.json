@@ -1,0 +1,29 @@
+{
+  "task_id": "task_20260311T170300Z_6002",
+  "created_at": "2026-03-11T17:03:00Z",
+  "source": "cowork",
+  "mode": "report-only",
+  "goal": "Inspect the current bridge health and return a concise operator report.",
+  "constraints": [
+    "Do not modify product code.",
+    "Keep all actions inside /home/claw/clawd."
+  ],
+  "success_criteria": [
+    "Health summary is accurate.",
+    "Report identifies any immediate blockers."
+  ],
+  "stop_conditions": [
+    "Stop if the repo cannot be verified as staging.",
+    "Stop if the task would require host-level changes."
+  ],
+  "max_files_changed_dev": 0,
+  "max_lines_changed_dev": 0,
+  "max_files_changed_total": 2,
+  "max_lines_changed_total": 80,
+  "max_fix_attempts": 1,
+  "allow_host_changes": false,
+  "staging_only": true,
+  "course_corrections": [],
+  "project_slug": "bridge_task_20260311T170300Z_6002",
+  "project_dir": "/home/claw/clawd/projects/bridge_task_20260311T170300Z_6002"
+}

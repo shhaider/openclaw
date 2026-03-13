@@ -1,0 +1,12 @@
+{
+  "prompt": "Round 2: Fix all GUI visual bugs listed in TASKSPEC_round2.md. Read skills/newsroom/project-management/GUI_DESIGN_PRINCIPLES.md first. Fix: (1) New Article dropdown overlap and sizing, (2) right sidebar buttons not flush with top toolbar, (3) back/forward nav buttons too small and hidden, (4) tab icons need to be monochrome line icons not colorful emoji, (5) right sidebar top not flush with center pane, (6) tabs must show icon-only on narrow screens instead of truncated text. All changes in gui/public/. Test light+dark mode. Test at 1440px, 1024px, 768px, 480px widths.",
+  "complexity": "L3",
+  "priority": "high",
+  "round": 2,
+  "task_id": "softspot1_20260313T053337Z_3033660",
+  "team": "bugs",
+  "team_num": 1,
+  "branch": "softspot-1-bugs",
+  "worktree": "/home/claw/softspot-1-bugs",
+  "accepted_at": "2026-03-13T05:33:37Z"
+}

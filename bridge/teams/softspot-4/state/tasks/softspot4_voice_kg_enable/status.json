@@ -1,0 +1,10 @@
+{
+  "taskId": "softspot4_voice_kg_enable",
+  "status": "queued",
+  "createdAt": "2026-03-13T00:00:00Z",
+  "queuedAt": "2026-03-13T00:00:00Z",
+  "startedAt": null,
+  "completedAt": null,
+  "progress": 0,
+  "notes": "Initial queue - awaiting team pickup"
+}

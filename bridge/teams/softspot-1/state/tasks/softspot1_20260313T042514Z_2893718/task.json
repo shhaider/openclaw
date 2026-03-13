@@ -1,0 +1,11 @@
+{
+  "prompt": "Priority 1: Fix Jest runner configuration. All 25 test suites pass with node --test but 16 fail under npx jest. Diagnose the Jest config issue (likely module resolution, ESM/CJS mismatch, or missing transforms) and fix it so npx jest tests/newsroom --no-coverage passes all suites. Priority 2: Audit all editing passes in skills/newsroom/content_v2/phase_handlers.js for chain propagation bugs matching the pattern fixed in coherence_edit — where getWorkingDraft/savePassOutput may skip chain steps. Read the TASKSPEC for full scope.",
+  "complexity": "L3",
+  "priority": "critical",
+  "task_id": "softspot1_20260313T042514Z_2893718",
+  "team": "bugs",
+  "team_num": 1,
+  "branch": "softspot-1-bugs",
+  "worktree": "/home/claw/softspot-1-bugs",
+  "accepted_at": "2026-03-13T04:25:14Z"
+}

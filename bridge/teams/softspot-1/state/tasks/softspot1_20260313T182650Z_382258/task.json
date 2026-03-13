@@ -1,0 +1,9 @@
+{
+  "prompt": "Verify and fix jest so all test suites pass via npx jest in /home/claw/softspot-1-bugs. Run: cd /home/claw/softspot-1-bugs && npx jest --testTimeout=30000 2>&1 | tail -40. Fix any failing tests (do NOT delete tests — fix the code). Focus on: newsroom.draft_evaluation_phase_c.test.js, newsroom.article_form_manifest_propagation.test.js, and any others that fail. If all pass: create /home/claw/softspot-1-bugs/.jest_all_green flag file. Commit all fixes to softspot-1-bugs branch. Branch: softspot-1-bugs.",
+  "task_id": "softspot1_20260313T182650Z_382258",
+  "team": "bugs",
+  "team_num": 1,
+  "branch": "softspot-1-bugs",
+  "worktree": "/home/claw/softspot-1-bugs",
+  "accepted_at": "2026-03-13T18:26:50Z"
+}

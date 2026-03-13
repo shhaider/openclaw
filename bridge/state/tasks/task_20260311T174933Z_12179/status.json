@@ -1,0 +1,20 @@
+{
+  "task_id": "task_20260311T174933Z_12179",
+  "status": "blocked",
+  "queue_state": "blocked",
+  "accepted_at": "2026-03-11T17:49:33Z",
+  "started_at": "2026-03-11T17:49:38Z",
+  "completed_at": "2026-03-11T17:50:45Z",
+  "updated_at": "2026-03-11T17:50:45Z",
+  "cycle_count": 1,
+  "last_action_summary": "Inspected the goal anchor, bridge health, and task artifacts; alignment is confirmed, but required artifact refresh could not be performed in the current read-only sandbox.",
+  "latest_outbox_path": "/home/claw/clawd/bridge/queue/outbox/task_20260311T174933Z_12179.cycle_1.json",
+  "project_slug": "bridge_task_20260311T174933Z_12179",
+  "project_dir": "/home/claw/clawd/projects/bridge_task_20260311T174933Z_12179",
+  "backend_selected": "codex-exec",
+  "last_correction_at": null,
+  "alignment_checked_at": "2026-03-11T17:49:38Z",
+  "alignment_rating": "HIGH_ALIGNMENT",
+  "alignment_score": 100,
+  "alignment_summary": "Task is strongly aligned with the current bridge goals."
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Implement Mode B (mode-b-worldview): Worldview document pipeline integration. When a user uploads a worldview doc: (1) parse it to extract core beliefs, contrarian takes, and argument style. (2) Run worldview_extract phase on the doc (not the article). (3) Store extracted worldview_pack.json in the project. (4) Inject worldview context into research and outline prompts. Add pipeline.mode_b_enabled config flag. Tests: write newsroom.mode_b_worldview.test.js. Branch: softspot-3-worldview.",
+  "task_id": "softspot3_20260313T182650Z_382293",
+  "team": "worldview",
+  "team_num": 3,
+  "branch": "softspot-3-worldview",
+  "worktree": "/home/claw/softspot-3-worldview",
+  "accepted_at": "2026-03-13T18:26:50Z"
+}

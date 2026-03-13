@@ -1,0 +1,9 @@
+{
+  "prompt": "Implement Super Admin Mission Control as FULL iframe embeds (not a tiny summary). Requirements: In super admin Settings, add a Mission Control tab that embeds (1) the full Kanban page (kanban.html) in an iframe and (2) an OpenClaw Mission Control iframe (use a dedicated route/page; if none exists, create a minimal mission_control.html that loads ORCHESTRATOR_LOG and worker status live). Super-admin only. Output: working UI accessible only to super admin.",
+  "task_id": "softspot2_20260313T184117Z_423007",
+  "team": "quotes",
+  "team_num": 2,
+  "branch": "softspot-2-quotes",
+  "worktree": "/home/claw/softspot-2-quotes",
+  "accepted_at": "2026-03-13T18:41:17Z"
+}

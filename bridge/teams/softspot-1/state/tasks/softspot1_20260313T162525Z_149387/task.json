@@ -1,0 +1,9 @@
+{
+  "prompt": "Fix jest test runner: add jest.config.cjs so all test suites pass via 'npx jest' (not just node --test). The jest devDependency is now in package.json. Reference TASKSPEC at bridge/teams/softspot-1/TASKSPEC.md for details. Work in /home/claw/softspot-1-bugs on branch softspot-1-bugs.",
+  "task_id": "softspot1_20260313T162525Z_149387",
+  "team": "bugs",
+  "team_num": 1,
+  "branch": "softspot-1-bugs",
+  "worktree": "/home/claw/softspot-1-bugs",
+  "accepted_at": "2026-03-13T16:25:25Z"
+}

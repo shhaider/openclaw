@@ -1,0 +1,9 @@
+{
+  "prompt": "Exhaustively test the Scribbli agent (chat agent). Goal: prove it works or produce a bug list with repro steps. Tasks: (1) Enumerate Scribbli tools and routes; (2) Write an automated test harness that calls each tool once in a safe sandbox project; (3) Run through GUI flows that invoke Scribbli and ensure it can read artifacts, propose edits, request approvals; (4) Report what's not wired into UI. Output: /home/claw/clawcodex/skills/newsroom/project-management/SCRIBBLI_AGENT_TEST_REPORT.md with a pass/fail matrix and fixes list.",
+  "task_id": "softspot6_20260313T184117Z_423025",
+  "team": "orchestrator",
+  "team_num": 6,
+  "branch": "dev-orchestrator",
+  "worktree": "/home/claw/clawcodex",
+  "accepted_at": "2026-03-13T18:41:17Z"
+}

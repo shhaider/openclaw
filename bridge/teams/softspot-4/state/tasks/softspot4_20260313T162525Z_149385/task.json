@@ -1,0 +1,9 @@
+{
+  "prompt": "Enable VoiceVault (voice_rag) and Knowledge Graph per TASKSPEC at bridge/teams/softspot-4/state/tasks/softspot4_voice_kg_enable/TASKSPEC.md. PRIORITY: This is the most impactful unlockable feature - voice_rag with 40 imported docs will upgrade every pipeline run. Set voice_rag.enabled=true, run vv_build_profiles.js, vv_recluster.js, set kg.enabled=true. Verify with a test run. Work in /home/claw/softspot-4-structural on branch softspot-4-structural.",
+  "task_id": "softspot4_20260313T162525Z_149385",
+  "team": "structural",
+  "team_num": 4,
+  "branch": "softspot-4-structural",
+  "worktree": "/home/claw/softspot-4-structural",
+  "accepted_at": "2026-03-13T16:25:25Z"
+}

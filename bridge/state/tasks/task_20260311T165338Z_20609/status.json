@@ -1,0 +1,16 @@
+{
+  "task_id": "task_20260311T165338Z_20609",
+  "status": "failed",
+  "queue_state": "failed",
+  "accepted_at": "2026-03-11T16:53:38Z",
+  "started_at": "2026-03-11T16:53:39Z",
+  "completed_at": "2026-03-11T17:05:15Z",
+  "updated_at": "2026-03-11T17:05:15Z",
+  "cycle_count": 2,
+  "last_action_summary": "Codex cycle failed before a valid structured result was produced.",
+  "latest_outbox_path": "/home/claw/clawd/bridge/queue/outbox/task_20260311T165338Z_20609.cycle_2.json",
+  "project_slug": "bridge_task_20260311T165338Z_20609",
+  "project_dir": "/home/claw/clawd/projects/bridge_task_20260311T165338Z_20609",
+  "backend_selected": "codex-exec",
+  "last_correction_at": null
+}

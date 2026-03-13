@@ -1,0 +1,9 @@
+{
+  "prompt": "Two tasks: (1) Fix stage timeouts - set research stage to 600s minimum, reasoning_check to 600s minimum in manifest.js. Per TASKSPEC at bridge/teams/softspot-3/state/tasks/softspot3_timeouts/TASKSPEC.md. (2) Begin gating GUI - add per-stage pause controls per bridge/teams/softspot-3/state/tasks/softspot3_gating_gui/TASKSPEC.md. Work in /home/claw/softspot-3-worldview on branch softspot-3-worldview.",
+  "task_id": "softspot3_20260313T162525Z_149441",
+  "team": "worldview",
+  "team_num": 3,
+  "branch": "softspot-3-worldview",
+  "worktree": "/home/claw/softspot-3-worldview",
+  "accepted_at": "2026-03-13T16:25:25Z"
+}

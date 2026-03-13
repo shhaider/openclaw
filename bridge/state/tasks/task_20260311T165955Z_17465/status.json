@@ -1,0 +1,16 @@
+{
+  "task_id": "task_20260311T165955Z_17465",
+  "status": "complete",
+  "queue_state": "complete",
+  "accepted_at": "2026-03-11T16:59:55Z",
+  "started_at": "2026-03-11T17:00:07Z",
+  "completed_at": "2026-03-11T17:02:33Z",
+  "updated_at": "2026-03-11T17:02:33Z",
+  "cycle_count": 2,
+  "last_action_summary": "Inspected the bounded task inputs, bridge state, staging configuration, and runbook; then ran focused consistency checks.",
+  "latest_outbox_path": "/home/claw/clawd/bridge/queue/outbox/task_20260311T165955Z_17465.cycle_2.json",
+  "project_slug": "bridge_task_20260311T165955Z_17465",
+  "project_dir": "/home/claw/clawd/projects/bridge_task_20260311T165955Z_17465",
+  "backend_selected": "codex-exec",
+  "last_correction_at": null
+}

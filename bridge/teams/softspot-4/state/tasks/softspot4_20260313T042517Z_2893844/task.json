@@ -1,0 +1,11 @@
+{
+  "prompt": "Fix structural problems in draft generation. Three changes: (1) Stop telling the writer agent which section number they are writing. Instead, provide the content that came before and what comes after, and say write what fits between. This fixes bad transitions and artificial section boundaries. (2) Implement transition quality rules — no transition is better than a bad transition. Never say things like the next section will confront directly when only 2 paragraphs remain. Dont call anything under 500 words a section. (3) Add word count assessment: after draft, analyze should we extend? Keep both bloated and trimmed versions. Show extend vs dont-extend analysis with what is gained by each option. Read the TASKSPEC for full scope.",
+  "complexity": "L3",
+  "priority": "critical",
+  "task_id": "softspot4_20260313T042517Z_2893844",
+  "team": "structural",
+  "team_num": 4,
+  "branch": "softspot-4-structural",
+  "worktree": "/home/claw/softspot-4-structural",
+  "accepted_at": "2026-03-13T04:25:17Z"
+}

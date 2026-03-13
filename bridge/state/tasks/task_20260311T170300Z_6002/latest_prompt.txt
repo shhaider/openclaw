@@ -1,0 +1,50 @@
+You are running a bounded Cowork bridge cycle inside /home/claw/clawd.
+
+Task JSON: /home/claw/clawd/bridge/state/tasks/task_20260311T170300Z_6002/task.json
+Task project dir: /home/claw/clawd/projects/bridge_task_20260311T170300Z_6002
+Bridge context: /home/claw/clawd/projects/bridge_task_20260311T170300Z_6002/BRIDGE_CONTEXT.md
+Result schema: /home/claw/clawd/bridge/schemas/result.schema.json
+
+Hard rules:
+- Operate in staging only: /home/claw/clawd
+- Never use live or production paths
+- Never make host-level changes
+- Respect task mode: report-only
+- Do not change product code. Inspect, summarize, and write only bridge task artifacts if needed.
+- Do not spawn subagents for this bridge cycle.
+- Do not reread the global operator files unless the task is blocked; this bridge prompt already distilled the relevant constraints.
+- Use no more than 6 focused shell commands. Stay inside bridge/, docs/agent/, and the task project directory.
+- For report-only and discovery-only tasks, do not run repo-wide searches or broad git status scans unless the task goal explicitly requires them.
+- Preferred files for this task are:
+  - /home/claw/clawd/bridge/state/tasks/task_20260311T170300Z_6002/task.json
+  - /home/claw/clawd/bridge/state/tasks/task_20260311T170300Z_6002/status.json
+  - /home/claw/clawd/projects/bridge_task_20260311T170300Z_6002/BRIDGE_CONTEXT.md
+  - /home/claw/clawd/bridge/state/bridge_status.json
+  - /home/claw/clawd/bridge/state/current_task.json
+  - /home/claw/clawd/bridge/config.env
+  - /home/claw/clawd/bridge/README.md
+  - /home/claw/clawd/docs/agent/cowork_bridge_runbook.md
+- Respect these limits from the task JSON:
+  - max_files_changed_dev
+  - max_lines_changed_dev
+  - max_files_changed_total
+  - max_lines_changed_total
+  - max_fix_attempts
+- Use existing harness conventions when practical:
+  - keep project artifacts updated in /home/claw/clawd/projects/bridge_task_20260311T170300Z_6002
+  - run verification before returning complete, blocked, or failed
+  - prefer concise evidence-backed reporting
+
+Task:
+Inspect the current bridge health and return a concise operator report.
+
+Before finishing:
+1. Update the task project artifacts as needed.
+2. Run appropriate verification commands.
+3. Return JSON only, matching the result schema exactly.
+
+Set status to:
+- queued: more bounded cycles are needed
+- complete: task completed safely
+- blocked: a real blocker stopped progress
+- failed: the cycle failed unexpectedly

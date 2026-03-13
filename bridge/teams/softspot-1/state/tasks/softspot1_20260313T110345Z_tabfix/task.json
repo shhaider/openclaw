@@ -1,0 +1,10 @@
+{
+  "id": "softspot1_20260313T110345Z_tabfix",
+  "team": 1,
+  "priority": "critical",
+  "complexity": "L2",
+  "summary": "Fix tab bar layout overlap - toolbar buttons overlapping tab labels",
+  "status": "queued",
+  "created": "2026-03-13T11:03:45Z",
+  "cycles": 0
+}

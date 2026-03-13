@@ -1,0 +1,10 @@
+{
+  "id": "softspot2_autorecovery",
+  "team": 2,
+  "priority": "critical",
+  "complexity": "L3",
+  "summary": "Implement pipeline auto-recovery - restart failed stages without manual intervention",
+  "status": "queued",
+  "created": "2026-03-13T11:30:00Z",
+  "cycles": 0
+}

@@ -1,0 +1,10 @@
+{
+  "taskId": "softspot3_gating_gui",
+  "status": "queued",
+  "createdAt": "2026-03-13T00:00:00Z",
+  "queuedAt": "2026-03-13T00:00:00Z",
+  "startedAt": null,
+  "completedAt": null,
+  "progress": 0,
+  "notes": "Blocked pending timeout fix completion in softspot-3"
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "CRITICAL FIX: Style vs Voice Conflation Remediation. The codebase conflates style (CMOS/AP formatting rules: punctuation, numbers, capitalization) with voice (writers tone, personality, perspective, rhetorical choices). Fix ALL 18 instances identified in the audit. Key files to fix: (1) spec/agents/06_voice_passer.md line 5 - change voice and style to voice, (2) spec/agents/07_voice_editor.md line 5 - same, (3) spec/agents/00_overview.md line 276 - same, (4) spec/reference/voice_modes.md line 32 - VOICE PASS rewrites for voice not style, (5) spec/phases/06c_voice_pass.md line 3 - same, (6) spec/phases/01_intake.md lines 18 and 94 - voice profile not voice/style reference, (7) spec/reference/precedence_hierarchy.md line 14 - split into two rows: Voice Editor owns voice, Copy Editor owns style, (8) gui/server.js lines 2870 2873 3049 - fix voice coach description, (9) gui/public/app.js lines 47 2255 2296 - fix Voice Pass and Voice Editor descriptions, (10) gui/ROADMAP.md lines 829-830 - CRITICAL: reverses definitions, fix to Voice=how you write, Style=formatting rules, (11) spec/agents/scribbli.md line 40 - Voice not tone/style, (12) spec/INTEGRATION_SPEC lines 99 120-122 - Voice Editor not style pass, voice fingerprinting not style fingerprinting. The rule: Style = formatting rules (CMOS/AP). Voice = tone personality perspective. Never conflate.",
+  "complexity": "L2",
+  "priority": "critical",
+  "round": 3,
+  "task_id": "softspot1_20260313T061918Z_3143134",
+  "team": "bugs",
+  "team_num": 1,
+  "branch": "softspot-1-bugs",
+  "worktree": "/home/claw/softspot-1-bugs",
+  "accepted_at": "2026-03-13T06:19:18Z"
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "task_20260311T165655Z_7471",
+  "cycle_count": 1,
+  "status": "failed",
+  "last_action_summary": "Codex cycle failed before a valid structured result was produced.",
+  "summary": "See stderr log: /home/claw/clawd/bridge/logs/tasks/task_20260311T165655Z_7471/cycle_1.stderr.log",
+  "changed_files": [],
+  "tests_run": [],
+  "tests_passed": [],
+  "tests_failed": [],
+  "discovery_findings": [],
+  "suggested_next_step": "Inspect the cycle stderr log and requeue after fixing the bridge or prompt.",
+  "blockers": []
+}

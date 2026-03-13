@@ -1,0 +1,9 @@
+{
+  "prompt": "Implement Mode C (mode-c-voice): Combined worldview + voice profile pipeline. When a user has both a worldview doc AND a voice profile in VoiceVault: (1) extract worldview brief from the worldview doc, (2) load the voice profile style_pack.json, (3) inject BOTH into the draft phase system prompt as separate context blocks. Add a config flag: pipeline.mode_c_enabled. Wire into phase_handlers.js: after the worldview_extract step, check if user has a VoiceVault profile and append it. Output a mode_c_context.md showing what was injected. Tests: write newsroom.mode_c_voice.test.js. Branch: softspot-2-quotes.",
+  "task_id": "softspot2_20260313T182650Z_382275",
+  "team": "quotes",
+  "team_num": 2,
+  "branch": "softspot-2-quotes",
+  "worktree": "/home/claw/softspot-2-quotes",
+  "accepted_at": "2026-03-13T18:26:50Z"
+}

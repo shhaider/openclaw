@@ -1,0 +1,11 @@
+{
+  "taskId": "softspot2_substack_feedback",
+  "teamId": "softspot-2",
+  "title": "Substack Publisher + Audience Feedback Loop",
+  "priority": "MEDIUM",
+  "complexity": "L3",
+  "createdAt": "2026-03-13T00:00:00Z",
+  "assignedTo": "softspot-2",
+  "description": "Implement Substack publishing integration with engagement metrics feedback loop",
+  "dependencies": ["softspot2_auto_recovery"]
+}
