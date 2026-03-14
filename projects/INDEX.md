@@ -22,6 +22,7 @@ Any new project/spec/todo file must be linked here, or it risks becoming orphane
 - Admin mission control: /home/claw/clawd/projects/admin-mission-control/
 - Chat agent upgrade: /home/claw/clawd/projects/chat-agent-upgrade/
 - Root disk pressure repair (2026-03-13): /home/claw/clawd/projects/root-disk-pressure-20260313/
+- Root disk pressure repair (2026-03-14): /home/claw/clawd/projects/root-disk-pressure-20260314/
 
 
 ## Archived / Legacy Projects

@@ -85,16 +85,16 @@
 | P1 | 5 | DONE | oc-4-status-command | Publish truthful status command — commit c363740c |
 | P1 | 5 | DONE | oc-5-smoke-suite | Baseline smoke suite — commit c926820d (7/7 pass; scripts/smoke/run_smoke_suite.sh) |
 | P1 | 5 | DONE | oc-10-pin-runtime | Pin runtime versions — commit 387aaae (drift checker verified; all 7 components MATCH) |
-| P1 | 5 | ACTIVE | oc-11-config-schema-gate | Add config schema gate — T5 dispatched this cycle |
+| P1 | 5 | DONE | oc-11-config-schema-gate | Add config schema gate — commit 22edb4e (7/7 tests; schema+validate script+docs) |
 
 ### Sprint 2 — Config Stability
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 5 | QUEUED | oc-12-atomic-config | Atomic config writes and rollback |
-| P1 | 5 | QUEUED | oc-13-serialize-writers | Serialize config writers |
-| P1 | 5 | QUEUED | oc-14-harden-watchdog | Harden watchdog and recovery |
-| P1 | 5 | QUEUED | oc-20-channel-contract | Canonical owner-channel contract |
-| P1 | 5 | QUEUED | oc-ss-2-task-queue | Task queue lifecycle in extension |
+| P1 | 5 | DONE | oc-12-atomic-config | Atomic config writes and rollback — commit b647743 |
+| P1 | 5 | DONE | oc-13-serialize-writers | Serialize config writers — commit 595062c |
+| P1 | 5 | ACTIVE | oc-14-harden-watchdog | Harden watchdog and recovery — T5 dispatched this cycle |
+| P1 | 5 | ACTIVE | oc-20-channel-contract | Canonical owner-channel contract — T2 dispatched this cycle |
+| P1 | 5 | ACTIVE | oc-ss-2-task-queue | Task queue lifecycle in extension — T3 dispatched this cycle |
 
 ### Sprints 3-9 (see OpenClaw Sprint Plan doc)
 | Priority | Team | Status | Slug | Description |
@@ -122,13 +122,13 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 5 | ACTIVE | oc-memory-smoke | Verify LanceDB plugin indexing (smoke test: store+recall) — T2 cross-assist dispatched this cycle |
-| P1 | 5 | ACTIVE | oc-memory-categories | Memory categories: episodic/semantic/procedural/entity — T3 cross-assist dispatched this cycle |
-| P1 | 5 | QUEUED | oc-memory-mem0 | Integrate mem0 session-level agent memory layer |
-| P1 | 5 | QUEUED | oc-memory-redis | Redis-backed short-term context cache per agent |
-| P1 | 5 | QUEUED | oc-memory-hybrid | Hybrid retrieval: BM25 + semantic combined scoring |
-| P1 | 5 | ACTIVE | oc-playwright | Playwright GUI testing toolchain for Codex workers — T4 cross-assist dispatched this cycle |
-| P2 | 5 | QUEUED | oc-scribblios-repo-access | Scribblios research agent: private repo + server file connector |
+| P1 | 5 | DONE | oc-memory-smoke | Verify LanceDB plugin indexing — PASS: store+recall verified (5eed02a; @lancedb/lancedb v0.26.2, distance=0.36, score=0.73) |
+| P1 | 5 | DONE | oc-memory-categories | Memory categories: episodic/semantic/procedural/entity — commit 7491de3 (34/34 tests; heuristic classifier) |
+| P1 | 5 | ACTIVE | oc-memory-mem0 | Integrate mem0 session-level agent memory layer — T1 in-flight (dispatched 05:11Z) |
+| P1 | 5 | DONE | oc-memory-redis | Redis-backed short-term context cache per agent — commit 22807dd |
+| P1 | 5 | DONE | oc-memory-hybrid | Hybrid retrieval: BM25 + semantic combined scoring — commit b9e09bc |
+| P1 | 5 | DONE | oc-playwright | Playwright GUI testing toolchain — commit 08424ad (config+smoke spec+run script+docs; v1.58.2) |
+| P2 | 5 | ACTIVE | oc-scribblios-repo-access | Scribblios research agent: private repo + server file connector — T4 dispatched this cycle |
 | P2 | 5 | QUEUED | oc-factcheck-infra | Factcheck cron infrastructure (Tier2/4/5 as real cron jobs) |
 | P2 | 5 | QUEUED | oc-cowork-ux | Cowork-style UX: persistent chat, kanban, file drops, agent dashboard |
 | P2 | 5 | QUEUED | oc-context-pruning | Investigate + implement localclaw context pruning tweaks |
@@ -138,7 +138,7 @@
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
 | P1 | 1 | DONE | scrib-professional-templates | Professional report templates (McKinsey-style) in researcher/architect prompts — commit 088c39d61 (T3 cross-assist) |
-| P2 | ALL | ACTIVE | scrib-repo-access | Private repo / local server file access for research agent — T1 dispatched this cycle |
+| P2 | ALL | DONE | scrib-repo-access | Private repo / local server file access for research agent — commit 28e9f0b3d (23 tests; repo_connector + local_file_connector + librarian integration) |
 | P2 | 4 | ACTIVE | scrib-book-length | Book-length pipeline: global outline → section cards → summary passing — subagent 2754455c |
 
 ## DEV TEAM SELF-UPGRADE ROADMAP (new lane — needs dedicated assignment)
