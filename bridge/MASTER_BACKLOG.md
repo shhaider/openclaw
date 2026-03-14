@@ -74,8 +74,8 @@
 |----------|------|--------|------|-------------|
 | P0 | 5 | DONE | fix-bridge-worker-bug | Fix BRIDGE_QUEUE_DIR unbound variable |
 | P0 | 5 | ACTIVE | oc-ss-1-skeleton | Create SoftSpot extension skeleton with team registry |
-| P0 | 5 | ACTIVE | oc-1-runtime-inventory | Build runtime and version inventory |
-| P0 | 5 | QUEUED | oc-2-integration-inventory | Build integration and channel inventory |
+| P0 | 5 | DONE | oc-1-runtime-inventory | Build runtime and version inventory |
+| P0 | 5 | ACTIVE | oc-2-integration-inventory | Build integration and channel inventory |
 
 ### Sprint 1 — Truth Surface
 | Priority | Team | Status | Slug | Description |
@@ -144,8 +144,8 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 7 | QUEUED | devteam-mem0-workers | Add mem0/Redis memory to Codex worker agents (see TASKSPEC) |
-| P1 | 7 | ACTIVE | devteam-playwright-codex | Playwright + visual regression for Codex worker GUI testing |
+| P1 | 7 | ACTIVE | devteam-mem0-workers | Add mem0/Redis memory to Codex worker agents (see TASKSPEC) |
+| P1 | 7 | DONE | devteam-playwright-codex | Playwright + visual regression for Codex worker GUI testing |
 | P1 | 7 | QUEUED | devteam-worker-kg | Worker knowledge graph: link tasks, learnings, artifacts across sessions |
 | P2 | 7 | QUEUED | devteam-self-eval | Workers self-evaluate output quality + flag for review |
 
