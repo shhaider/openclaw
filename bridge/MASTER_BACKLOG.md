@@ -48,13 +48,13 @@
 | P2 | 2 | DONE | researcher-subagents | Researcher sub-agents for parallel source lanes — commit 7b8ad3ef2 |
 | P2 | 4 | DONE | longform-pipeline | Parts, compression, cross-part passes — commit e98cb8dac |
 | P2 | 1 | QUEUED | cost-circuit-breaker | Cost tracking + auto-pause at ceiling |
-| P3 | 3 | QUEUED | complexity-profiles | Light/standard/heavy/auto complexity profiles |
+| P3 | 3 | DONE | complexity-profiles | Light/standard/heavy/auto complexity profiles |
 
 ### Phase E: Book Mode
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
 | P3 | 4 | DONE | book-planning | Book Plan + chapter outlines + act structure — commit 83bda651a |
-| P3 | 3 | QUEUED | cross-chapter-passes | Arc, thread, transitions, pacing, voice across chapters |
+| P3 | 3 | DONE | cross-chapter-passes | Arc, thread, transitions, pacing, voice across chapters — commit fe6bd98e8 |
 | P3 | 2 | DONE | book-cold-read | Hybrid book Cold Read — commit 28c504097 |
 | P3 | 1 | QUEUED | sliding-window | Chapter summary compression |
 
@@ -62,7 +62,7 @@
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
 | P2 | ALL | QUEUED | learning-loop | Quality dashboard + patch testing + adaptive config |
-| P2 | 3 | QUEUED | supervisor-hr | HR agent for user feedback → prompt rewriting |
+| P2 | 3 | DONE | supervisor-hr | HR agent for user feedback → prompt rewriting |
 | P2 | 1 | QUEUED | prompt-versioning | Agent prompt versioning + rollback |
 
 ---
@@ -156,7 +156,7 @@
 |----------|------|--------|------|-------------|
 | P1 | 1 | ACTIVE | fallback-llm | Non-VIP user LLM routing via platform OpenRouter key — subagent 626ab61e |
 | P1 | 2 | ACTIVE | api-cost-dashboard | Admin panel: per-user/per-project/per-agent cost tracking — subagent 21e2adf9 |
-| P1 | 3 | QUEUED | admin-mission-control | Admin control panel: user management, system health, pipeline monitoring (TASKSPEC: /home/claw/clawd/projects/admin-mission-control/TASKSPEC.md) |
+| P1 | 3 | DONE | admin-mission-control | Admin control panel: user management, system health, pipeline monitoring (TASKSPEC: /home/claw/clawd/projects/admin-mission-control/TASKSPEC.md) |
 | P1 | 4 | ACTIVE | chat-agent-upgrade | Wire up LLM chat + writing profiles — subagent 147b5914 |
 
 ## ORCHESTRATOR NOTES (updated 2026-03-14)
