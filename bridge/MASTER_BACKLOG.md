@@ -47,7 +47,8 @@
 | P2 | 1 | DONE | parallelization | Parallel research + section-level passes — commit cca927253 |
 | P2 | 2 | DONE | researcher-subagents | Researcher sub-agents for parallel source lanes — commit 7b8ad3ef2 |
 | P2 | 4 | DONE | longform-pipeline | Parts, compression, cross-part passes — commit e98cb8dac |
-| P2 | 1 | QUEUED | cost-circuit-breaker | Cost tracking + auto-pause at ceiling |
+| P2 | 1 | DONE | cost-circuit-breaker | Cost tracking + auto-pause at ceiling — commit 9773de23d (21 tests; merge BLOCKED: router.js conflict) |
+| P2 | 4 | DONE | scrib-book-length | Book-length pipeline (outline+section cards+summary) — commit 14ebce55a (softspot-4-book-length→dev-orch 20a30a2ba) |
 | P3 | 3 | DONE | complexity-profiles | Light/standard/heavy/auto complexity profiles |
 
 ### Phase E: Book Mode
@@ -56,14 +57,14 @@
 | P3 | 4 | DONE | book-planning | Book Plan + chapter outlines + act structure — commit 83bda651a |
 | P3 | 3 | DONE | cross-chapter-passes | Arc, thread, transitions, pacing, voice across chapters — commit fe6bd98e8 |
 | P3 | 2 | DONE | book-cold-read | Hybrid book Cold Read — commit 28c504097 |
-| P3 | 1 | QUEUED | sliding-window | Chapter summary compression |
+| P3 | 1 | DONE | sliding-window | Chapter summary compression — commit 06042dcf4 (22 tests; merged a89983c2d) |
 
 ### Phase F: Self-Improvement (Ongoing)
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P2 | ALL | QUEUED | learning-loop | Quality dashboard + patch testing + adaptive config |
+| P2 | ALL | DONE | learning-loop | Quality dashboard + patch testing + adaptive config — commit 48aa3924c (15 tests; merged 20a30a2ba) |
 | P2 | 3 | DONE | supervisor-hr | HR agent for user feedback → prompt rewriting |
-| P2 | 1 | QUEUED | prompt-versioning | Agent prompt versioning + rollback |
+| P2 | 1 | DONE | prompt-versioning | Agent prompt versioning + rollback — commit a38d6ccce (19 tests; merged a89983c2d) |
 
 ---
 
@@ -82,9 +83,9 @@
 |----------|------|--------|------|-------------|
 | P1 | 5 | DONE | oc-3-workflow-matrix | Working-vs-broken workflow matrix — WORKFLOW_MATRIX.md committed |
 | P1 | 5 | DONE | oc-4-status-command | Publish truthful status command — commit c363740c |
-| P1 | 5 | ACTIVE | oc-5-smoke-suite | Baseline smoke suite — subagent 9ff9f5b5 |
-| P1 | 5 | QUEUED | oc-10-pin-runtime | Pin runtime versions |
-| P1 | 5 | QUEUED | oc-11-config-schema-gate | Add config schema gate |
+| P1 | 5 | DONE | oc-5-smoke-suite | Baseline smoke suite — commit c926820d (7/7 pass; scripts/smoke/run_smoke_suite.sh) |
+| P1 | 5 | DONE | oc-10-pin-runtime | Pin runtime versions — commit 387aaae (drift checker verified; all 7 components MATCH) |
+| P1 | 5 | ACTIVE | oc-11-config-schema-gate | Add config schema gate — T5 dispatched this cycle |
 
 ### Sprint 2 — Config Stability
 | Priority | Team | Status | Slug | Description |
@@ -121,12 +122,12 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 5 | QUEUED | oc-memory-smoke | Verify LanceDB plugin indexing (smoke test: store+recall) |
-| P1 | 5 | QUEUED | oc-memory-categories | Memory categories: episodic/semantic/procedural/entity |
+| P1 | 5 | ACTIVE | oc-memory-smoke | Verify LanceDB plugin indexing (smoke test: store+recall) — T2 cross-assist dispatched this cycle |
+| P1 | 5 | ACTIVE | oc-memory-categories | Memory categories: episodic/semantic/procedural/entity — T3 cross-assist dispatched this cycle |
 | P1 | 5 | QUEUED | oc-memory-mem0 | Integrate mem0 session-level agent memory layer |
 | P1 | 5 | QUEUED | oc-memory-redis | Redis-backed short-term context cache per agent |
 | P1 | 5 | QUEUED | oc-memory-hybrid | Hybrid retrieval: BM25 + semantic combined scoring |
-| P1 | 5 | QUEUED | oc-playwright | Playwright GUI testing toolchain for Codex workers |
+| P1 | 5 | ACTIVE | oc-playwright | Playwright GUI testing toolchain for Codex workers — T4 cross-assist dispatched this cycle |
 | P2 | 5 | QUEUED | oc-scribblios-repo-access | Scribblios research agent: private repo + server file connector |
 | P2 | 5 | QUEUED | oc-factcheck-infra | Factcheck cron infrastructure (Tier2/4/5 as real cron jobs) |
 | P2 | 5 | QUEUED | oc-cowork-ux | Cowork-style UX: persistent chat, kanban, file drops, agent dashboard |
@@ -136,9 +137,9 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 1 | QUEUED | scrib-professional-templates | Professional report templates (McKinsey-style) in researcher/architect prompts |
-| P2 | ALL | QUEUED | scrib-repo-access | Private repo / local server file access for research agent |
-| P2 | 4 | QUEUED | scrib-book-length | Book-length pipeline: global outline → section cards → summary passing (promote from P3) |
+| P1 | 1 | DONE | scrib-professional-templates | Professional report templates (McKinsey-style) in researcher/architect prompts — commit 088c39d61 (T3 cross-assist) |
+| P2 | ALL | ACTIVE | scrib-repo-access | Private repo / local server file access for research agent — T1 dispatched this cycle |
+| P2 | 4 | ACTIVE | scrib-book-length | Book-length pipeline: global outline → section cards → summary passing — subagent 2754455c |
 
 ## DEV TEAM SELF-UPGRADE ROADMAP (new lane — needs dedicated assignment)
 
