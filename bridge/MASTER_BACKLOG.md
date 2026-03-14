@@ -149,7 +149,17 @@
 | P1 | 7 | ACTIVE | devteam-worker-kg | Worker knowledge graph: link tasks, learnings, artifacts across sessions |
 | P2 | 7 | QUEUED | devteam-self-eval | Workers self-evaluate output quality + flag for review |
 
-## ORCHESTRATOR NOTES (updated 2026-03-13)
+## PLATFORM/PRODUCT FEATURES (4 specs — dispatch to idle teams)
+# User directive: launch all without approval, queue at end of team lanes
+
+| Priority | Team | Status | Slug | Description |
+|----------|------|--------|------|-------------|
+| P1 | 1 | QUEUED | fallback-llm | Non-VIP user LLM routing via platform OpenRouter key (TASKSPEC ready: /home/claw/clawd/projects/fallback-llm/TASKSPEC.md) |
+| P1 | 2 | QUEUED | api-cost-dashboard | Admin panel: per-user/per-project/per-agent cost tracking with Telegram alerts (TASKSPEC: /home/claw/clawd/projects/api-cost-dashboard/TASKSPEC.md) |
+| P1 | 3 | QUEUED | admin-mission-control | Admin control panel: user management, system health, pipeline monitoring (TASKSPEC: /home/claw/clawd/projects/admin-mission-control/TASKSPEC.md) |
+| P1 | 4 | QUEUED | chat-agent-upgrade | Wire up LLM chat to actually work; add writing profiles to all screens (TASKSPEC: /home/claw/clawd/projects/chat-agent-upgrade/TASKSPEC.md) |
+
+## ORCHESTRATOR NOTES (updated 2026-03-14)
 - Team 7 = DEV TEAM SELF-UPGRADE lane. No worker exists yet — needs bootstrap same as Team 5.
 - Team 6 remains as orchestrator only.
 - scrib-repo-access is a prerequisite for routing research through Scribblios for private codebases.

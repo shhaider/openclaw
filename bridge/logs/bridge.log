@@ -425,3 +425,8 @@
 2026-03-14T00:51:24Z [bridge_worker.sh] worker started pid=1125182
 2026-03-14T00:51:24Z [bridge_dispatch.sh] dispatch start task=task_20260314T005123Z_30947 cycle=1
 2026-03-14T00:51:25Z [bridge_dispatch.sh] dispatch end task=task_20260314T005123Z_30947 cycle=1 status=failed
+2026-03-14T01:27:25Z [cowork_submit.sh] accepted task=task_20260314T012725Z_5123
+2026-03-14T01:27:25Z [cowork_submit.sh] starting background worker
+2026-03-14T01:27:25Z [bridge_worker.sh] worker started pid=1198384
+2026-03-14T01:27:26Z [bridge_dispatch.sh] dispatch start task=task_20260314T012725Z_5123 cycle=1
+2026-03-14T01:27:27Z [bridge_dispatch.sh] dispatch end task=task_20260314T012725Z_5123 cycle=1 status=failed

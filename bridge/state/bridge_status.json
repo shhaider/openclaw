@@ -3,7 +3,7 @@
   "paused": false,
   "current_task_id": null,
   "latest_health_summary": "idle",
-  "last_successful_cycle_time": "2026-03-14T00:51:25Z",
+  "last_successful_cycle_time": "2026-03-14T01:27:26Z",
   "last_error": null,
   "last_error_at": null,
   "backend": {
@@ -16,8 +16,8 @@
   "queue_depth": {
     "inbox": 0,
     "active": 0,
-    "outbox": 13,
-    "archive": 30
+    "outbox": 14,
+    "archive": 32
   },
-  "updated_at": "2026-03-14T00:53:11Z"
+  "updated_at": "2026-03-14T01:29:13Z"
 }
