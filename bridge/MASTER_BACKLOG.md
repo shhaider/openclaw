@@ -34,10 +34,10 @@
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
 | P1 | 3 | DONE | mode-b-worldview | Mode B — worldview document pipeline integration — commit 41adf0da4 |
-| P1 | 3 | ACTIVE | frame-pass | Phase 6b — Frame Pass with contrarian guard |
+| P1 | 3 | DONE | frame-pass | Phase 6b — Frame Pass with contrarian guard — commit 23b36703d |
 | P1 | 2 | DONE | mode-c-voice | Mode C — worldview + voice profile combined — commit 9ab45936c |
 | P1 | 4 | DONE | evaluator-3stage | Multi-stage Evaluator (3 stages, up to 6 calls) |
-| P2 | 2 | ACTIVE | variant-system | Re-run different forms on same source material |
+| P2 | 2 | DONE | variant-system | Re-run different forms on same source material — commit d7d3fd49c |
 | P2 | 4 | DONE | preview-mode | Apply tone changes to one section as preview — commit cc81df4ae |
 
 ### Phase D: Scale and Polish
@@ -45,8 +45,8 @@
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
 | P2 | 1 | QUEUED | parallelization | Parallel research + section-level passes |
-| P2 | 2 | QUEUED | researcher-subagents | Researcher sub-agents for parallel source lanes |
-| P2 | 4 | QUEUED | longform-pipeline | Parts, compression, cross-part passes |
+| P2 | 2 | DONE | researcher-subagents | Researcher sub-agents for parallel source lanes — commit 7b8ad3ef2 |
+| P2 | 4 | DONE | longform-pipeline | Parts, compression, cross-part passes — commit e98cb8dac |
 | P2 | 1 | QUEUED | cost-circuit-breaker | Cost tracking + auto-pause at ceiling |
 | P3 | 3 | QUEUED | complexity-profiles | Light/standard/heavy/auto complexity profiles |
 
@@ -80,7 +80,7 @@
 ### Sprint 1 — Truth Surface
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 5 | ACTIVE | oc-3-workflow-matrix | Working-vs-broken workflow matrix |
+| P1 | 5 | DONE | oc-3-workflow-matrix | Working-vs-broken workflow matrix — WORKFLOW_MATRIX.md committed |
 | P1 | 5 | QUEUED | oc-4-status-command | Publish truthful status command |
 | P1 | 5 | QUEUED | oc-5-smoke-suite | Baseline smoke suite |
 | P1 | 5 | QUEUED | oc-10-pin-runtime | Pin runtime versions |
@@ -147,7 +147,7 @@
 | P1 | 7 | DONE | devteam-mem0-workers | Add mem0/Redis memory to Codex worker agents (see TASKSPEC) |
 | P1 | 7 | DONE | devteam-playwright-codex | Playwright + visual regression for Codex worker GUI testing |
 | P1 | 7 | DONE | devteam-worker-kg | Worker knowledge graph: link tasks, learnings, artifacts across sessions |
-| P2 | 7 | ACTIVE | devteam-self-eval | Workers self-evaluate output quality + flag for review |
+| P2 | 7 | DONE | devteam-self-eval | Workers self-evaluate output quality + flag for review — self_eval.sh committed |
 
 ## PLATFORM/PRODUCT FEATURES (4 specs — dispatch to idle teams)
 # User directive: launch all without approval, queue at end of team lanes
