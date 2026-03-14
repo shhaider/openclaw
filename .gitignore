@@ -52,6 +52,13 @@ projects/msg-*-todos.md
 # Workspace-local scripts (generated during ops; not part of core repo)
 scripts/
 
+# Not-yet-published local skill/dev bundles
+skills/
+tests/
+
+# MetaOS brainstorming area (not active yet)
+projects/metasolver-os/
+
 # Generated agent folders
 agents/code-*/
 
