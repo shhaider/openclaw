@@ -1,5 +1,7 @@
 # Projects Index
 
+- [metasolver-os](/home/claw/clawd/projects/metasolver-os/) — MetaOS layer to supervise OpenClaw/Scribblios/Dev teams (imported spec bundle)
+
 This file is the reference root for all project and spec markdown under `/home/claw/clawd/projects/`.
 Any new project/spec/todo file must be linked here, or it risks becoming orphaned.
 
@@ -82,6 +84,23 @@ Any new project/spec/todo file must be linked here, or it risks becoming orphane
 - /home/claw/clawd/projects/video-avatar-pipeline/
 - /home/claw/clawd/projects/email-triage-system/
 - /home/claw/clawd/projects/google-workspace-kg/
+- /home/claw/clawd/projects/book-cold-read/
+- /home/claw/clawd/projects/book-planning/
+- /home/claw/clawd/projects/bridge_task_20260314T005123Z_30947/
+- /home/claw/clawd/projects/bridge_task_20260314T012725Z_5123/
+- /home/claw/clawd/projects/devteam-worker-kg/
+- /home/claw/clawd/projects/frame-pass/
+- /home/claw/clawd/projects/longform-pipeline/
+- /home/claw/clawd/projects/msg-3979-todos.md
+- /home/claw/clawd/projects/oc-1-runtime-inventory/
+- /home/claw/clawd/projects/oc-2-integration-inventory/
+- /home/claw/clawd/projects/oc-3-workflow-matrix/
+- /home/claw/clawd/projects/oc-4-status-command/
+- /home/claw/clawd/projects/oc-ss-1-skeleton/
+- /home/claw/clawd/projects/oc-ss-2-task-queue/
+- /home/claw/clawd/projects/parallelization/
+- /home/claw/clawd/projects/researcher-subagents/
+- /home/claw/clawd/projects/variant-system/
 
 ## Message Todos (recent)
 - msg-20260313T2044: /home/claw/clawd/projects/msg-20260313T2044-todos.md

@@ -28,6 +28,7 @@
 const fs   = require('fs');
 const os   = require('os');
 const path = require('path');
+const { evaluateWriteDecision } = require('./control_plane_guard');
 
 // ── Defaults ──────────────────────────────────────────────────────────────────
 const DEFAULT_CONFIG = path.join(os.homedir(), '.openclaw', 'openclaw.json');
@@ -182,6 +183,22 @@ async function writeConfig(config, targetPath = DEFAULT_CONFIG) {
     try {
       await acquireLock(lf);
       try {
+        const candidatePath = targetPath + `.candidate.${process.pid}.json`;
+        fs.writeFileSync(candidatePath, JSON.stringify(config, null, 2) + '\n', { mode: 0o600 });
+        try {
+          const decision = evaluateWriteDecision({
+            kind: 'config',
+            candidatePath,
+            livePath: targetPath,
+            auditPath: path.join(os.homedir(), '.openclaw', 'workspace', 'runtime', 'control_plane_audit.jsonl'),
+          });
+          if (!decision.ok) {
+            const firstFinding = decision.report.findings && decision.report.findings[0];
+            throw new Error(firstFinding ? `control-plane guard blocked config write: ${firstFinding.message}` : 'control-plane guard blocked config write');
+          }
+        } finally {
+          try { fs.unlinkSync(candidatePath); } catch (_) {}
+        }
         writeAtomic(config, targetPath);
       } finally {
         releaseLock(lf);

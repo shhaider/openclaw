@@ -73,3 +73,28 @@ Execution helpers:
 ## Scope Rule
 - Preserve Stage 1.2 channel hardening.
 - Preserve current routing and auth state unless explicitly requested.
+
+## Control Plane Guardrails
+- Always classify scheduled jobs before creating or editing them:
+- Internal control-plane/background jobs are health, orchestration, watchdog, roadmap, audit, commitment, maintenance, or other non-user-facing automation.
+- Explicit user-facing automation jobs are reminders, reports, notifications, digests, or other operator-requested scheduled output intended to reach a human.
+- Always keep internal control-plane/background jobs on `sessionTarget: "isolated"`.
+- Internal control-plane/background jobs should use `payload.kind: "agentTurn"` with `payload.lightContext: true`.
+- Internal control-plane/background jobs must use `delivery.mode: "none"`.
+- No internal job may ever target `agent:main:main`.
+- No provider/auth change without checking the real live path first.
+
+Never create:
+- a new cron job that binds to `agent:main:main`
+- an internal control-plane/background job with `delivery.mode` other than `"none"`
+- an internal control-plane/background job that writes summaries back into the live user session
+
+User-facing scheduled automation is a separate class:
+- it must be explicitly requested or approved by the operator
+- it must not masquerade as an internal control-plane/background job
+- its delivery target and transcript behavior must be stated explicitly before creation
+
+Never change without explicit operator approval:
+- `session.dmScope`, `session.reset`, `session.resetByType`, `session.maintenance`, or `session.sendPolicy` in `/home/claw/.openclaw/openclaw.json`
+- provider auth/base URLs in `/home/claw/.openclaw/openclaw.json`
+- auth profile credentials or routing refs in `/home/claw/.openclaw/agents/main/agent/auth-profiles.json`

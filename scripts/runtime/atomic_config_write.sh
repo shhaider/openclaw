@@ -126,6 +126,15 @@ VALIDATE_OUT="$("${SCRIPT_DIR}/validate_config.sh" "${TMPFILE}" "${SCHEMA_PATH}"
 
 log "  ✅ Validation passed."
 
+CONTROL_PLANE_OUT="$(node "${SCRIPT_DIR}/control_plane_guard.js" validate-write --kind config --candidate "${TMPFILE}" --live "${DEST_CONFIG}" --json 2>&1)" || {
+  CODE=$?
+  log_err "Control-plane validation FAILED — live config NOT modified."
+  echo "${CONTROL_PLANE_OUT}" >&2
+  exit "${CODE}"
+}
+
+log "  ✅ Control-plane guard passed."
+
 if $DRY_RUN; then
   log ""
   log "Dry run complete — no files written."

@@ -1,5 +1,12 @@
 # OpenClaw workspace ignores
 
+# Local sandboxes / venvs / artifacts
+.sandbox/
+.venvs/
+benchmarks/
+output/
+watchdog-relay.md
+
 # Secrets / env
 *.env
 *.env.*
@@ -13,6 +20,10 @@ bridge/state/
 bridge/teams/**/logs/
 bridge/teams/**/inbox.json
 bridge/teams/**/inbox/
+bridge/queue/archive/
+
+# Generated agent folders
+agents/code-*/
 
 # Local caches / dbs
 *.db
