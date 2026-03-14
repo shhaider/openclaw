@@ -15,11 +15,11 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P0 | 1 | ACTIVE | timeout-config | Fix research + reasoning_check timeouts (600s min) |
-| P0 | 2 | ACTIVE | round2-gui-buttons | Start Scribbling, Voice/Tone, Advanced Options buttons |
-| P0 | 3 | ACTIVE | round2-worldview | Worldview interview + character DB integration |
-| P0 | 4 | ACTIVE | round2-subform | Primary form + subform selection |
-| P0 | 1 | ACTIVE | jest-runner-fix | Fix jest so all 25 suites pass via npx jest |
+| P0 | 1 | DONE | timeout-config | Fix research + reasoning_check timeouts (600s min) — commit c0affb00f |
+| P0 | 2 | DONE | round2-gui-buttons | Start Scribbling, Voice/Tone, Advanced Options buttons — T2 advanced to Phase C |
+| P0 | 3 | DONE | round2-worldview | Worldview interview + character DB integration — T3 advanced to Phase C |
+| P0 | 4 | DONE | round2-subform | Primary form + subform selection — T4 advanced to Phase C |
+| P0 | 1 | DONE | jest-runner-fix | Fix jest so all 25 suites pass via npx jest — commit b1ddcdbce |
 | P1 | 1 | BLOCKED | wikipedia-kg-reingest | Re-ingest 510K Wikipedia dirs from 25GB XML dump (kg.db malformed; recovery: cp stash→kg.db, restart) |
 | P1 | 1 | DONE | wikiquote-title-repair | Fix generic Page_XXXXX titles in Wikiquote DB |
 | P1 | 1 | DONE | editing-chain-audit | Audit all edit passes for chain propagation bug |
@@ -33,12 +33,12 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 3 | ACTIVE | mode-b-worldview | Mode B — worldview document pipeline integration |
-| P1 | 3 | QUEUED | frame-pass | Phase 6b — Frame Pass with contrarian guard |
-| P1 | 2 | ACTIVE | mode-c-voice | Mode C — worldview + voice profile combined |
+| P1 | 3 | DONE | mode-b-worldview | Mode B — worldview document pipeline integration — commit 41adf0da4 |
+| P1 | 3 | ACTIVE | frame-pass | Phase 6b — Frame Pass with contrarian guard |
+| P1 | 2 | DONE | mode-c-voice | Mode C — worldview + voice profile combined — commit 9ab45936c |
 | P1 | 4 | DONE | evaluator-3stage | Multi-stage Evaluator (3 stages, up to 6 calls) |
-| P2 | 2 | QUEUED | variant-system | Re-run different forms on same source material |
-| P2 | 4 | ACTIVE | preview-mode | Apply tone changes to one section as preview |
+| P2 | 2 | ACTIVE | variant-system | Re-run different forms on same source material |
+| P2 | 4 | DONE | preview-mode | Apply tone changes to one section as preview — commit cc81df4ae |
 
 ### Phase D: Scale and Polish
 
@@ -146,8 +146,8 @@
 |----------|------|--------|------|-------------|
 | P1 | 7 | DONE | devteam-mem0-workers | Add mem0/Redis memory to Codex worker agents (see TASKSPEC) |
 | P1 | 7 | DONE | devteam-playwright-codex | Playwright + visual regression for Codex worker GUI testing |
-| P1 | 7 | ACTIVE | devteam-worker-kg | Worker knowledge graph: link tasks, learnings, artifacts across sessions |
-| P2 | 7 | QUEUED | devteam-self-eval | Workers self-evaluate output quality + flag for review |
+| P1 | 7 | DONE | devteam-worker-kg | Worker knowledge graph: link tasks, learnings, artifacts across sessions |
+| P2 | 7 | ACTIVE | devteam-self-eval | Workers self-evaluate output quality + flag for review |
 
 ## PLATFORM/PRODUCT FEATURES (4 specs — dispatch to idle teams)
 # User directive: launch all without approval, queue at end of team lanes

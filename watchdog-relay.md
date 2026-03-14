@@ -1,6 +1,3 @@
-[2026-03-13T23:26Z] [ORCH-CYCLE] [INFO] Blockers resolved this cycle: (1) kg_ingest_wikipedia.js patched with try-catch around upsertPage for UNIQUE(wiki,normalized_title) — ingest restarted PID 979168; (2) team_worker.sh line 25 BRIDGE_QUEUE_DIR unbound patched with safe default. Commitments due 23:52Z: video-avatar/email-triage/memory-upgrades (all passed last check at 20:52Z). Bridge dispatch still non-functional (bridge_running=false). No worktree uncommitted changes in scribblios/softspot. Clawd has 171 untracked/modified files (sandbox+agents dirs — not blocking).
-[2026-03-13T23:39:59Z] [COMMITMENTS-WATCHDOG] [OK] 8 ACTIVE commitments checked; 0 due at this time (earliest due: video-avatar-pipeline/email-triage/memory-upgrades @ 23:52Z). No action required.
-[2026-03-13T23:54Z] [COMMITMENTS-WATCHDOG] [OK] video-avatar-pipeline RESEARCH_BUNDLE.md exists — PASS; ladder 4→5, next 2026-03-14T05:54Z
 [2026-03-13T23:54Z] [COMMITMENTS-WATCHDOG] [OK] email-triage-system RESEARCH_BUNDLE.md exists — PASS; ladder 4→5, next 2026-03-14T05:54Z
 [2026-03-13T23:54Z] [COMMITMENTS-WATCHDOG] [OK] openclaw-memory-upgrades TASKSPEC.md exists — PASS; ladder 4→5, next 2026-03-14T05:54Z
 [2026-03-13T23:54Z] [COMMITMENTS-WATCHDOG] [OK] SUMMARY: 3 checked, 3 PASS, 0 FAIL — all artifact files present; ladder advanced to step 5 (6h)
