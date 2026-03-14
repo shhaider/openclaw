@@ -43,6 +43,15 @@ projects/**/outputs/
 projects/**/drafts/
 projects/**/research/
 
+# Misc local artifacts
+runtime/DRIFT_REPORT.md
+docs/*.docx
+*.patch
+projects/msg-*-todos.md
+
+# Workspace-local scripts (generated during ops; not part of core repo)
+scripts/
+
 # Generated agent folders
 agents/code-*/
 
