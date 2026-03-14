@@ -3,7 +3,8 @@
 **Task:** oc-memory-smoke — LanceDB store+recall verification  
 **Date:** 2026-03-14  
 **Branch:** dev-team-7  
-**Result:** ✅ PASS
+**Result:** ✅ PASS  
+**Verified by:** Team 2 (quote pipeline / API specialist) — live smoke run at 2026-03-14T05:00Z
 
 ---
 
@@ -43,18 +44,31 @@
 
 ---
 
-## Smoke Test Results
+## Smoke Test Results (Live Run — 2026-03-14T05:00Z)
+
+```
+[✓] OpenAI API key found (sk-proj-q5...)
+[✓] @lancedb/lancedb loaded from .../openclaw-live-dev/node_modules/@lancedb/lancedb/dist/index.js
+[✓] Connected to LanceDB at ~/.openclaw/memory/lancedb (tables: memories)
+[✓] Opened existing table 'memories' (0 rows)
+[✓] Embedding generated (dim=1536)
+[✓] Stored smoke entry
+[✓] Smoke entry found in recall results (distance=0.3615, score=0.7345)
+[✓] Smoke entry cleaned up
+RESULT: PASS — LanceDB store+recall works correctly
+```
 
 ### Store
 - Generated a 1536-dim embedding via OpenAI `text-embedding-3-small`
 - Stored entry with fields: `id` (UUID), `text`, `vector`, `importance`, `category`, `createdAt`
-- Table: `memories` (was empty before test, created by gateway init)
+- Table: `memories` (0 rows at test start — empty/fresh instance)
 - **Result:** ✅ Entry stored successfully
 
 ### Recall
 - Generated embedding for query: `"LanceDB smoke test verification entry"`
 - Ran `vectorSearch().limit(5).toArray()` on the `memories` table
-- Smoke entry found at rank 1 with distance=`0.3615`, score=`0.7345` (1/(1+d))
+- Smoke entry found at **rank 1** with distance=`0.3615`, score=`0.7345` (1/(1+d))
+- Well above production threshold of ≥ 0.5
 - **Result:** ✅ Entry recalled correctly
 
 ### Cleanup
