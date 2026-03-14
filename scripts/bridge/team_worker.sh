@@ -21,9 +21,15 @@ set -a
 . "$TEAM_CONFIG"
 set +a
 
-# Ensure BRIDGE_QUEUE_DIR is set (default if config.env didn't export it)
-# This guards against set -u failures when config sourcing doesn't fully export
-BRIDGE_QUEUE_DIR="${BRIDGE_QUEUE_DIR:-/home/claw/clawd/bridge/teams/${TEAM_ID}/queue}"
+# Ensure required BRIDGE_* vars exist even if config.env is incomplete.
+# This guards against set -u failures and allows the health watchdog to restart workers safely.
+TEAM_DIR="/home/claw/clawd/bridge/teams/${TEAM_ID}"
+BRIDGE_QUEUE_DIR="${BRIDGE_QUEUE_DIR:-${TEAM_DIR}/queue}"
+BRIDGE_STATE_DIR="${BRIDGE_STATE_DIR:-${TEAM_DIR}/state}"
+BRIDGE_LOG_DIR="${BRIDGE_LOG_DIR:-${TEAM_DIR}/logs}"
+BRIDGE_LOCK_DIR="${BRIDGE_LOCK_DIR:-${TEAM_DIR}/locks}"
+BRIDGE_STAGING_ROOT="${BRIDGE_STAGING_ROOT:-${SOFTSPOT_WORKTREE:-/home/claw/clawd}}"
+BRIDGE_CODEX_SANDBOX="${BRIDGE_CODEX_SANDBOX:-workspace-write}"
 
 # Save team-specific directories before loading bridge_lib
 TEAM_QUEUE_DIR="$BRIDGE_QUEUE_DIR"
