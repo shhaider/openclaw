@@ -73,6 +73,7 @@
 ### Sprint 0 — Mobilization (CURRENT)
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
+| P0 | 5 | QUEUED | softspot-upgrade | Upgrade SoftSpot orchestration to remove merge-friction, stabilize dispatch, and reduce operator-visible WARN noise |
 | P0 | 5 | DONE | fix-bridge-worker-bug | Fix BRIDGE_QUEUE_DIR unbound variable |
 | P0 | 5 | DONE | oc-ss-1-skeleton | Create SoftSpot extension skeleton with team registry |
 | P0 | 5 | DONE | oc-1-runtime-inventory | Build runtime and version inventory |
