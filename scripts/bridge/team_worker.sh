@@ -21,6 +21,10 @@ set -a
 . "$TEAM_CONFIG"
 set +a
 
+# Ensure BRIDGE_QUEUE_DIR is set (default if config.env didn't export it)
+# This guards against set -u failures when config sourcing doesn't fully export
+BRIDGE_QUEUE_DIR="${BRIDGE_QUEUE_DIR:-/home/claw/clawd/bridge/teams/${TEAM_ID}/queue}"
+
 # Save team-specific directories before loading bridge_lib
 TEAM_QUEUE_DIR="$BRIDGE_QUEUE_DIR"
 TEAM_STATE_DIR="$BRIDGE_STATE_DIR"
@@ -106,7 +110,15 @@ $(cat "$LEARNINGS_FILE")
 
 "
   fi
-  FULL_PROMPT="${LEARNINGS_CONTENT}${task_prompt}"
+
+  # Inject team memory context (Redis short-term history)
+  BRIDGE_SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+  MEMORY_CONTEXT=""
+  if [ "${MEMORY_ENABLED:-false}" = "true" ] && command -v node >/dev/null 2>&1; then
+    MEMORY_CONTEXT=$(node "$BRIDGE_SCRIPT_DIR/memory_retrieve.js" "$TEAM_ID" "$task_prompt" 2>/dev/null || echo "")
+  fi
+
+  FULL_PROMPT="${LEARNINGS_CONTENT}${MEMORY_CONTEXT}${task_prompt}"
   
   # Move to active
   active_marker="$BRIDGE_QUEUE_DIR/active/$task_id"
@@ -128,4 +140,13 @@ $(cat "$LEARNINGS_FILE")
   
   rm -f "$active_marker"
   bridge_log "team $TEAM_NUM completed task=$task_id"
+
+  # Save task outcome to memory (non-blocking)
+  if [ "${MEMORY_ENABLED:-false}" = "true" ] && command -v node >/dev/null 2>&1; then
+    task_summary=$(jq -r '.last_action_summary // "completed"' \
+      "$BRIDGE_QUEUE_DIR/outbox/${task_id}" 2>/dev/null || echo "completed")
+    node "$BRIDGE_SCRIPT_DIR/memory_store.js" \
+      "$TEAM_ID" "$task_id" "ok" "$task_summary" \
+      2>/dev/null || true
+  fi
 done
