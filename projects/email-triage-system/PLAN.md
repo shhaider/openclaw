@@ -2,6 +2,11 @@
 **Generated:** 2026-03-13  
 **Status:** Draft; safe to begin Phase 0 immediately
 
+## Discovery notes (2026-03-14 retry)
+- `gog` Gmail reads require `GOG_KEYRING_PASSWORD` in environment; on this host it is stored in `/home/claw/.config/gogcli/env` and can be loaded with `source` (do not print/commit). [S: workspace:/home/claw/clawd/projects/email-triage-system/STATE.md]
+- Initial discovery confirms substantial unread backlog (sample cap hit at 50 unread inbox threads). [S: workspace:/home/claw/clawd/projects/email-triage-system/STATE.md]
+- Label taxonomy mapping still needed (`gog` does not expose `labels.list` today). [S: workspace:/home/claw/clawd/projects/email-triage-system/STATE.md]
+
 ---
 
 ## Objective
@@ -15,6 +20,86 @@ Build an email triage system that:
 6. Never deletes, never sends, never creates drafts without approval
 
 ---
+
+## Discovery (2026-03-14)
+- Discovery report: `/home/claw/clawd/output/email_triage_discovery_2026-03-14.md` [S: workspace:/home/claw/clawd/output/email_triage_discovery_2026-03-14.md]
+- Sources log: `/home/claw/clawd/output/email_triage_discovery_2026-03-14_sources.md` [S: workspace:/home/claw/clawd/output/email_triage_discovery_2026-03-14_sources.md]
+- Observed lower bounds: **≥500 inbox threads** and **≥500 unread inbox threads** (tool returned 500; appears capped). [S: workspace:/home/claw/clawd/output/email_triage_discovery_2026-03-14_sources.md]
+- High-volume sources in a 200-message sample: Substack + PushHealth. [S: workspace:/home/claw/clawd/output/email_triage_discovery_2026-03-14_sources.md]
+
+## Triage taxonomy (proposed)
+This taxonomy is designed to be simple, reversible, and compatible with a “move/label only” executor.
+
+### Categories
+1. **Urgent**
+   - Definition: likely time-sensitive + action-required.
+   - Signals (rules-first):
+     - From allowlisted humans / staff / key vendors
+     - Subject contains: `urgent`, `asap`, `action required`, `invoice`, `payment`, `appointment`, `refill`, `prior authorization` [~model]
+     - Direct replies to threads operator participates in (`In-Reply-To` present + thread has user messages) [~model]
+   - Suggested action: keep in INBOX + add label `Triage/Urgent`.
+
+2. **Standard**
+   - Definition: non-urgent notifications, routine operational email, newsletters you may still want.
+   - Signals:
+     - Bulk / automated senders (e.g., Substack, platform notifications)
+     - Known recurring sources that don’t require immediate response
+   - Suggested action: add label `Triage/Standard`; optionally remove `INBOX` after approval.
+
+3. **Unsure**
+   - Definition: ambiguous; requires human review.
+   - Signals:
+     - Unknown sender/domain
+     - Conflicting signals (newsletter-like + personal-like)
+   - Suggested action: add label `Triage/Unsure`; keep in INBOX until reviewed.
+
+4. **SpamCandidate** (NOT deletion)
+   - Definition: low-value, high-confidence junk, but never deleted automatically.
+   - Signals:
+     - Obvious promotions, political blasts, repetitive solicitations, etc. [~model]
+   - Suggested action: add label `Triage/SpamCandidate`; optionally remove `INBOX` after approval.
+
+## Safe automation plan (move/label only)
+### Principles
+- Default mode is **propose-only** (dry run): fetch + classify + build an action queue, but write nothing to Gmail.
+- When enabled, the only permitted Gmail mutations are:
+  - add/remove labels
+  - mark read/unread (optional; off by default)
+  - remove `INBOX` label (aka archive) **only after explicit approval**
+- Never trash/delete. Never send/draft. (Hard gate.)
+
+### Guardrails
+- **Per-run cap:** no more than 25 message modifications without explicit “bulk approve” interaction.
+- **Per-action cap:** do not archive anything classified as `Urgent`.
+- **Undo required:** every mutation writes an undo record `{message_id, before_labels[], after_labels[]}`.
+
+### Approval UX (MVP)
+- Daily digest: counts by category + top 10 “Urgent” candidates.
+- Actions are “Approve archive of Standard batch”, “Review Unsure”, etc.
+
+## MVP spec (rules-first, minimal surface area)
+### MVP deliverables
+- Fetch unread inbox message list (cap/pagination-aware)
+- Normalize metadata: from, subject, date, snippet, labelIds
+- Rules engine → {category, confidence, reasons[]}
+- Action queue (SQLite/JSONL) storing proposed actions and review state
+- Manual approval UI (Telegram digest or local CLI) that can apply approved label changes
+- Full audit log + undo
+
+### Acceptance criteria
+- Dry-run produces a stable daily digest with: `urgent/standard/unsure/spamCandidate` counts + examples.
+- After enabling executor, any applied changes are fully reversible via undo log.
+
+## Rollout plan + verification
+1. **Week 1: Dry-run only**
+   - Run daily fetch + classify; produce digest; no Gmail writes.
+   - Verification: manually spot-check 30–50 classifications; record misroutes.
+2. **Week 2: Label-only writes**
+   - Enable executor for adding `Triage/*` labels only (no archive).
+   - Verification: confirm labels match digest; confirm undo works on 5 random messages.
+3. **Week 3: Optional archive for Standard**
+   - Enable removal of `INBOX` label for `Standard` with high confidence + explicit bulk approval.
+   - Verification: measure “rescues” (messages you had to pull back) and tighten rules.
 
 ## Safety Contract (Non-Negotiable)
 

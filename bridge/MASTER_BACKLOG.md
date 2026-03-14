@@ -28,6 +28,10 @@
 | P1 | 4 | DONE | voicevault-enable | Enable voice_rag + KG in pipeline (big unlock) |
 | P1 | 4 | DONE | transition-rules | Transition quality rules + "no section" for <500 words |
 | P1 | 4 | DONE | word-count-assess | Extend/don't-extend analysis after draft |
+| P0 | 1 | ACTIVE | sync-softspot1-devorch | Sync softspot-1-bugs with dev-orchestrator: merge dev-orchestrator into softspot-1-bugs; resolve conflicts (config.js + worldview files + credibility.db); run tests; commit. (dispatched 2026-03-14T08:44Z task softspot1_20260314T084431Z_2091512) |
+| P1 | 2 | ACTIVE | routerjs-conflict-merge | Resolve router.js conflict blocking cost-circuit-breaker merge; sync with dev-orchestrator; run tests; commit. (dispatched 2026-03-14T08:44Z task softspot2_20260314T084431Z_2091529) |
+| P1 | 3 | ACTIVE | gitignore-worldview-unignore | Reduce merge friction: update .gitignore to unignore tracked worldview profile files under skills/newsroom/content_v2/profiles so they can be staged without git add -f; commit. (dispatched 2026-03-14T08:44Z task softspot3_20260314T084431Z_2091546) |
+| P1 | 4 | ACTIVE | configjs-pipeline-unify | Refactor config.js pipeline defaults to a single coherent block (mode_b/mode_c + parallel_* defaults); run tests; commit. (dispatched 2026-03-14T08:44Z task softspot4_20260314T084431Z_2091511) |
 
 ### Phase C: Voice and Frame (NEXT SPRINT)
 
@@ -73,7 +77,7 @@
 ### Sprint 0 — Mobilization (CURRENT)
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P0 | 5 | QUEUED | softspot-upgrade | Upgrade SoftSpot orchestration to remove merge-friction, stabilize dispatch, and reduce operator-visible WARN noise |
+| P0 | 5 | ACTIVE | softspot-upgrade | Upgrade SoftSpot orchestration to remove merge-friction, stabilize dispatch, and reduce operator-visible WARN noise (dispatched 2026-03-14T07:59Z task softspot5_20260314T075915Z_1991374) |
 | P0 | 5 | DONE | fix-bridge-worker-bug | Fix BRIDGE_QUEUE_DIR unbound variable |
 | P0 | 5 | DONE | oc-ss-1-skeleton | Create SoftSpot extension skeleton with team registry |
 | P0 | 5 | DONE | oc-1-runtime-inventory | Build runtime and version inventory |
