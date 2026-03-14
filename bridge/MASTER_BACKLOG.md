@@ -44,7 +44,7 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P2 | 1 | QUEUED | parallelization | Parallel research + section-level passes |
+| P2 | 1 | DONE | parallelization | Parallel research + section-level passes — commit cca927253 |
 | P2 | 2 | DONE | researcher-subagents | Researcher sub-agents for parallel source lanes — commit 7b8ad3ef2 |
 | P2 | 4 | DONE | longform-pipeline | Parts, compression, cross-part passes — commit e98cb8dac |
 | P2 | 1 | QUEUED | cost-circuit-breaker | Cost tracking + auto-pause at ceiling |
@@ -53,9 +53,9 @@
 ### Phase E: Book Mode
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P3 | 4 | QUEUED | book-planning | Book Plan + chapter outlines + act structure |
+| P3 | 4 | DONE | book-planning | Book Plan + chapter outlines + act structure — commit 83bda651a |
 | P3 | 3 | QUEUED | cross-chapter-passes | Arc, thread, transitions, pacing, voice across chapters |
-| P3 | 2 | QUEUED | book-cold-read | Hybrid book Cold Read (summary + flagged chapters) |
+| P3 | 2 | DONE | book-cold-read | Hybrid book Cold Read — commit 28c504097 |
 | P3 | 1 | QUEUED | sliding-window | Chapter summary compression |
 
 ### Phase F: Self-Improvement (Ongoing)
@@ -81,8 +81,8 @@
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
 | P1 | 5 | DONE | oc-3-workflow-matrix | Working-vs-broken workflow matrix — WORKFLOW_MATRIX.md committed |
-| P1 | 5 | QUEUED | oc-4-status-command | Publish truthful status command |
-| P1 | 5 | QUEUED | oc-5-smoke-suite | Baseline smoke suite |
+| P1 | 5 | DONE | oc-4-status-command | Publish truthful status command — commit c363740c |
+| P1 | 5 | ACTIVE | oc-5-smoke-suite | Baseline smoke suite — subagent 9ff9f5b5 |
 | P1 | 5 | QUEUED | oc-10-pin-runtime | Pin runtime versions |
 | P1 | 5 | QUEUED | oc-11-config-schema-gate | Add config schema gate |
 
@@ -154,10 +154,10 @@
 
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P1 | 1 | QUEUED | fallback-llm | Non-VIP user LLM routing via platform OpenRouter key (TASKSPEC ready: /home/claw/clawd/projects/fallback-llm/TASKSPEC.md) |
-| P1 | 2 | QUEUED | api-cost-dashboard | Admin panel: per-user/per-project/per-agent cost tracking with Telegram alerts (TASKSPEC: /home/claw/clawd/projects/api-cost-dashboard/TASKSPEC.md) |
+| P1 | 1 | ACTIVE | fallback-llm | Non-VIP user LLM routing via platform OpenRouter key — subagent 626ab61e |
+| P1 | 2 | ACTIVE | api-cost-dashboard | Admin panel: per-user/per-project/per-agent cost tracking — subagent 21e2adf9 |
 | P1 | 3 | QUEUED | admin-mission-control | Admin control panel: user management, system health, pipeline monitoring (TASKSPEC: /home/claw/clawd/projects/admin-mission-control/TASKSPEC.md) |
-| P1 | 4 | QUEUED | chat-agent-upgrade | Wire up LLM chat to actually work; add writing profiles to all screens (TASKSPEC: /home/claw/clawd/projects/chat-agent-upgrade/TASKSPEC.md) |
+| P1 | 4 | ACTIVE | chat-agent-upgrade | Wire up LLM chat + writing profiles — subagent 147b5914 |
 
 ## ORCHESTRATOR NOTES (updated 2026-03-14)
 - Team 7 = DEV TEAM SELF-UPGRADE lane. No worker exists yet — needs bootstrap same as Team 5.
