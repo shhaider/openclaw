@@ -20,7 +20,7 @@
 | P0 | 3 | ACTIVE | round2-worldview | Worldview interview + character DB integration |
 | P0 | 4 | ACTIVE | round2-subform | Primary form + subform selection |
 | P0 | 1 | ACTIVE | jest-runner-fix | Fix jest so all 25 suites pass via npx jest |
-| P1 | 1 | ACTIVE | wikipedia-kg-reingest | Re-ingest 510K Wikipedia dirs from 25GB XML dump |
+| P1 | 1 | BLOCKED | wikipedia-kg-reingest | Re-ingest 510K Wikipedia dirs from 25GB XML dump (kg.db malformed; recovery: cp stash→kg.db, restart) |
 | P1 | 1 | DONE | wikiquote-title-repair | Fix generic Page_XXXXX titles in Wikiquote DB |
 | P1 | 1 | DONE | editing-chain-audit | Audit all edit passes for chain propagation bug |
 | P1 | 2 | DONE | quote-pipeline-e2e | End-to-end quote pipeline test with all 3 variants |
@@ -74,7 +74,7 @@
 |----------|------|--------|------|-------------|
 | P0 | 5 | DONE | fix-bridge-worker-bug | Fix BRIDGE_QUEUE_DIR unbound variable |
 | P0 | 5 | ACTIVE | oc-ss-1-skeleton | Create SoftSpot extension skeleton with team registry |
-| P0 | 5 | QUEUED | oc-1-runtime-inventory | Build runtime and version inventory |
+| P0 | 5 | ACTIVE | oc-1-runtime-inventory | Build runtime and version inventory |
 | P0 | 5 | QUEUED | oc-2-integration-inventory | Build integration and channel inventory |
 
 ### Sprint 1 — Truth Surface
@@ -145,7 +145,7 @@
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
 | P1 | 7 | QUEUED | devteam-mem0-workers | Add mem0/Redis memory to Codex worker agents (see TASKSPEC) |
-| P1 | 7 | QUEUED | devteam-playwright-codex | Playwright + visual regression for Codex worker GUI testing |
+| P1 | 7 | ACTIVE | devteam-playwright-codex | Playwright + visual regression for Codex worker GUI testing |
 | P1 | 7 | QUEUED | devteam-worker-kg | Worker knowledge graph: link tasks, learnings, artifacts across sessions |
 | P2 | 7 | QUEUED | devteam-self-eval | Workers self-evaluate output quality + flag for review |
 

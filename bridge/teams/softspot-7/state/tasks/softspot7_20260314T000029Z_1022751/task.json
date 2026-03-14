@@ -1,0 +1,12 @@
+{
+  "slug": "devteam-playwright-codex",
+  "prompt": "Set up Playwright + visual regression testing for Codex worker GUI. Read /home/claw/clawd/bridge/teams/softspot-7/LEARNINGS.md for context. Tasks: (1) Install @playwright/test in /home/claw/clawcodex (npm install --save-dev @playwright/test); (2) Create /home/claw/clawcodex/scripts/test/playwright_smoke.js — headless browser, navigate to the Kanban/SoftSpot UI (try http://localhost:3000, fall back to checking if any web server is running via ss -tlnp | grep LISTEN), take a screenshot; (3) Create /home/claw/clawcodex/playwright.config.js; (4) Output a setup report to /home/claw/clawd/projects/devteam-playwright-codex/SETUP_REPORT.md documenting what was installed and test results. Create project dir at /home/claw/clawd/projects/devteam-playwright-codex/ if needed.",
+  "priority": "P1",
+  "sprint": "Sprint 3",
+  "task_id": "softspot7_20260314T000029Z_1022751",
+  "team": "dev-team-upgrade",
+  "team_num": 7,
+  "branch": "dev-team-7",
+  "worktree": "/home/claw/clawd",
+  "accepted_at": "2026-03-14T00:00:29Z"
+}

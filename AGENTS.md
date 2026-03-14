@@ -103,6 +103,16 @@ For work estimated above 2-3 minutes or naturally parallelizable:
 
 See `SUBAGENT-POLICY.md` for complexity rubric.
 
+## Control Plane Isolation (Mandatory)
+For cron, watchdog, orchestration, and other background autonomy jobs:
+- Keep required control-plane jobs enabled. Do not disable them as the first response to live-session slowdown.
+- First isolate the control plane: no background job may bind to, reuse, summarize into, or write into `agent:main:main`.
+- Background jobs must use isolated sessions, light context, `delivery.mode: "none"`, and no explicit session key or label targeting the live scratchpad.
+- User-visible findings flow only through `/home/claw/clawd/watchdog-relay.md` and `/home/claw/.openclaw/workspace/runtime/control_state.json`, never directly into the live transcript.
+- If a background audit needs to inspect the live transcript, it must do so read-only via session files or history tools and must never post its audit output back into that transcript.
+- When the live direct session degrades: preserve the control plane, rotate or reset the live session, tighten compaction/reset/retention settings, and record machine-readable recovery state before considering any disablement.
+- Telegram and WebChat intentionally share one direct scratchpad. Do not split DM scope unless the operator explicitly requests it.
+
 ## Capability Discovery Before Asking
 Before asking user for paths, credentials, tools, or archives, inspect server capabilities first.
 Minimum checks:

@@ -381,3 +381,74 @@ T7 uses SOFTSPOT_WORKTREE=/home/claw/clawd — same as orchestrator workspace. P
 
 ### Telegram
 Not sent — no new blockers, no merge, no relay warnings. T7 blocker previously reported.
+| 2026-03-13 22:16 UTC | All 6 workers running (1 each, no duplicates). All inboxes empty. Team 5 log shows historical error: BRIDGE_QUEUE_DIR unbound variable (worker PID 831173 still alive). No restarts needed. |
+| 2026-03-13 22:37 UTC | HEALTH-WATCHDOG | OK | All 6 workers running (1 each). Team-5 last log: 'Terminated'. No restarts needed. |
+
+## [2026-03-13T22:44:02Z] Wiki KG Re-ingestion: STARTED
+- PID: 889171
+- Dump: /mnt/HC_Volume_104749342/openclaw-data/newsroom_kg/downloads/current/enwiki-latest-pages-articles.xml.bz2
+- Log: /home/claw/clawd/bridge/logs/wiki_kg_ingest_20260313_224402.log
+
+## [2026-03-13T22:41Z] Orchestration Cycle — 22:41 UTC
+
+### Worktrees
+- All agent worktrees (code-*-t1 through t3): untracked operational files only (.openclaw/, AGENTS.md, BOOTSTRAP.md, HEARTBEAT.md, IDENTITY.md) — no code changes, no merge needed.
+- Shared agent dirs (echo, infra, lens, orion, scribe, trace): modified AGENTS.md, SOUL.md, bridge/ORCHESTRATOR_LOG.md, bridge/logs/bridge.log, bridge/state/bridge_status.json — routine runtime files, no merge required.
+
+### Dispatch
+- All teams T1–T4 loaded with ACTIVE Phase B tasks. No idle teams to dispatch to.
+- T5 (OpenClaw): oc-ss-1-skeleton ACTIVE but blocked by BRIDGE_QUEUE_DIR unbound variable bug in team_worker.sh. Bridge dispatch attempts at 22:25Z and 22:33Z both failed. Next P0 QUEUED items (oc-1-runtime-inventory, oc-2-integration-inventory) held pending bug fix.
+- T7 (Dev-team upgrade): No worker exists yet; devteam-mem0-workers and devteam-playwright-codex QUEUED but cannot be dispatched.
+- Phase C gate: blocked — Phase B P0/P1 tasks still ACTIVE. frame-pass and mode-b-worldview held.
+
+### Wiki KG Ingest
+- PID 810108 (previous run) DEAD. Stopped at 105,000/510,000 records.
+- Restart attempted at 22:44Z: FAILED — SqliteError UNIQUE constraint on kg_pages (wiki, normalized_title). Duplicate records from partial ingest.
+- Recovery needed: patch kg_ingest_wikipedia.js to use INSERT OR IGNORE or INSERT OR REPLACE, OR clear partial KG data and restart. Logged to watchdog-relay.md.
+
+### Relay Summary
+- 8 entries reviewed. All COMMITMENTS-WATCHDOG entries: OK. HEALTH-WATCHDOG T5 FAIL: known, existing.
+- New WARNs added this cycle: T5 bridge dispatch failures (×2), wiki KG ingest UNIQUE constraint crash.
+- Relay trimmed to last 20 lines.
+
+### Reallocation
+- No freed teams. No reallocation possible.
+
+## [2026-03-13T22:56Z] Orchestration Cycle — 22:56 UTC
+
+### Worktrees
+- Single worktree (/home/claw/clawd, branch dev-team-7): modified runtime files only (bridge logs, worker.log, bridge_status.json, ORCHESTRATOR_LOG.md, watchdog-relay.md). No code changes. No merge required.
+- Deleted items: two stale active queue files (softspot-1 and softspot-7) cleaned up by git — transient task artifacts, no action needed.
+
+### Team Queue Status
+- Teams 1–6: all workers alive (PIDs from 15:16Z). All inbox/active queues EMPTY. Bridge dispatch broken (outbox shows 4 failed tasks with team=null/slug=null). Backlog ACTIVE items tracked via Codex sessions, not bridge queue.
+- Team 5 (softspot-5): worker PID 856380 alive but crashed at line 25 (BRIDGE_QUEUE_DIR unbound) — oc-ss-1-skeleton undeliverable via bridge. Config.env has var set; bug likely in bridge_lib.sh overwriting scope. BLOCKED.
+- Team 7 (softspot-7): worker PID 856410 alive, no config or queue for this team. No tasks.
+
+### Dispatch
+- No idle teams with clear QUEUED next tasks — all T1–T4 have ACTIVE tasks per backlog. Bridge dispatch mechanism broken (all recent outbox failed). No new dispatches this cycle.
+- Phase C tasks (frame-pass, variant-system) held — T3 mode-b-worldview and T2 mode-c-voice still ACTIVE.
+
+### Relay WARN/FAIL Summary (folded)
+1. **T5 BRIDGE_QUEUE_DIR bug** [HEALTH-WATCHDOG 22:41Z WARN]: oc-ss-1-skeleton blocked. Recovery: audit bridge_lib.sh for variable clobbering; patch to guard BRIDGE_QUEUE_DIR before sourcing.
+2. **Wiki KG UNIQUE constraint** [ORCH-CYCLE 22:44Z WARN]: Re-ingest halted at ~105K/510K records. Recovery: patch kg_ingest_wikipedia.js to use `INSERT OR IGNORE` on kg_pages; restart ingest.
+- All COMMITMENTS-WATCHDOG entries: OK. No commitments overdue.
+
+### Reallocation
+- No freed teams. No reallocation possible this cycle.
+
+| 2026-03-13 23:07 UTC | HEALTH-WATCHDOG | All 6 workers running (1 each). All inboxes empty. Team5 log last line: 'Terminated' (likely prior graceful stop). No restarts needed. |
+
+| 2026-03-13 23:11 UTC | ORCH-CYCLE | Workers T1–T7 alive (T1-4/T6 fresh PIDs@15:16Z, T5/T7 PIDs@22:26Z). All team inboxes empty. Bridge dispatch still broken (outbox mechanism non-functional; T5 queue has stale top-level markers not in inbox/). Backlog ACTIVE tasks tracked via Codex sessions, not bridge. No new dispatches this cycle. Open WARNs unchanged: (1) T5 BRIDGE_QUEUE_DIR unbound var on restart — running worker unaffected; (2) wiki KG UNIQUE constraint at 105K/510K. No worktrees with uncommitted changes. No reallocation possible. |
+| 2026-03-13 23:22 UTC | HEALTH-WATCHDOG | OK | All 6 workers running (1 each), inboxes empty. Team-5 log tail shows prior Terminated+unbound var (legacy); current worker PID 856380 active. No restarts needed. |
+
+| 2026-03-13 23:26 UTC | ORCH-CYCLE | FIXED | Two persistent blockers resolved: (1) kg_ingest_wikipedia.js try-catch patch for UNIQUE(wiki,normalized_title) — wiki KG ingest restarted PID 979168; (2) team_worker.sh default guard for BRIDGE_QUEUE_DIR unbound variable. All team inboxes empty. Bridge dispatch still non-functional (bridge_running=false). No Scribblios/SoftSpot uncommitted worktree changes. Phase B P0 tasks all ACTIVE — Phase C dispatch gated. Commitments at 23:52Z on track. No Telegram sent (control-plane isolation observed). |
+| 2026-03-13 23:37 UTC | HEALTH-WATCHDOG | All 6 workers running (1 each); all inboxes empty; team5 log shows prior 'Terminated' + unbound var warning (worker currently alive PID 856380); no action needed |
+| 2026-03-13 23:37 UTC | HEALTH-WATCHDOG | OK: all 6 workers running (1 each, no duplicates); all inboxes empty; team5 log tail: 'Terminated' (prior crash, worker now alive PID 856380, unbound var BRIDGE_QUEUE_DIR in prior run) |
+| 2026-03-13T23:41Z | WARN | No new dispatches (bridge non-functional, all inboxes empty). Wiki KG ingest PID 979168 active (SHM 23:42Z, WAL 8.35GB). T5 BRIDGE_QUEUE_DIR WARN persists in health watchdog (stale log entry; worker running PID 856380). No worktree changes. No reallocations. |
+| 2026-03-13 23:52 UTC | HEALTH-WATCHDOG | All 6 workers running (1 each). Inboxes clear. Team-5 log tail shows old errors (BRIDGE_QUEUE_DIR unbound + Terminated) but worker PID 856380 active. No restarts needed. Status: WARN |
+| 2026-03-14 00:00 UTC | ORCH-CYCLE | OK | Dispatched T5→oc-1-runtime-inventory (active PID 856380), T7→devteam-playwright-codex (active PID 856410). Wiki KG running (PID 979168, ~15-20K/510K). Relay clean (all OK since 23:26Z). Commitments PASS ladder-5. Bridge non-functional — direct dispatch used. No worktree code merges needed. |
+[2026-03-14 00:02 UTC] md-reference-watchdog: Added 6 orphaned project dirs to INDEX.md Archived/Legacy section: ablated-model-stack, audit-2026-03-13, bridge_task_20260313T191653Z_32660, bridge_task_20260313T210344Z_19725, bridge_task_20260313T222521Z_19362, bridge_task_20260313T223305Z_13261 (36 orphan files resolved). Also fixed md_reference_watchdog.sh env var bug (F vs f).
+| 2026-03-14 00:07 UTC | HEALTH-WATCHDOG | All 6 workers running (1 each). All inboxes empty. Team-5 log: last terminated entry (existing worker running, no active errors). No restarts needed. Status: OK |
+| 2026-03-14 00:13 UTC | ORCH-CYCLE | WARN | kg.db malformed — ingest PID 979168 killed, WAL 7.8GB deleted, kg.db quarantined. Recovery base: kg_tmp_stash.db (1.3M pages). All teams ACTIVE (T1-5 multiple P0 tasks running). No new dispatches — all queued P0/P1 items blocked behind ACTIVE work. No worktree code merges needed. BRIDGE_QUEUE_DIR fix confirmed in team_worker.sh. Relay trimmed to 20 lines. |
+| 2026-03-14 00:22 UTC | HEALTH-WATCHDOG | All 6 workers running (1 each). All inboxes empty. Team-5 last log: 'Terminated' (worker PID 856380 active). No action needed. |

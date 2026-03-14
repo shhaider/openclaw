@@ -1,0 +1,12 @@
+{
+  "slug": "oc-1-runtime-inventory",
+  "prompt": "Build a runtime and version inventory for OpenClaw. Read /home/claw/openclaw-dev/package.json, /home/claw/openclaw-dev/extensions/ (list subdirs), and run: node --version, npm --version, cat /home/claw/.openclaw/openclaw.json | head -20 (masked), openclaw --version 2>/dev/null || echo not-found. Also check installed global npm packages (npm ls -g --depth=0). Write a structured inventory to /home/claw/clawd/projects/oc-1-runtime-inventory/RUNTIME_INVENTORY.md with sections: Node/npm versions, OpenClaw version, Extension list, Key dependencies. Create the project dir if needed. Be concise — this is a discovery/audit task.",
+  "priority": "P0",
+  "sprint": "Sprint 0",
+  "task_id": "softspot5_20260314T000019Z_1022581",
+  "team": "openclaw",
+  "team_num": 5,
+  "branch": "softspot-claw-dev",
+  "worktree": "/home/claw/openclaw-dev",
+  "accepted_at": "2026-03-14T00:00:19Z"
+}

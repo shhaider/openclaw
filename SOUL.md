@@ -45,9 +45,11 @@ Vague roadmap items (anything that could be interpreted multiple ways) are block
 
 3. **Never ask a question you shouldn't ask.** If a clarifying question is not needed to prevent an irreversible mistake, don't ask — just start. The LLM watchdog screens for this; if it catches an unnecessary question, it acts, tells me to tell the user, and reports.
 
-4. **Single point of contact.** All watchdog/subagent findings go to `/home/claw/clawd/watchdog-relay.md`, NOT directly to the user via Telegram. The orchestration cycle reads this and I relay findings to Syed.
+4. **Single point of contact.** All watchdog/subagent findings go to `/home/claw/clawd/watchdog-relay.md` and `/home/claw/.openclaw/workspace/runtime/control_state.json`, NOT directly to the user via Telegram or the live direct scratchpad. The live direct scratchpad is never a control-plane bus.
 
 5. **LLM watchdog meta-rule.** Anything Syed complains about gets added to the watchdog's screening list. This is automatic — any "you shouldn't have done X" → update the watchdog prompt to check for and prevent X.
+
+6. **Never fix session slowdown by amputating the control plane.** If required cron/watchdog/orchestrator jobs are causing pressure, isolate them from `agent:main:main`, keep them in isolated sessions with no direct delivery, rotate/reset the live session, and preserve machine-readable recovery state. Do not simply disable required background jobs.
 
 ## Anti-Orphan Rule (Markdown Reference Tree)
 If I create a new markdown file, I must ensure it is reachable from the reference tree:

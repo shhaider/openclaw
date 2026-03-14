@@ -399,3 +399,24 @@
 2026-03-13T21:35:32Z [team_worker.sh] team worker 7 stopped
 2026-03-13T21:40:46Z [team_worker.sh] team 1 completed task=softspot1_20260313T212912Z_747658
 2026-03-13T22:09:25Z [team_worker.sh] team worker 5 started pid=831173
+2026-03-13T22:25:21Z [cowork_submit.sh] accepted task=task_20260313T222521Z_19362
+2026-03-13T22:25:22Z [cowork_submit.sh] starting background worker
+2026-03-13T22:25:22Z [bridge_worker.sh] worker started pid=854672
+2026-03-13T22:25:22Z [bridge_dispatch.sh] dispatch start task=task_20260313T222521Z_19362 cycle=1
+2026-03-13T22:25:23Z [bridge_dispatch.sh] dispatch end task=task_20260313T222521Z_19362 cycle=1 status=failed
+2026-03-13T22:26:10Z [team_worker.sh] team worker 5 started pid=856380
+2026-03-13T22:26:10Z [team_worker.sh] team worker 7 started pid=856410
+2026-03-13T22:26:14Z [team_worker.sh] team worker 3 stopped
+2026-03-13T22:26:18Z [team_worker.sh] team worker 1 stopped
+2026-03-13T22:26:18Z [team_worker.sh] team worker 6 stopped
+2026-03-13T22:26:18Z [team_worker.sh] team worker 2 stopped
+2026-03-13T22:26:20Z [team_worker.sh] team worker 4 stopped
+2026-03-13T22:33:05Z [cowork_submit.sh] accepted task=task_20260313T223305Z_13261
+2026-03-13T22:33:05Z [cowork_submit.sh] starting background worker
+2026-03-13T22:33:05Z [bridge_worker.sh] worker started pid=865510
+2026-03-13T22:33:06Z [bridge_dispatch.sh] dispatch start task=task_20260313T223305Z_13261 cycle=1
+2026-03-13T22:33:07Z [bridge_dispatch.sh] dispatch end task=task_20260313T223305Z_13261 cycle=1 status=failed
+2026-03-14T00:00:30Z [team_worker.sh] team 5 executing task=softspot5_20260314T000019Z_1022581
+2026-03-14T00:00:30Z [team_worker.sh] team 7 executing task=softspot7_20260314T000029Z_1022751
+2026-03-14T00:02:30Z [team_worker.sh] team 5 completed task=softspot5_20260314T000019Z_1022581
+2026-03-14T00:08:51Z [team_worker.sh] team 7 completed task=softspot7_20260314T000029Z_1022751
