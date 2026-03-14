@@ -1,0 +1,13 @@
+# Content TaskSpec
+- Objective:
+- Audience:
+- Deliverables:
+- Constraints:
+- Assumptions:
+- Risk Class:
+- Source Needs:
+- Acceptance Checks:
+- Rollback Plan:
+- Objective: topic: circadian rhythm and metabolic flexibility
+- Source Needs: consult source registry + prereqs
+- Risk Class: two-way by default; publication one-way

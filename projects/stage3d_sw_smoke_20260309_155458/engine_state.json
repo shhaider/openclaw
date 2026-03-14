@@ -1,0 +1,8 @@
+{
+  "engine": "software",
+  "phase": "verify",
+  "status": "needs_repair",
+  "task_session_id": "task:stage3d_sw_smoke_20260309_155458:20260309155458:2529",
+  "milestone": "verify",
+  "updated_at": "2026-03-09T15:54:58+00:00"
+}

@@ -1,0 +1,15 @@
+# Software TaskSpec
+- Objective:
+- Deliverables:
+- Constraints:
+- Assumptions:
+- Risk Class (two-way/one-way):
+- Required Capabilities:
+- Modules/Work Graph:
+- Acceptance Checks:
+- Rollback Plan:
+- Open Questions/Blockers:
+- Objective: create and test a minimal video feedback form
+- Deliverables: runnable implementation + verification outputs
+- Risk Class (two-way/one-way): two-way
+- Required Capabilities: filesystem, git, local runtime

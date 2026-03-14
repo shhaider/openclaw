@@ -1,0 +1,8 @@
+{
+  "engine": "content",
+  "phase": "metrics_hooks",
+  "status": "complete",
+  "task_session_id": "task:stage3d_content_smoke_20260309_155859:20260309155902:7487",
+  "updated_at": "2026-03-09T15:59:02+00:00",
+  "last_artifact_ts": "1773071942.6399628530"
+}
