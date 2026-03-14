@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "oc:schema:scribblios_connector",
+  "title": "OpenClaw Scribblios Connector Config",
+  "description": "Configuration for the OpenClaw-side connector to the Scribblios research agent. Stored under the 'scribblios_connector' key in openclaw.json.",
+  "type": "object",
+  "required": ["baseUrl", "agentId"],
+  "properties": {
+    "baseUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Base URL of the Scribblios agent API (e.g. http://localhost:7700 or https://scribblios.internal)",
+      "minLength": 1,
+      "examples": ["http://localhost:7700", "https://scribblios.example.com"]
+    },
+    "agentId": {
+      "type": "string",
+      "description": "Identifier of the target Scribblios agent. Used in API path segments.",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "default": "scribblios"
+    },
+    "apiKey": {
+      "type": "string",
+      "description": "Bearer API key for authenticating to the Scribblios agent. Prefer referencing via secrets provider rather than embedding plaintext.",
+      "minLength": 1
+    },
+    "secretRef": {
+      "type": "string",
+      "description": "Optional: secret-store key name to resolve apiKey at runtime (e.g. 'SCRIBBLIOS_API_KEY'). Takes precedence over apiKey if both are present.",
+      "minLength": 1
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "description": "HTTP request timeout in milliseconds.",
+      "minimum": 500,
+      "maximum": 120000,
+      "default": 15000
+    },
+    "retries": {
+      "type": "integer",
+      "description": "Number of retry attempts on transient failures (5xx, network errors). Does NOT retry on 401/403.",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 2
+    },
+    "allowInsecure": {
+      "type": "boolean",
+      "description": "Allow HTTP (non-TLS) connections. Defaults to false in production. Set true only for local dev.",
+      "default": false
+    },
+    "defaultRepoMount": {
+      "type": "string",
+      "description": "Default local path that Scribblios can read files from. Used as base for relative file references.",
+      "minLength": 1,
+      "examples": ["/home/claw/clawd", "/srv/repos"]
+    },
+    "allowedRepoPrefixes": {
+      "type": "array",
+      "description": "Allowlist of path prefixes or URI schemes that may be passed as repo/file refs. Empty array means no restriction.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": [],
+      "examples": [["/home/claw/clawd", "git+ssh://github.com"]]
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "baseUrl": "http://localhost:7700",
+      "agentId": "scribblios",
+      "secretRef": "SCRIBBLIOS_API_KEY",
+      "timeoutMs": 15000,
+      "retries": 2,
+      "allowInsecure": true,
+      "defaultRepoMount": "/home/claw/clawd"
+    }
+  ]
+}
