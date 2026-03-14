@@ -38,10 +38,13 @@ extensions/softspot/
 # Project runtime artifacts
 projects/**/verification/
 projects/**/verification_stale/
+projects/**/verification-quarantine/
 projects/**/.turn_started_at
 projects/**/outputs/
 projects/**/drafts/
 projects/**/research/
+projects/**/src/
+projects/**/tests/
 
 # Misc local artifacts
 runtime/DRIFT_REPORT.md
