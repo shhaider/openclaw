@@ -92,20 +92,23 @@
 |----------|------|--------|------|-------------|
 | P1 | 5 | DONE | oc-12-atomic-config | Atomic config writes and rollback — commit b647743 |
 | P1 | 5 | DONE | oc-13-serialize-writers | Serialize config writers — commit 595062c |
-| P1 | 5 | ACTIVE | oc-14-harden-watchdog | Harden watchdog and recovery — T5 dispatched this cycle |
-| P1 | 5 | ACTIVE | oc-20-channel-contract | Canonical owner-channel contract — T2 dispatched this cycle |
-| P1 | 5 | ACTIVE | oc-ss-2-task-queue | Task queue lifecycle in extension — T3 dispatched this cycle |
+| P1 | 5 | DONE | oc-14-harden-watchdog | Harden watchdog and recovery — commit fdbb65f (circuit breaker+DLQ+retry+backoff; 10 tests) |
+| P1 | 5 | DONE | oc-20-channel-contract | Canonical owner-channel contract — commit 42386b7 |
+| P1 | 5 | DONE | oc-ss-2-task-queue | Task queue lifecycle in extension — commit 2b2db61 (15 tests; QUEUED→ACTIVE→DONE/FAILED/EXPIRED; retry+TTL) |
 
 ### Sprints 3-9 (see OpenClaw Sprint Plan doc)
 | Priority | Team | Status | Slug | Description |
 |----------|------|--------|------|-------------|
-| P2 | 5 | QUEUED | oc-sprint3-memory | Memory lanes + trace artifacts |
-| P2 | 5 | QUEUED | oc-sprint4-ledger | Execution ledger + artifact contracts |
-| P2 | 5 | QUEUED | oc-sprint5-claims | Claim verifier + utility reviewer |
-| P3 | 5 | QUEUED | oc-sprint6-lanes | Department operating lanes |
-| P3 | 5 | QUEUED | oc-sprint7-graph | Company knowledge graph |
-| P3 | 5 | QUEUED | oc-sprint8-soak | 24h soak harness |
-| P3 | 5 | QUEUED | oc-sprint9-company | Full company mode |
+| P2 | 5 | DONE | oc-sprint3-memory | Memory lanes + trace artifacts — commit 7257f34d4 (54 tests; T1 05:41Z) |
+| P2 | 5 | DONE | oc-sprint4-ledger | Execution ledger + artifact contracts — commit a9af6da5d (53 tests; T4 05:41Z) |
+| P2 | 5 | DONE | oc-sprint5-claims | Claim verifier + utility reviewer — commit 69b37eb21 (78 tests; T5 05:41Z) |
+| P2 | 5 | DONE | oc-factcheck-infra | Factcheck cron infrastructure — commit 3517e49f1 (44 tests; T2 05:41Z) |
+| P2 | 5 | DONE | oc-cowork-ux | Cowork UX server + kanban + agent monitor — commit 614de868f (53 tests; T3 05:41Z) |
+| P3 | 5 | ACTIVE | oc-sprint6-lanes | Department operating lanes — T1 dispatched 05:56Z |
+| P3 | 5 | ACTIVE | oc-sprint7-graph | Company knowledge graph — T2 dispatched 05:56Z |
+| P3 | 5 | ACTIVE | oc-sprint8-soak | 24h soak harness — T3 dispatched 05:56Z |
+| P3 | 5 | ACTIVE | oc-sprint9-company | Full company mode — T4 dispatched 05:56Z |
+| P2 | 2 | ACTIVE | cost-circuit-breaker-merge | Resolve router.js conflict + merge cost-circuit-breaker to dev-orch — T5 dispatched 05:56Z |
 
 ---
 
@@ -124,13 +127,13 @@
 |----------|------|--------|------|-------------|
 | P1 | 5 | DONE | oc-memory-smoke | Verify LanceDB plugin indexing — PASS: store+recall verified (5eed02a; @lancedb/lancedb v0.26.2, distance=0.36, score=0.73) |
 | P1 | 5 | DONE | oc-memory-categories | Memory categories: episodic/semantic/procedural/entity — commit 7491de3 (34/34 tests; heuristic classifier) |
-| P1 | 5 | ACTIVE | oc-memory-mem0 | Integrate mem0 session-level agent memory layer — T1 in-flight (dispatched 05:11Z) |
+| P1 | 5 | DONE | oc-memory-mem0 | Integrate mem0 session-level agent memory layer — commit 57e3891c5 (37 tests; mem0_session.js+LanceDB hook) |
 | P1 | 5 | DONE | oc-memory-redis | Redis-backed short-term context cache per agent — commit 22807dd |
 | P1 | 5 | DONE | oc-memory-hybrid | Hybrid retrieval: BM25 + semantic combined scoring — commit b9e09bc |
 | P1 | 5 | DONE | oc-playwright | Playwright GUI testing toolchain — commit 08424ad (config+smoke spec+run script+docs; v1.58.2) |
-| P2 | 5 | ACTIVE | oc-scribblios-repo-access | Scribblios research agent: private repo + server file connector — T4 dispatched this cycle |
-| P2 | 5 | QUEUED | oc-factcheck-infra | Factcheck cron infrastructure (Tier2/4/5 as real cron jobs) |
-| P2 | 5 | QUEUED | oc-cowork-ux | Cowork-style UX: persistent chat, kanban, file drops, agent dashboard |
+| P2 | 5 | DONE | oc-scribblios-repo-access | Scribblios research agent: private repo + server file connector — commit f0c2b5f (24 tests; ScribbliosConnector+schema) |
+| P2 | 5 | ACTIVE | oc-factcheck-infra | Factcheck cron infrastructure — T2 dispatched 05:41Z (3b0c268d) |
+| P2 | 5 | ACTIVE | oc-cowork-ux | Cowork-style UX — T3 dispatched 05:41Z (e075ebbf) |
 | P2 | 5 | QUEUED | oc-context-pruning | Investigate + implement localclaw context pruning tweaks |
 
 ## SCRIBBLIOS ROADMAP — additions (from Syed directives 2026-03-13)
