@@ -21,6 +21,27 @@ bridge/teams/**/logs/
 bridge/teams/**/inbox.json
 bridge/teams/**/inbox/
 bridge/queue/archive/
+bridge/queue/outbox/
+
+# Bridge runtime state
+bridge/teams/**/state/**/*.pid
+bridge/teams/**/state/tasks/
+bridge/teams/**/queue/outbox/
+bridge/teams/**/queue/outbox/**
+bridge/teams/**/queue/inbox/**
+ORCHESTRATOR_LOG.md
+bridge/ORCHESTRATOR_LOG.md
+
+# Local vendored copies (canonical lives elsewhere)
+extensions/softspot/
+
+# Project runtime artifacts
+projects/**/verification/
+projects/**/verification_stale/
+projects/**/.turn_started_at
+projects/**/outputs/
+projects/**/drafts/
+projects/**/research/
 
 # Generated agent folders
 agents/code-*/
@@ -29,6 +50,13 @@ agents/code-*/
 *.db
 *.db-wal
 *.db-shm
+
+# Node/JS
+node_modules/
+
+# Local working dirs
+project_memory/
+project_tasks/
 
 # OS junk
 .DS_Store

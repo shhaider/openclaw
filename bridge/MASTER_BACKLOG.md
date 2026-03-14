@@ -134,7 +134,7 @@
 | P2 | 5 | DONE | oc-scribblios-repo-access | Scribblios research agent: private repo + server file connector — commit f0c2b5f (24 tests; ScribbliosConnector+schema) |
 | P2 | 5 | ACTIVE | oc-factcheck-infra | Factcheck cron infrastructure — T2 dispatched 05:41Z (3b0c268d) |
 | P2 | 5 | ACTIVE | oc-cowork-ux | Cowork-style UX — T3 dispatched 05:41Z (e075ebbf) |
-| P2 | 5 | QUEUED | oc-context-pruning | Investigate + implement localclaw context pruning tweaks |
+| P2 | 5 | ACTIVE | oc-context-pruning | Investigate + implement localclaw context pruning tweaks — dispatched 06:43Z (softspot5_20260314T064309Z_1840203) |
 
 ## SCRIBBLIOS ROADMAP — additions (from Syed directives 2026-03-13)
 
