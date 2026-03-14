@@ -141,6 +141,16 @@ $(cat "$LEARNINGS_FILE")
   rm -f "$active_marker"
   bridge_log "team $TEAM_NUM completed task=$task_id"
 
+  # Self-evaluation hook — runs after task completion, before memory store
+  SELF_EVAL_SCRIPT="/home/claw/clawd/scripts/self_eval.sh"
+  if [ -x "$SELF_EVAL_SCRIPT" ]; then
+    task_slug_for_eval=$(jq -r '.slug // .task_slug // "unknown"' "$task_file" 2>/dev/null || echo "unknown")
+    task_summary_for_eval=$(jq -r '.last_action_summary // .summary // "Task completed"' "$task_file" 2>/dev/null || echo "Task completed")
+    timeout 30 "$SELF_EVAL_SCRIPT" "$task_id" "$task_slug_for_eval" "$task_summary_for_eval" \
+      >> "$BRIDGE_LOG_DIR/self_eval.log" 2>&1 || \
+      bridge_log "self_eval.sh failed or timed out for task=$task_id (non-fatal)"
+  fi
+
   # Save task outcome to memory (non-blocking)
   if [ "${MEMORY_ENABLED:-false}" = "true" ] && command -v node >/dev/null 2>&1; then
     task_summary=$(jq -r '.last_action_summary // "completed"' \
