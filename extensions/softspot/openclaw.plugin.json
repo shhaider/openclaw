@@ -1,0 +1,27 @@
+{
+  "id": "softspot",
+  "name": "SoftSpot",
+  "description": "SoftSpot orchestration layer — routes tasks to specialized dev teams (Scribblios, OpenClaw, infra, self-upgrade) and manages team registry, workflow dispatch, and integration config.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "teamRegistryPath": {
+        "type": "string",
+        "description": "Path to team-registry.json. Defaults to bundled registry."
+      },
+      "defaultTeam": {
+        "type": "string",
+        "description": "Default team id to route unassigned tasks to."
+      },
+      "workflowTimeoutMs": {
+        "type": "number",
+        "description": "Max ms to wait for a team workflow to complete before timing out."
+      },
+      "enableSelfUpgrade": {
+        "type": "boolean",
+        "description": "Allow T7 (devteam-selfupgrade) to apply self-eval patches automatically."
+      }
+    }
+  }
+}

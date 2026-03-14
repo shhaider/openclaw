@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "teams": [
+    {
+      "id": "T1",
+      "slug": "scribblios-core",
+      "name": "Scribblios Core",
+      "responsibilities": [
+        "research",
+        "knowledge-graph",
+        "jest-testing",
+        "wikipedia-ingest"
+      ],
+      "description": "Core research engine, knowledge graph construction, Jest test suite, and Wikipedia ingest pipeline."
+    },
+    {
+      "id": "T2",
+      "slug": "scribblios-gui",
+      "name": "Scribblios GUI",
+      "responsibilities": [
+        "gui-buttons",
+        "voice-tone",
+        "variant-system"
+      ],
+      "description": "GUI controls and buttons, voice/tone configuration, and the variant system for output styles."
+    },
+    {
+      "id": "T3",
+      "slug": "scribblios-voice",
+      "name": "Scribblios Voice",
+      "responsibilities": [
+        "worldview",
+        "frame-pass",
+        "complexity-profiles"
+      ],
+      "description": "Worldview modeling, frame-pass processing, and complexity profile management for adaptive output."
+    },
+    {
+      "id": "T4",
+      "slug": "scribblios-pipeline",
+      "name": "Scribblios Pipeline",
+      "responsibilities": [
+        "subform",
+        "preview",
+        "evaluator",
+        "longform"
+      ],
+      "description": "Subform rendering, preview generation, output evaluator, and longform document assembly pipeline."
+    },
+    {
+      "id": "T5",
+      "slug": "openclaw-dev",
+      "name": "OpenClaw Dev",
+      "responsibilities": [
+        "runtime",
+        "integration",
+        "workflow",
+        "config"
+      ],
+      "description": "OpenClaw runtime integration, workflow orchestration, and configuration management for the SoftSpot layer."
+    },
+    {
+      "id": "T6",
+      "slug": "scribblios-infra",
+      "name": "Scribblios Infra",
+      "responsibilities": [
+        "infrastructure",
+        "deployment"
+      ],
+      "description": "Infrastructure provisioning, CI/CD pipelines, and production deployment for all Scribblios services."
+    },
+    {
+      "id": "T7",
+      "slug": "devteam-selfupgrade",
+      "name": "DevTeam Self-Upgrade",
+      "responsibilities": [
+        "worker-memory",
+        "knowledge-graph",
+        "self-eval"
+      ],
+      "description": "Worker memory management, cross-team knowledge graph updates, and autonomous self-evaluation/improvement loop."
+    }
+  ]
+}
