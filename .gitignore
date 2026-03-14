@@ -1,0 +1,24 @@
+# OpenClaw workspace ignores
+
+# Secrets / env
+*.env
+*.env.*
+!bridge/config.env.example
+bridge/config.env
+bridge/teams/**/config.env
+
+# Runtime state + logs
+bridge/logs/
+bridge/state/
+bridge/teams/**/logs/
+bridge/teams/**/inbox.json
+bridge/teams/**/inbox/
+
+# Local caches / dbs
+*.db
+*.db-wal
+*.db-shm
+
+# OS junk
+.DS_Store
+__MACOSX/

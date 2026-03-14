@@ -1,3 +1,0 @@
-WORKER_ALREADY_RUNNING
-/home/claw/clawd/scripts/bridge/team_worker.sh: line 25: BRIDGE_QUEUE_DIR: unbound variable
-Terminated
