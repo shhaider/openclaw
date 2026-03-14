@@ -230,3 +230,5 @@ const results = (await hr.query(query, vecFn)).filter(r => r.hybridScore > 0.25)
 ---
 
 *Last updated: 2026-03-14 by Team 3 (worldview/voice specialist)*
+
+<!-- v1.0.0 committed 2026-03-14T05:19:04Z -->
