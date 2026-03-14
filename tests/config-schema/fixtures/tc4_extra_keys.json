@@ -1,0 +1,17 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6"
+      }
+    }
+  },
+  "gateway": {
+    "port": 18790,
+    "mode": "local"
+  },
+  "future_unknown_key": {
+    "some_setting": true
+  },
+  "another_unknown": 42
+}

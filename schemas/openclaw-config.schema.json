@@ -1,0 +1,452 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openclaw.dev/schemas/openclaw-config.schema.json",
+  "title": "OpenClaw Configuration",
+  "description": "JSON Schema for openclaw.json — the primary OpenClaw gateway configuration file.",
+  "type": "object",
+  "required": ["agents", "gateway"],
+  "additionalProperties": true,
+  "properties": {
+
+    "meta": {
+      "type": "object",
+      "description": "Metadata written by the OpenClaw wizard on each touch.",
+      "properties": {
+        "lastTouchedVersion": { "type": "string" },
+        "lastTouchedAt":      { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+
+    "env": {
+      "type": "object",
+      "description": "Inline environment variable overrides (key=value strings).",
+      "additionalProperties": { "type": "string" }
+    },
+
+    "wizard": {
+      "type": "object",
+      "description": "State recorded by the onboarding wizard.",
+      "properties": {
+        "lastRunAt":      { "type": "string" },
+        "lastRunVersion": { "type": "string" },
+        "lastRunCommand": { "type": "string" },
+        "lastRunMode":    { "type": "string", "enum": ["local", "remote", "cloud"] }
+      },
+      "additionalProperties": true
+    },
+
+    "secrets": {
+      "type": "object",
+      "description": "Secret provider configuration.",
+      "properties": {
+        "providers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["source"],
+            "properties": {
+              "source": { "type": "string", "enum": ["file", "env", "vault", "aws-ssm"] },
+              "path":   { "type": "string" },
+              "mode":   { "type": "string", "enum": ["json", "dotenv", "plain"] }
+            },
+            "additionalProperties": true
+          }
+        },
+        "defaults": {
+          "type": "object",
+          "properties": {
+            "file": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "auth": {
+      "type": "object",
+      "description": "Authentication profiles for model providers.",
+      "properties": {
+        "profiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["provider", "mode"],
+            "properties": {
+              "provider": { "type": "string" },
+              "mode":     { "type": "string", "enum": ["api_key", "oauth", "token", "none"] }
+            },
+            "additionalProperties": true
+          }
+        },
+        "order": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "models": {
+      "type": "object",
+      "description": "Model provider definitions.",
+      "properties": {
+        "providers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["api"],
+            "properties": {
+              "baseUrl": { "type": "string", "format": "uri" },
+              "api":     { "type": "string", "enum": ["openai-completions", "anthropic", "google", "ollama", "custom"] },
+              "apiKey":  {},
+              "models":  {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": {
+                    "id":            { "type": "string" },
+                    "name":          { "type": "string" },
+                    "reasoning":     { "type": "boolean" },
+                    "input":         { "type": "array", "items": { "type": "string" } },
+                    "contextWindow": { "type": "integer", "minimum": 1 },
+                    "maxTokens":     { "type": "integer", "minimum": 1 },
+                    "cost": {
+                      "type": "object",
+                      "properties": {
+                        "input":      { "type": "number", "minimum": 0 },
+                        "output":     { "type": "number", "minimum": 0 },
+                        "cacheRead":  { "type": "number", "minimum": 0 },
+                        "cacheWrite": { "type": "number", "minimum": 0 }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "agents": {
+      "type": "object",
+      "description": "Agent definitions and defaults. Required top-level key.",
+      "required": ["defaults"],
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "required": ["model"],
+          "properties": {
+            "model": {
+              "type": "object",
+              "required": ["primary"],
+              "properties": {
+                "primary":   { "type": "string", "minLength": 1 },
+                "fallbacks": { "type": "array", "items": { "type": "string" } }
+              },
+              "additionalProperties": false
+            },
+            "models": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "alias": { "type": "string" }
+                },
+                "additionalProperties": true
+              }
+            },
+            "workspace": { "type": "string" },
+            "contextPruning": {
+              "type": "object",
+              "properties": {
+                "mode":                 { "type": "string", "enum": ["cache-ttl", "token-limit", "none"] },
+                "ttl":                  { "type": "string" },
+                "keepLastAssistants":   { "type": "integer", "minimum": 0 },
+                "softTrimRatio":        { "type": "number", "minimum": 0, "maximum": 1 },
+                "hardClearRatio":       { "type": "number", "minimum": 0, "maximum": 1 },
+                "minPrunableToolChars": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": true
+            },
+            "compaction": {
+              "type": "object",
+              "properties": {
+                "mode":                 { "type": "string", "enum": ["safeguard", "aggressive", "disabled"] },
+                "reserveTokensFloor":   { "type": "integer", "minimum": 0 },
+                "identifierPolicy":     { "type": "string", "enum": ["strict", "relaxed"] }
+              },
+              "additionalProperties": true
+            },
+            "heartbeat": {
+              "type": "object",
+              "properties": {
+                "every":  { "type": "string" },
+                "target": { "type": "string" }
+              },
+              "additionalProperties": true
+            },
+            "subagents": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id":    { "type": "string", "minLength": 1 },
+              "model": { "type": "object", "additionalProperties": true }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "tools": {
+      "type": "object",
+      "description": "Tool availability profile and provider settings.",
+      "properties": {
+        "profile": { "type": "string", "enum": ["full", "restricted", "none"] },
+        "web": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "messages": {
+      "type": "object",
+      "description": "Messaging behaviour settings (e.g. TTS).",
+      "properties": {
+        "tts": {
+          "type": "object",
+          "properties": {
+            "auto": { "type": "string", "enum": ["on", "off"] }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "commands": {
+      "type": "object",
+      "description": "Native command configuration.",
+      "properties": {
+        "native":       { "type": "string", "enum": ["auto", "enabled", "disabled"] },
+        "nativeSkills": { "type": "string", "enum": ["auto", "enabled", "disabled"] },
+        "restart":      { "type": "boolean" },
+        "ownerDisplay": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+
+    "session": {
+      "type": "object",
+      "description": "Session lifecycle and reset policy.",
+      "properties": {
+        "dmScope":          { "type": "string" },
+        "identityLinks":    { "type": "object", "additionalProperties": true },
+        "reset": {
+          "type": "object",
+          "properties": {
+            "mode":        { "type": "string", "enum": ["daily", "idle", "manual", "none"] },
+            "atHour":      { "type": "integer", "minimum": 0, "maximum": 23 },
+            "idleMinutes": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": true
+        },
+        "resetByType": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "mode":        { "type": "string", "enum": ["daily", "idle", "manual", "none"] },
+              "atHour":      { "type": "integer", "minimum": 0, "maximum": 23 },
+              "idleMinutes": { "type": "integer", "minimum": 1 }
+            },
+            "additionalProperties": true
+          }
+        },
+        "parentForkMaxTokens": { "type": "integer", "minimum": 0 },
+        "sendPolicy": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "maintenance": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "cron": {
+      "type": "object",
+      "description": "Cron job and log rotation settings.",
+      "properties": {
+        "sessionRetention": { "type": "string" },
+        "runLog": {
+          "type": "object",
+          "properties": {
+            "maxBytes":  { "type": "string" },
+            "keepLines": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "hooks": {
+      "type": "object",
+      "description": "Internal and external hook configuration.",
+      "properties": {
+        "internal": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "entries": { "type": "object", "additionalProperties": true }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "channels": {
+      "type": "object",
+      "description": "Per-channel integration configuration.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "enabled":   { "type": "boolean" },
+          "dmPolicy":  { "type": "string", "enum": ["allowlist", "denylist", "open", "disabled"] },
+          "allowFrom": { "type": "array", "items": { "type": "string" } },
+          "groupAllowFrom": { "type": "array", "items": { "type": "string" } },
+          "groupPolicy": { "type": "string", "enum": ["enabled", "disabled", "allowlist"] },
+          "streaming": { "type": "string", "enum": ["full", "partial", "off"] },
+          "commands": { "type": "object", "additionalProperties": true },
+          "network":   { "type": "object", "additionalProperties": true }
+        },
+        "additionalProperties": true
+      }
+    },
+
+    "talk": {
+      "type": "object",
+      "description": "TTS/voice provider configuration.",
+      "properties": {
+        "providers": {
+          "type": "object",
+          "additionalProperties": { "type": "object", "additionalProperties": true }
+        },
+        "apiKey": {}
+      },
+      "additionalProperties": true
+    },
+
+    "gateway": {
+      "type": "object",
+      "description": "Gateway server configuration. Required top-level key.",
+      "required": ["port", "mode"],
+      "properties": {
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "TCP port the gateway listens on."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["local", "remote", "cloud"],
+          "description": "Gateway operating mode."
+        },
+        "bind": {
+          "type": "string",
+          "enum": ["loopback", "all", "tailscale"],
+          "description": "Network interface binding strategy."
+        },
+        "auth": {
+          "type": "object",
+          "required": ["mode"],
+          "properties": {
+            "mode":  { "type": "string", "enum": ["token", "none", "oauth"] },
+            "token": {}
+          },
+          "additionalProperties": true
+        },
+        "tailscale": {
+          "type": "object",
+          "properties": {
+            "mode":         { "type": "string", "enum": ["on", "off", "auto"] },
+            "resetOnExit":  { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        "http": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "plugins": {
+      "type": "object",
+      "description": "Plugin loading and configuration.",
+      "properties": {
+        "allow": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Allowlist of plugin IDs permitted to load."
+        },
+        "load": {
+          "type": "object",
+          "properties": {
+            "paths": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "additionalProperties": true
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "config":  { "type": "object", "additionalProperties": true }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+
+  }
+}
