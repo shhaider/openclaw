@@ -15,6 +15,9 @@ Any new project/spec/todo file must be linked here, or it risks becoming orphane
 - msg-3830: /home/claw/clawd/projects/msg-3830-todos.md
 - msg-3858: /home/claw/clawd/projects/msg-3858-todos.md
 
+## Debugging & System Logs
+- OpenClaw Debugging 2026-03-15: /home/claw/clawd/projects/openclaw-debugging-20260315/
+
 ## Feature Specs (recent)
 - DevTeam Self-Eval hook (self_eval.sh): /home/claw/clawd/projects/devteam-self-eval/ [DONE]
 - DevTeam Playwright Codex setup: /home/claw/clawd/projects/devteam-playwright-codex/
