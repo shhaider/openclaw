@@ -1,0 +1,15 @@
+{
+  "promise_id": "PRO-YYYYMMDD-XXX",
+  "target": "user|tenant|operator|group",
+  "target_ref": "",
+  "incident_ref": "",
+  "initiative_ref": null,
+  "scope_level": "user|tenant|cohort|global",
+  "promise_text": "",
+  "status": "open|updated|satisfied|superseded|unable_to_fulfill",
+  "update_due_at": "",
+  "latest_update_summary": "",
+  "closure_rule": "",
+  "created_at": "",
+  "updated_at": ""
+}

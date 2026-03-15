@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-YYYYMMDD-XXX",
+  "initiative_ref": null,
+  "source_system": "openclaw|softspot|scribblios|shared",
+  "complaint_text": "",
+  "candidate_referents": [],
+  "confirmed_referent": null,
+  "issue_classes": [],
+  "scope_level": "user|tenant|cohort|global|vendor|strategic|outside_scope",
+  "contract_summary": "",
+  "minimum_restoration": "",
+  "current_phase": "detected|grounding|classified|mitigated|repairing|validating|observing|resolved|escalated|rolled_back",
+  "severity": "low|medium|high|critical",
+  "promise_refs": [],
+  "repair_lane_active": true,
+  "strategic_lane_active": false,
+  "human_escalation_required": false,
+  "created_at": "",
+  "updated_at": ""
+}

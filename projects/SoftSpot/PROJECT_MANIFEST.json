@@ -1,0 +1,26 @@
+{
+  "name": "metabuilder_canonical_project_v3.6",
+  "version": "3.6",
+  "purpose": "Source-corrected MetaBuilder canon restoring build-from-seed, initiative-first ontology, existing-product evolution, prompt provenance, and shared-core/domain-supervisor architecture.",
+  "root_docs": [
+    "00_START_HERE.md",
+    "01_EXECUTIVE_RECONSTRUCTION.md",
+    "02_SOURCE_TO_CANON_GAP_AUDIT.md",
+    "03_METABUILDER_VS_METASOLVER.md",
+    "04_TOP_LEVEL_LIFECYCLE.md",
+    "05_INITIATIVE_AS_PRIMARY_OBJECT.md",
+    "15_BUILD_ORDER_AND_PHASE_PLAN.md",
+    "18_CODE_READY_INDEX.md"
+  ],
+  "folders": {
+    "artifacts": "indexes and evidence status",
+    "crosswalks": "delta and source mapping",
+    "domains": "domain-specific canons and supervisors",
+    "phases": "execution-sequencing docs",
+    "prompts": "designed control artifacts with explicit provenance",
+    "schemas": "templates and machine-friendly record shapes",
+    "source": "source notes and fact recovery pointers"
+  },
+  "honesty_note": "Not all repo-facing claims were freshly reverified in this turn; use Phase 0 to refresh live evidence.",
+  "generated_at": "2026-03-15"
+}

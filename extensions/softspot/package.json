@@ -1,7 +1,7 @@
 {
   "name": "@openclaw/softspot",
-  "version": "0.2.0",
-  "description": "SoftSpot orchestration extension for OpenClaw — team registry, task queue lifecycle, workflow dispatch.",
+  "version": "0.3.0",
+  "description": "SoftSpot orchestration extension for OpenClaw — durable queue, initiative registry, team registry, task queue lifecycle, workflow dispatch.",
   "main": "index.js",
   "license": "MIT",
   "private": true,
@@ -10,9 +10,17 @@
     "softspot",
     "orchestration",
     "task-queue",
-    "team-registry"
+    "team-registry",
+    "durable-queue",
+    "sqlite"
   ],
   "scripts": {
-    "test": "node --test tests/task-queue.test.js"
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3"
+  },
+  "devDependencies": {
+    "tmp": "^0.2.3"
   }
 }

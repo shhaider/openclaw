@@ -168,7 +168,16 @@
 | P1 | 3 | DONE | admin-mission-control | Admin control panel: user management, system health, pipeline monitoring (TASKSPEC: /home/claw/clawd/projects/admin-mission-control/TASKSPEC.md) |
 | P1 | 4 | ACTIVE | chat-agent-upgrade | Wire up LLM chat + writing profiles — subagent 147b5914 |
 
+## TEAM 7 — DEV SELF-UPGRADE (QUEUED WORK)
+# Team 7 is idle; dispatch these P1 tasks from ROADMAP
+
+| Priority | Team | Status | Slug | Description |
+|----------|------|--------|------|-------------|
+| P1 | 7 | ACTIVE | devteam-orch-worker | Bootstrap Team 7 worker with Codex exec + orchestration hooks (same pattern as Team 5) — dispatched 2026-03-14T17:44Z task softspot7_20260314T174431Z_290001 |
+| P1 | 7 | ACTIVE | devteam-scheduler | Implement bounded dev cycle scheduler with MAX_FILES_CHANGED_DEV/MAX_LINES_CHANGED_DEV gates (dispatched 2026-03-14T19:15Z) |
+| P1 | 7 | ACTIVE | devteam-self-eval-integration | Integrate existing self_eval.sh into worker flow — dispatch after worker bootstrap (dispatched 2026-03-14T19:15Z) |
+
 ## ORCHESTRATOR NOTES (updated 2026-03-14)
-- Team 7 = DEV TEAM SELF-UPGRADE lane. No worker exists yet — needs bootstrap same as Team 5.
+- Team 7 = DEV TEAM SELF-UPGRADE lane. Worker bootstrap complete, first task dispatched.
 - Team 6 remains as orchestrator only.
 - scrib-repo-access is a prerequisite for routing research through Scribblios for private codebases.

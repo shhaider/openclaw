@@ -1,0 +1,31 @@
+{
+  "task_id": "softspot7_devteam_scheduler_20260314T180000Z_300001",
+  "team": 7,
+  "project_slug": "devteam-scheduler",
+  "goal": "Implement bounded dev cycle scheduler with MAX_FILES_CHANGED_DEV/MAX_LINES_CHANGED_DEV gates for Codex autonomous development.",
+  "description": "Build a scheduler that enforces bounded development cycles: (1) track file/line changes per dev cycle, (2) enforce MAX_FILES_CHANGED_DEV=8 and MAX_LINES_CHANGED_DEV=400 as soft gates with warnings, (3) enforce hard gates at 2x limits with auto-pause, (4) log all cycles to bridge outbox, (5) provide status endpoint for orchestrator.",
+  "constraints": [
+    "Operate only in staging (/home/claw/clawd)",
+    "Do not change production configs or credentials",
+    "Keep changes reversible with clear rollback steps",
+    "Use existing bridge infrastructure (/home/claw/clawd/bridge/)"
+  ],
+  "success_criteria": [
+    "Scheduler script exists at /home/claw/clawd/scripts/devteam/scheduler.sh",
+    "Config file at /home/claw/clawd/scripts/devteam/config.sh with default limits",
+    "Unit tests pass for change tracking logic (at least 5 tests)",
+    "Integration test: run scheduler against a sample task and verify gate logic",
+    "Documentation in /home/claw/clawd/projects/devteam-scheduler/README.md"
+  ],
+  "stop_conditions": [
+    "Gates implemented and tested",
+    "Status endpoint accessible via /home/claw/clawd/bridge/state/devteam_scheduler_status.json",
+    "Cycle logging to outbox working"
+  ],
+  "mode": "development",
+  "max_files_changed_dev": 10,
+  "max_lines_changed_dev": 500,
+  "max_files_changed_total": 20,
+  "max_lines_changed_total": 1000,
+  "max_fix_attempts": 2
+}

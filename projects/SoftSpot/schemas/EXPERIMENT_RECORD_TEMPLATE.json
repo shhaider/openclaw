@@ -1,0 +1,15 @@
+{
+  "experiment_id": "EXP-YYYYMMDD-XXX",
+  "initiative_ref": "",
+  "hypothesis": "",
+  "intervention": "",
+  "comparison_or_control": "",
+  "metrics": [],
+  "observations": [],
+  "confidence": 0.0,
+  "side_effects": [],
+  "result": "inconclusive|helpful|harmful|mixed",
+  "local_or_global_update_target": "local|global|none",
+  "created_at": "",
+  "updated_at": ""
+}

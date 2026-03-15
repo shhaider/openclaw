@@ -8,7 +8,7 @@ GATEWAY_URL="http://127.0.0.1:18790"
 CHAT_ID="6313999288"
 BOT_TOKEN_FILE="/home/claw/.openclaw/.env"
 LOCK_FILE="/tmp/gateway_monitor.lock"
-LOCK_MAX_AGE=900    # 15 min hard ceiling — if Codex is still running, give it time
+LOCK_MAX_AGE=900    # 15 min hard ceiling — give whichever agent is running time to finish
 RETRY_COUNT=3
 RETRY_WAIT=8
 LOG_TAG="gateway-monitor"
@@ -82,6 +82,20 @@ if gateway_up; then
   tg_notify "✅ *Gateway auto-restarted* and is back online\."
   rm -f "$LOCK_FILE"
   exit 0
+fi
+
+# Pre-flight check for known agent-induced config breaks
+log "Running pre-flight checks for known break patterns"
+if [[ -x "/home/claw/clawd/scripts/ops/litellm-protect.sh" ]]; then
+  if ! /home/claw/clawd/scripts/ops/litellm-protect.sh 2>&1 | grep -q "is correctly locked"; then
+    log "LITELLM config was broken and auto-reverted"
+    if gateway_up; then
+      log "Gateway recovered after litellm fix"
+      tg_notify "🔧 *Gateway recovered* — auto-fixed LITELLM config.\nLock in place to prevent regression."
+      rm -f "$LOCK_FILE"
+      exit 0
+    fi
+  fi
 fi
 
 # Restart didn't work — escalate to Codex

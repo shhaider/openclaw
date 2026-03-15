@@ -1,243 +1,277 @@
 'use strict';
 
 /**
- * SoftSpot Task Queue
- *
- * Lifecycle: QUEUED → ACTIVE → DONE | FAILED | EXPIRED
- *
- * Features:
- *  - Configurable TTL (default 24h)
- *  - Retry-with-backoff for failed tasks (max 3 retries, exponential)
- *  - Status tracking with timestamps
+ * TaskQueue - Compatibility wrapper for existing API
+ * 
+ * Preserves the current queue method names:
+ * - enqueue(payload, meta?)
+ * - dequeue(options?)
+ * - complete(id, options?)
+ * - fail(id, error?, options?)
+ * - sweepExpired()
+ * - getTask(id)
+ * - listTasks(state?)
+ * - stats()
+ * 
+ * Routes through the durable queue runtime.
  */
 
-const STATES = Object.freeze({
+const { DurableQueue } = require('./runtime/durable-queue');
+const { InitiativeRegistry } = require('./runtime/initiative-store');
+const { EventStore } = require('./stores/event-store');
+const { TaskStore } = require('./stores/task-store');
+const { AttemptStore } = require('./stores/attempt-store');
+const { InitiativeStore } = require('./stores/initiative-store');
+const { workerId } = require('./runtime/ids');
+const { createDatabase, runMigrations } = require('./storage/sqlite');
+const path = require('path');
+
+const DEFAULTS = {
+  dbPath: path.join(__dirname, 'data', 'softspot.db'),
+  leaseMs: 300000, // 5 minutes
+  heartbeatIntervalMs: 60000,
+  reclaimIntervalMs: 300000,
+  allowUnlinkedTasks: true,
+  requireInitiative: false,
+  legacyCompatMode: true
+};
+
+const STATES = {
   QUEUED: 'QUEUED',
   ACTIVE: 'ACTIVE',
   DONE: 'DONE',
   FAILED: 'FAILED',
-  EXPIRED: 'EXPIRED',
-});
-
-const DEFAULT_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
-const MAX_RETRIES = 3;
-const BASE_BACKOFF_MS = 1000; // 1 second base for exponential backoff
+  EXPIRED: 'EXPIRED'
+};
 
 /**
- * Calculate exponential backoff delay.
- * delay = base * 2^attempt  (capped at 60s)
- *
- * @param {number} attempt - 0-indexed retry attempt number
- * @param {number} [baseMs=BASE_BACKOFF_MS]
- * @returns {number} delay in milliseconds
+ * @param {object} options
+ * @param {string} [options.dbPath]
+ * @param {number} [options.leaseMs]
+ * @param {number} [options.now] - injectable clock for testing
  */
-function backoffDelay(attempt, baseMs = BASE_BACKOFF_MS) {
-  return Math.min(baseMs * Math.pow(2, attempt), 60_000);
-}
-
-/**
- * TaskQueue
- *
- * In-memory task queue for the SoftSpot extension.
- * Suitable for use as a building block; callers own persistence.
- */
-class TaskQueue {
-  /**
-   * @param {object} [options]
-   * @param {number} [options.ttlMs=DEFAULT_TTL_MS] - Task TTL in milliseconds
-   * @param {number} [options.maxRetries=MAX_RETRIES]
-   * @param {number} [options.baseBackoffMs=BASE_BACKOFF_MS]
-   * @param {() => number} [options.now] - Injectable clock (for testing)
-   */
-  constructor(options = {}) {
-    this.ttlMs = options.ttlMs ?? DEFAULT_TTL_MS;
-    this.maxRetries = options.maxRetries ?? MAX_RETRIES;
-    this.baseBackoffMs = options.baseBackoffMs ?? BASE_BACKOFF_MS;
-    this._now = options.now ?? (() => Date.now());
-
-    /** @type {Map<string, Task>} */
-    this._tasks = new Map();
-    this._idCounter = 0;
-  }
-
-  // ---------------------------------------------------------------------------
-  // Public API
-  // ---------------------------------------------------------------------------
-
-  /**
-   * Add a task to the queue.
-   *
-   * @param {object} payload - Arbitrary task data
-   * @param {object} [meta] - Optional metadata (team, priority, etc.)
-   * @returns {Task} The created task
-   */
-  enqueue(payload, meta = {}) {
-    const id = this._nextId();
-    const now = this._now();
-    const task = {
-      id,
-      payload,
-      meta,
-      state: STATES.QUEUED,
-      retries: 0,
-      enqueuedAt: now,
-      expiresAt: now + this.ttlMs,
-      activatedAt: null,
-      completedAt: null,
-      error: null,
-      nextRetryAt: null,
-    };
-    this._tasks.set(id, task);
-    return task;
-  }
-
-  /**
-   * Dequeue the next available task (QUEUED, not expired, not waiting for retry).
-   * Marks it ACTIVE.
-   *
-   * @returns {Task|null} The next task, or null if none available
-   */
-  dequeue() {
-    const now = this._now();
-    for (const task of this._tasks.values()) {
-      if (task.state !== STATES.QUEUED) continue;
-      if (now >= task.expiresAt) {
-        this._expire(task, now);
-        continue;
-      }
-      if (task.nextRetryAt !== null && now < task.nextRetryAt) continue;
-      task.state = STATES.ACTIVE;
-      task.activatedAt = now;
+function createQueue(options = {}) {
+  const opts = { ...DEFAULTS, ...options };
+  
+  const db = createDatabase(opts.dbPath);
+  runMigrations(db);
+  
+  const eventStore = new EventStore(db);
+  const taskStore = new TaskStore(db);
+  const attemptStore = new AttemptStore(db);
+  const initiativeStore = new InitiativeStore(db);
+  const initiativeRegistry = new InitiativeRegistry(db, eventStore, opts.now);
+  const durableQueue = new DurableQueue(db, opts);
+  
+  // Compatibility worker ID pool
+  const workerPool = new Map();
+  
+  return {
+    /**
+     * Create a new initiative
+     * @param {object} input
+     * @returns {object}
+     */
+    createInitiative(input) {
+      return initiativeRegistry.createInitiative(input);
+    },
+    
+    /**
+     * Get initiative by ID
+     * @param {string} id
+     * @returns {object|undefined}
+     */
+    getInitiative(id) {
+      return initiativeRegistry.getInitiative(id);
+    },
+    
+    /**
+     * List initiatives
+     * @param {object} input
+     * @returns {Array}
+     */
+    listInitiatives(input) {
+      return initiativeRegistry.listInitiatives(input);
+    },
+    
+    /**
+     * Enqueue a task (compatibility API)
+     * @param {object|string} payload
+     * @param {object} [meta]
+     * @returns {object}
+     */
+    enqueue(payload, meta = {}) {
+      const taskId = `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      
+      const task = durableQueue.enqueueTask({
+        id: taskId,
+        payload,
+        meta,
+        legacyCompat: true
+      });
+      
       return task;
-    }
-    return null;
-  }
-
-  /**
-   * Mark an ACTIVE task as DONE.
-   *
-   * @param {string} id
-   * @returns {Task}
-   */
-  complete(id) {
-    const task = this._getActive(id);
-    const now = this._now();
-    this._checkExpiry(task, now);
-    task.state = STATES.DONE;
-    task.completedAt = now;
-    return task;
-  }
-
-  /**
-   * Mark an ACTIVE task as FAILED.
-   * If retries remain, transitions back to QUEUED with a backoff delay.
-   * Otherwise transitions to FAILED permanently.
-   *
-   * @param {string} id
-   * @param {Error|string} [error]
-   * @returns {Task}
-   */
-  fail(id, error = null) {
-    const task = this._getActive(id);
-    const now = this._now();
-
-    task.error = error instanceof Error ? error.message : (error ?? null);
-
-    if (task.retries < this.maxRetries) {
-      const delay = backoffDelay(task.retries, this.baseBackoffMs);
-      task.retries += 1;
-      task.state = STATES.QUEUED;
-      task.nextRetryAt = now + delay;
-    } else {
-      task.state = STATES.FAILED;
-      task.completedAt = now;
-    }
-    return task;
-  }
-
-  /**
-   * Scan all tasks and expire any that have passed their TTL.
-   *
-   * @returns {Task[]} Newly expired tasks
-   */
-  sweepExpired() {
-    const now = this._now();
-    const expired = [];
-    for (const task of this._tasks.values()) {
-      if (
-        task.state === STATES.QUEUED ||
-        task.state === STATES.ACTIVE
-      ) {
-        if (now >= task.expiresAt) {
-          this._expire(task, now);
-          expired.push(task);
-        }
+    },
+    
+    /**
+     * Dequeue the next available task
+     * @param {object} [options]
+     * @returns {object|null}
+     */
+    dequeue(options = {}) {
+      const workerIdVal = workerPool.get('compat') || workerId('compat-worker');
+      if (!workerPool.has('compat')) {
+        workerPool.set('compat', workerIdVal);
       }
-    }
-    return expired;
-  }
-
-  /**
-   * Get a task by id.
-   *
-   * @param {string} id
-   * @returns {Task|undefined}
-   */
-  getTask(id) {
-    return this._tasks.get(id);
-  }
-
-  /**
-   * Return all tasks, optionally filtered by state.
-   *
-   * @param {string} [state]
-   * @returns {Task[]}
-   */
-  listTasks(state) {
-    const all = Array.from(this._tasks.values());
-    return state ? all.filter((t) => t.state === state) : all;
-  }
-
-  /**
-   * Number of tasks by state.
-   *
-   * @returns {object}
-   */
-  stats() {
-    const counts = {};
-    for (const s of Object.values(STATES)) counts[s] = 0;
-    for (const task of this._tasks.values()) counts[task.state]++;
-    return counts;
-  }
-
-  // ---------------------------------------------------------------------------
-  // Private helpers
-  // ---------------------------------------------------------------------------
-
-  _nextId() {
-    return `task-${++this._idCounter}-${this._now()}`;
-  }
-
-  _getActive(id) {
-    const task = this._tasks.get(id);
-    if (!task) throw new Error(`Task not found: ${id}`);
-    if (task.state !== STATES.ACTIVE) {
-      throw new Error(`Task ${id} is not ACTIVE (current state: ${task.state})`);
-    }
-    return task;
-  }
-
-  _checkExpiry(task, now) {
-    if (now >= task.expiresAt) {
-      this._expire(task, now);
-      throw new Error(`Task ${task.id} expired before completion`);
-    }
-  }
-
-  _expire(task, now) {
-    task.state = STATES.EXPIRED;
-    task.completedAt = now;
-  }
+      
+      return durableQueue.claimNext({
+        workerId: workerIdVal,
+        leaseMs: options.leaseMs ?? DEFAULTS.leaseMs
+      });
+    },
+    
+    /**
+     * Complete a task
+     * @param {string} id
+     * @param {object} [options]
+     * @returns {object}
+     */
+    complete(id, options = {}) {
+      const task = durableQueue.getTask(id);
+      
+      if (!task) {
+        throw new Error(`Task not found: ${id}`);
+      }
+      
+      if (task.state !== STATES.ACTIVE) {
+        throw new Error(`Task ${id} is not ACTIVE (current state: ${task.state})`);
+      }
+      
+      // Use task's original lease info
+      return durableQueue.completeTask({
+        taskId: id,
+        workerId: task.leaseOwner || workerPool.get('compat'),
+        leaseToken: task.leaseToken,
+        result: options.result
+      });
+    },
+    
+    /**
+     * Fail a task
+     * @param {string} id
+     * @param {Error|string} [error]
+     * @param {object} [options]
+     * @returns {object}
+     */
+    fail(id, error = null, options = {}) {
+      const task = durableQueue.getTask(id);
+      
+      if (!task) {
+        throw new Error(`Task not found: ${id}`);
+      }
+      
+      if (task.state !== STATES.ACTIVE) {
+        throw new Error(`Task ${id} is not ACTIVE (current state: ${task.state})`);
+      }
+      
+      const errorMsg = error instanceof Error ? error.message : (error || 'unknown error');
+      
+      return durableQueue.failTask({
+        taskId: id,
+        workerId: task.leaseOwner || workerPool.get('compat'),
+        leaseToken: task.leaseToken,
+        error: errorMsg
+      });
+    },
+    
+    /**
+     * Sweep expired tasks
+     * @returns {object[]}
+     */
+    sweepExpired() {
+      return durableQueue.sweepExpired();
+    },
+    
+    /**
+     * Get task by ID
+     * @param {string} id
+     * @returns {object|undefined}
+     */
+    getTask(id) {
+      return durableQueue.getTask(id);
+    },
+    
+    /**
+     * List tasks, optionally filtered by state
+     * @param {string} [state]
+     * @returns {object[]}
+     */
+    listTasks(state) {
+      return durableQueue.listTasks({ state });
+    },
+    
+    /**
+     * Get stats
+     * @returns {object}
+     */
+    stats() {
+      return durableQueue.stats();
+    },
+    
+    /**
+     * Reclaim expired leases
+     * @param {object} [options]
+     * @returns {object[]}
+     */
+    reclaimExpired(options) {
+      return durableQueue.reclaimExpired(options);
+    },
+    
+    /**
+     * Heartbeat a task
+     * @param {string} taskId
+     * @param {number} [leaseMs]
+     * @returns {object|null}
+     */
+    heartbeat(taskId, leaseMs) {
+      const task = durableQueue.getTask(taskId);
+      
+      if (!task) {
+        throw new Error(`Task not found: ${taskId}`);
+      }
+      
+      if (task.state !== STATES.ACTIVE) {
+        throw new Error(`Task ${taskId} is not ACTIVE`);
+      }
+      
+      return durableQueue.heartbeat({
+        taskId,
+        workerId: task.leaseOwner,
+        leaseToken: task.leaseToken,
+        leaseMs: leaseMs ?? DEFAULTS.leaseMs
+      });
+    },
+    
+    /**
+     * Access the underlying runtime
+     */
+    runtime: durableQueue,
+    
+    /**
+     * Access the initiative registry
+     */
+    initiatives: initiativeRegistry,
+    
+    /**
+     * Access the event store
+     */
+    events: eventStore,
+    
+    /**
+     * Get all available states
+     */
+    STATES
+  };
 }
 
-module.exports = { TaskQueue, STATES, DEFAULT_TTL_MS, MAX_RETRIES, backoffDelay };
+module.exports = { TaskQueue: createQueue, createQueue, STATES, DEFAULTS };

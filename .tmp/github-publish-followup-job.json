@@ -1,0 +1,18 @@
+{
+  "name": "github-publish-followup",
+  "schedule": {
+    "kind": "every",
+    "everyMs": 1800000
+  },
+  "payload": {
+    "kind": "agentTurn",
+    "lightContext": true,
+    "message": "GITHUB PUBLISH FOLLOW-UP — Check if operator has confirmed repo push details.\n\nControl-plane rules:\n- Never send Telegram or any direct user-visible message.\n- Keep all output in watchdog-relay.md and control_state.json.\n\n1) At start, run: python3 /home/claw/clawd/scripts/runtime/control_state.py cron-start --job github-publish-followup\n2) Read /home/claw/clawd/COMMITMENTS.md for the GitHub publish commitment.\n3) Check if the commit has been pushed (look for DONE status or recent git push activity).\n4) If not pushed and no operator confirmation posted: write a WARN entry to /home/claw/clawd/watchdog-relay.md with:\n   - What needs to be published (SoftSpot/OpenClaw/Scribblios changes)\n   - What's blocking (missing repo name/visibility/auth/sanitization confirmation)\n   - What operator input is needed (3 questions max)\n5) At end, run: python3 /home/claw/clawd/scripts/runtime/control_state.py cron-finish --job github-publish-followup --status <ok|warn> --summary '<short summary>' [--next-action '<action>']",
+    "timeoutSeconds": 120
+  },
+  "sessionTarget": "isolated",
+  "enabled": true,
+  "delivery": {
+    "mode": "none"
+  }
+}

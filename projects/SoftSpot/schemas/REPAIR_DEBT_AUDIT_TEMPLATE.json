@@ -1,0 +1,14 @@
+{
+  "audit_id": "RDA-YYYYMMDD-XXX",
+  "initiative_or_incident_refs": [],
+  "subsystem": "",
+  "same_subsystem_fix_count_7d": 0,
+  "new_state_surfaces": 0,
+  "new_flags": 0,
+  "compiled_hot_patch_count": 0,
+  "repeated_symptom": false,
+  "complexity_direction": "down|flat|up",
+  "reliability_direction": "down|flat|up",
+  "verdict": "healthy|watch|consolidate|redesign",
+  "notes": []
+}

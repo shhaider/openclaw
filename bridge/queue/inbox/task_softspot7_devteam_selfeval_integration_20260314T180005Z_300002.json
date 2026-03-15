@@ -1,0 +1,31 @@
+{
+  "task_id": "softspot7_devteam_selfeval_integration_20260314T180005Z_300002",
+  "team": 7,
+  "project_slug": "devteam-self-eval-integration",
+  "goal": "Integrate existing self_eval.sh into Codex worker flow for automatic quality gating.",
+  "description": "Wire the existing self-evaluation harness into the Team 7 worker pipeline: (1) create wrapper that runs self_eval.sh after each dev cycle, (2) parse results and block on FAIL, (3) escalate WARN to operator notification, (4) log all evaluations to project_memory/self_eval_log.jsonl, (5) provide summary report at end of cycle.",
+  "constraints": [
+    "Operate only in staging (/home/claw/clawd)",
+    "Do not change production configs or credentials",
+    "Keep changes reversible with clear rollback steps",
+    "Use existing self_eval.sh from /home/claw/clawd/scripts/"
+  ],
+  "success_criteria": [
+    "Integration script exists at /home/claw/clawd/scripts/devteam/run_selfeval.sh",
+    "Config file at /home/claw/clawd/scripts/devteam/selfeval_config.sh with thresholds",
+    "Unit tests pass for result parsing logic (at least 3 tests)",
+    "Integration test: run through full cycle and verify blocking/escalation logic",
+    "Documentation in /home/claw/clawd/projects/devteam-self-eval-integration/README.md"
+  ],
+  "stop_conditions": [
+    "Integration working end-to-end",
+    "Blocking/escalation verified",
+    "Logging to self_eval_log.jsonl working"
+  ],
+  "mode": "development",
+  "max_files_changed_dev": 8,
+  "max_lines_changed_dev": 400,
+  "max_files_changed_total": 16,
+  "max_lines_changed_total": 800,
+  "max_fix_attempts": 2
+}
